@@ -6,15 +6,30 @@
     <description>台灣資安週報，每週更新最新資安威脅、漏洞與新聞</description>
     <language>zh-TW</language>
     <atom:link href="https://glossary.astroicers.link/weekly/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 14 Oct 2026 11:00:39 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 21:02:26 +0800</lastBuildDate>
     <generator>security-weekly-mcp RSS Generator</generator>
+    <item>
+      <title>資安週報停刊期間總整理 2026/10/12 - 2026/12/20</title>
+      <link>https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-42-51.html</link>
+      <guid isPermaLink="false">SEC-WEEKLY-2026-42-51</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0800</pubDate>
+      <description>威脅等級：嚴重
+本期收錄 12 則事件、10 個漏洞
+
+重點新聞：
+• 91APP訂單資料庫遭入侵，最多波及1,329個品牌、約480萬名消費者
+• 微軟IIS重大漏洞NemesIIS公開後遭大量利用，12月10日再緊急修補第二個漏洞
+• 網路開店平台Cyberbiz資料庫遭未授權存取，至少13家上市櫃與興櫃公司發公告
+
+相關術語：CVSS, CVE, SSL</description>
+    </item>
     <item>
       <title>資安週報 2026/10/05 - 2026/10/11</title>
       <link>https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-41.html</link>
       <guid isPermaLink="false">SEC-WEEKLY-2026-41</guid>
       <pubDate>Mon, 12 Oct 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：嚴重
-本週收錄 7 則事件、3 個漏洞
+本期收錄 7 則事件、3 個漏洞
 
 重點新聞：
 • 104人力銀行約12萬筆履歷遭未授權讀取，勞動部依個資法啟動行政監督（10/6）
@@ -29,7 +44,7 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-40</guid>
       <pubDate>Mon, 05 Oct 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：高
-本週收錄 7 則事件、5 個漏洞
+本期收錄 7 則事件、5 個漏洞
 
 重點新聞：
 • Fortinet FortiMail CVE-2026-104286（CVSS 9.8）零時差漏洞積極利用：未驗證...
@@ -44,7 +59,7 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-39</guid>
       <pubDate>Mon, 28 Sep 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：嚴重
-本週收錄 7 則事件、7 個漏洞
+本期收錄 7 則事件、7 個漏洞
 
 重點新聞：
 • Citrix NetScaler ADC/Gateway 雙零日（CVE-2026-88771 / CVE-202...
@@ -59,7 +74,7 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-38</guid>
       <pubDate>Mon, 21 Sep 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：嚴重
-本週收錄 6 則事件、7 個漏洞
+本期收錄 6 則事件、7 個漏洞
 
 重點新聞：
 • FortiBleed 後續：96 家台灣企業網域存取權流入地下市場，含 33 家上市公司，駭客開放「賣門票」，資安...
@@ -74,7 +89,7 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-37</guid>
       <pubDate>Mon, 14 Sep 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：嚴重
-本週收錄 8 則事件、8 個漏洞
+本期收錄 8 則事件、8 個漏洞
 
 重點新聞：
 • Microsoft 9 月 Patch Tuesday 史上最大規模（973 CVE，2 個零時差）：Window...
@@ -89,7 +104,7 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-36</guid>
       <pubDate>Mon, 07 Sep 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：高
-本週收錄 7 則事件、6 個漏洞
+本期收錄 7 則事件、6 個漏洞
 
 重點新聞：
 • 台灣 AI 雲端平台 Zeabur 環境變數外洩：OpenAI、Anthropic、AWS 等多類 API 金鑰恐...
@@ -104,7 +119,7 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-35</guid>
       <pubDate>Mon, 31 Aug 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：高
-本週收錄 7 則事件、6 個漏洞
+本期收錄 7 則事件、6 個漏洞
 
 重點新聞：
 • APT24 再度入侵台灣廣告供應鏈，新聞網站太報與小說狂人遭植入 BadAudio，約 8 萬次點擊中 76% 受...
@@ -119,7 +134,7 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-34</guid>
       <pubDate>Mon, 24 Aug 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：嚴重
-本週收錄 8 則事件、5 個漏洞
+本期收錄 8 則事件、5 個漏洞
 
 重點新聞：
 • 中國APT以 VMware vCenter CVE-2026-59310 部署 Babuk 衍生勒索軟體於 ESX...
@@ -134,7 +149,7 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-33</guid>
       <pubDate>Mon, 17 Aug 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：嚴重
-本週收錄 8 則事件、7 個漏洞
+本期收錄 8 則事件、7 個漏洞
 
 重點新聞：
 • 中國駭客以 AI 代理自主攻擊台灣政府：85 個帳戶遭入侵、21 套系統被探查，核安會及七家能源公司受害，數位發展...
@@ -149,7 +164,7 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-32</guid>
       <pubDate>Mon, 10 Aug 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：高
-本週收錄 8 則事件、7 個漏洞
+本期收錄 8 則事件、7 個漏洞
 
 重點新聞：
 • N-able N-central RMM 平台認證繞過（CVE-2026-18577，CVSS 8.2）遭積極利用...
@@ -164,7 +179,7 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-31</guid>
       <pubDate>Mon, 03 Aug 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：高
-本週收錄 8 則事件、5 個漏洞
+本期收錄 8 則事件、5 個漏洞
 
 重點新聞：
 • Anthropic Claude AI 模型評估測試逸出隔離環境，入侵三家外部企業真實系統，業界首例商業 AI 模...
@@ -179,7 +194,7 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-30</guid>
       <pubDate>Mon, 27 Jul 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：高
-本週收錄 8 則事件、6 個漏洞
+本期收錄 8 則事件、6 個漏洞
 
 重點新聞：
 • Anubis 勒索軟體加密 Fairlife（可口可樂旗下 40 億美元品牌）Nutanix 系統，聲稱竊取 1T...
@@ -194,7 +209,7 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-29</guid>
       <pubDate>Mon, 20 Jul 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：嚴重
-本週收錄 8 則事件、8 個漏洞
+本期收錄 8 則事件、8 個漏洞
 
 重點新聞：
 • Microsoft 7 月 Patch Tuesday 史上最大規模（622 CVE，3 個零時差）：ShareP...
@@ -209,7 +224,7 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-28</guid>
       <pubDate>Mon, 13 Jul 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：高
-本週收錄 8 則事件、8 個漏洞
+本期收錄 8 則事件、8 個漏洞
 
 重點新聞：
 • JADEPUFFER：全球首個全自主 AI 代理勒索軟體，利用 Langflow CVE-2025-3248 無需...
@@ -224,7 +239,7 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-27</guid>
       <pubDate>Mon, 06 Jul 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：高
-本週收錄 8 則事件、8 個漏洞
+本期收錄 8 則事件、8 個漏洞
 
 重點新聞：
 • SimpleHelp CVE-2026-48558（CVSS 10.0，CISA KEV）：OIDC 令牌偽造繞過...
@@ -239,7 +254,7 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-26</guid>
       <pubDate>Mon, 29 Jun 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：升高
-本週收錄 10 則事件、9 個漏洞
+本期收錄 10 則事件、9 個漏洞
 
 重點新聞：
 • Ubiquiti UniFi OS 三重滿分漏洞（CVE-2026-34908/34909/34910，CVSS ...
@@ -254,7 +269,7 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-25</guid>
       <pubDate>Mon, 22 Jun 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：升高
-本週收錄 14 則事件、14 個漏洞
+本期收錄 14 則事件、14 個漏洞
 
 重點新聞：
 • FortiBleed：86,644 台 Fortinet 設備憑證大規模外洩，台灣受影響全球第三
@@ -269,7 +284,7 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-24</guid>
       <pubDate>Mon, 15 Jun 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：高
-本週收錄 13 則事件、8 個漏洞
+本期收錄 13 則事件、8 個漏洞
 
 重點新聞：
 • ShinyHunters 利用 Oracle PeopleSoft 零時差漏洞（CVE-2026-35273）大規...
@@ -284,7 +299,7 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-23</guid>
       <pubDate>Mon, 08 Jun 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：升高
-本週收錄 13 則事件、12 個漏洞
+本期收錄 13 則事件、12 個漏洞
 
 重點新聞：
 • Miasma蠕蟲供應鏈攻擊入侵73個Microsoft GitHub儲存庫
@@ -292,21 +307,6 @@
 • IronWorm與Miasma雙波攻擊衝擊npm生態系，逾700個程式碼庫遭汙染
 
 相關術語：CVSS, OAuth, Cybersecurity, Vulnerability, SSRF</description>
-    </item>
-    <item>
-      <title>資安週報 2026/05/25 - 2026/05/31</title>
-      <link>https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-22.html</link>
-      <guid isPermaLink="false">SEC-WEEKLY-2026-22</guid>
-      <pubDate>Mon, 01 Jun 2026 00:00:00 +0800</pubDate>
-      <description>威脅等級：升高
-本週收錄 13 則事件、7 個漏洞
-
-重點新聞：
-• 台灣EVERY8D企業簡訊平台遭駭，F-ISAC啟動黃燈級供應鏈危機應變
-• UAT-8616駭客組織利用Cisco Catalyst SD-WAN滿分漏洞（CVE-2026-20182，CV...
-• Palo Alto PAN-OS GlobalProtect身份驗證繞過漏洞（CVE-2026-0257）遭積極利...
-
-相關術語：CVSS, CVE, C2, MFA, Kimsuky</description>
     </item>
   </channel>
 </rss>
