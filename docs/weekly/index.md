@@ -60,10 +60,15 @@ hide:
         const weekNum = weekMatch ? weekMatch[1] : '';
         const year = guid.match(/(\d{4})/);
         const yearStr = year ? year[1] : '';
+        // 跨週的總整理（例如 SEC-WEEKLY-2026-42-51）標出週次範圍
+        const range = guid.match(/-(\d{2})-(\d{2})$/);
+        const label = range
+          ? `${yearStr} 年第 ${parseInt(range[1])} 至 ${parseInt(range[2])} 週總整理`
+          : `${yearStr} 年第 ${parseInt(weekNum)} 週`;
         html += `
           <a href="${reportsDir}${guid}.html" class="report-card">
             <div class="report-id">${guid}</div>
-            <div class="report-title">${yearStr} 年第 ${parseInt(weekNum)} 週</div>
+            <div class="report-title">${label}</div>
             <div class="report-date">${date}</div>
           </a>
         `;
