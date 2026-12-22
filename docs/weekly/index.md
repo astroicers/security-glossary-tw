@@ -55,7 +55,8 @@ hide:
         const title = item.querySelector('title').textContent;
         const guid = item.querySelector('guid').textContent;
         const pubDate = item.querySelector('pubDate').textContent;
-        const date = new Date(pubDate).toISOString().slice(0, 10);
+        // 以台灣時間顯示發布日，避免換算成 UTC 後少一天
+        const date = new Date(pubDate).toLocaleDateString('sv-SE', { timeZone: 'Asia/Taipei' });
         const weekMatch = guid.match(/(\d+)$/);
         const weekNum = weekMatch ? weekMatch[1] : '';
         const year = guid.match(/(\d{4})/);
