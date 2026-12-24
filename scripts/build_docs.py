@@ -62,8 +62,22 @@ def load_all_terms() -> list[dict]:
     return terms
 
 
-def generate_term_markdown(term: dict, categories: dict[str, dict]) -> str:
-    """Generate markdown content for a single term."""
+def iter_references(references: dict) -> list[tuple[str, str]]:
+    """Flatten references: `other` holds a nested mapping of name to URL."""
+    result: list[tuple[str, str]] = []
+    for name, value in references.items():
+        if isinstance(value, dict):
+            result.extend(iter_references(value))
+        elif value:
+            result.append((name, str(value)))
+    return result
+
+
+def generate_term_markdown(term: dict, categories: dict[str, dict], known_ids: set[str]) -> str:
+    """Generate markdown content for a single term.
+
+    Related terms that are not in the glossary yet are listed without a link.
+    """
     term_id = term["id"]
     term_en = term["term_en"]
     term_zh = term["term_zh"]
@@ -132,7 +146,7 @@ def generate_term_markdown(term: dict, categories: dict[str, dict]) -> str:
             "",
         ])
         for rel_id in related:
-            lines.append(f"- [{rel_id}](../{rel_id}/index.md)")
+            lines.append(f"- [{rel_id}](../{rel_id}/index.md)" if rel_id in known_ids else f"- {rel_id}")
         lines.append("")
 
     # Tags (clickable links to tag pages)
@@ -177,7 +191,7 @@ def generate_term_markdown(term: dict, categories: dict[str, dict]) -> str:
             "## 參考資料",
             "",
         ])
-        for ref_name, ref_url in references.items():
+        for ref_name, ref_url in iter_references(references):
             display_name = ref_name.replace("_", " ").title()
             lines.append(f"- [{display_name}]({ref_url})")
         lines.append("")
@@ -524,13 +538,14 @@ def main():
 
     # Generate term pages
     print("Generating term pages...")
+    known_ids = {term["id"] for term in terms}
     for term in terms:
         term_id = term["id"]
         term_dir = GLOSSARY_DIR / term_id
         term_dir.mkdir(exist_ok=True)
 
         # Markdown
-        md_content = generate_term_markdown(term, categories)
+        md_content = generate_term_markdown(term, categories, known_ids)
         (term_dir / "index.md").write_text(md_content, encoding="utf-8")
 
         # JSON API
