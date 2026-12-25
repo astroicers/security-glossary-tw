@@ -10,6 +10,7 @@ theme:
   name: material
   custom_dir: docs/overrides
   language: zh-TW
+  font: false  # 字型由 stylesheets/fonts.css 提供，不向 Google 下載
   palette:
     - scheme: default
       primary: indigo
@@ -35,6 +36,10 @@ theme:
   icon:
     repo: fontawesome/brands/github
 
+# 樣板是給產生器用的，不要跟著發布
+exclude_docs: |
+  /overrides/partials/
+
 plugins:
   - search:
       lang:
@@ -57,6 +62,7 @@ markdown_extensions:
       permalink: true
 
 extra_css:
+  - stylesheets/fonts.css
   - stylesheets/custom.css
 
 extra:
