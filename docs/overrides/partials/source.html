@@ -1,0 +1,11 @@
+{#- 和 Material 原本的連結相同，只拿掉 data-md-component="source"。
+    有這個屬性時，讀者的瀏覽器會向 api.github.com 查星星數。 -#}
+<a href="{{ config.repo_url }}" title="{{ lang.t('source') }}" class="md-source">
+  <div class="md-source__icon md-icon">
+    {% set icon = config.theme.icon.repo or "fontawesome/brands/git-alt" %}
+    {% include ".icons/" ~ icon ~ ".svg" %}
+  </div>
+  <div class="md-source__repository">
+    {{ config.repo_name }}
+  </div>
+</a>
