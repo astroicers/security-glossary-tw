@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>資安週報 2026/12/21 - 2026/12/27</title>
+    <meta name="description" content="資安週報 2026-12-21 - 2026-12-27">
+    <link rel="alternate" type="application/rss+xml" title="資安週報 RSS" href="../feed.xml">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg: #f8fafc;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --card-bg: #ffffff;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        header { margin-bottom: 2rem; }
+        h1 { font-size: 1.75rem; margin-bottom: 0.5rem; }
+        .meta { color: var(--text-muted); margin-bottom: 1rem; }
+        .back-link { color: var(--primary); text-decoration: none; display: inline-block; margin-bottom: 1.5rem; }
+        .back-link:hover { text-decoration: underline; }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .summary-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .summary-card .value { font-size: 1.5rem; font-weight: 700; }
+        .summary-card .label { color: var(--text-muted); font-size: 0.875rem; }
+        section { margin-bottom: 2rem; }
+        h2 { font-size: 1.25rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--border); }
+        .event-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .event-card h3 { font-size: 1rem; margin-bottom: 0.25rem; }
+        .event-card h3 a { color: var(--text); text-decoration: none; }
+        .event-card h3 a:hover { color: var(--primary); }
+        .event-meta { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 0.5rem; }
+        table { width: 100%; border-collapse: collapse; background: var(--card-bg); border-radius: 8px; overflow: hidden; }
+        th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: var(--bg); font-weight: 600; }
+        td a { color: var(--primary); text-decoration: none; }
+        td a:hover { text-decoration: underline; }
+        .actions { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
+        .actions ul { list-style: none; }
+        .actions li { padding: 0.5rem 0; }
+        /* 術語連結樣式 */
+        .term-link {
+            color: var(--primary);
+            text-decoration: underline dotted;
+            text-underline-offset: 2px;
+            cursor: help;
+        }
+        .term-link:hover {
+            text-decoration: underline solid;
+        }
+        /* 本期術語區塊樣式 */
+        .terms-section {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-radius: 12px;
+            border: 1px solid #bae6fd;
+        }
+        .terms-section h2 {
+            border-bottom-color: #7dd3fc;
+        }
+        .terms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .term-card {
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--primary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .term-card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+        .term-card h3 a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .term-card h3 a:hover {
+            text-decoration: underline;
+        }
+        .term-zh {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        .term-def {
+            font-size: 0.85rem;
+            color: var(--text);
+            line-height: 1.5;
+        }
+        footer { margin-top: 3rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; }
+        footer a { color: var(--primary); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">&larr; 返回週報列表</a>
+
+        <header>
+            <h1>資安週報 2026/12/21 - 2026/12/27</h1>
+            <p class="meta">報告編號：SEC-WEEKLY-2026-52 · 發布日期：2026-12-28</p>
+        </header>
+
+        <div class="summary-grid">
+            <div class="summary-card">
+                <div class="value" style="color: #f97316;">高</div>
+                <div class="label">威脅等級</div>
+            </div>
+            <div class="summary-card">
+                <div class="value">8</div>
+                <div class="label">資安事件</div>
+            </div>
+            <div class="summary-card">
+                <div class="value">7</div>
+                <div class="label">漏洞數量</div>
+            </div>
+        </div>
+
+        <section>
+            <h2>本期總覽</h2>
+            <p>本週至少9家上市櫃公司公告資安事件，國泰世華網銀遭攻擊，瑞興銀行也疑似遭駭。另外兩起事件都是冒用信任：駭客用維護廠商的客服帳號、往來客戶的信箱來騙人。中小企業這週先做兩件事：檢查Microsoft 365有沒有陌生的驗證器和信箱規則；PaperCut先擋住外部連線、等12月29日的修正版，Movable Type則馬上更新。</p>
+        </section>
+
+        <section>
+            <h2>行動建議</h2>
+            <div class="actions">
+                <ul>
+                    <li>🔴 使用PaperCut NG或MF：現在就擋掉外部連線，12月29日早上修正版釋出後，更新到26.0.8或25.0.15。24版和更早的版本要先升級到26版。</li>
+<li>🔴 使用Microsoft 365：檢查每個帳號的驗證方式、信箱規則和已授權的應用程式。發現不認得的就刪除，同時重設密碼並登出所有裝置。</li>
+<li>🔴 網站使用Movable Type：先備份資料庫，再更新到9.3.3、9.0.13或8.8.9（Premium 2.x版更新到2.21），完成後刪除mt-wizard.cgi和mt-check.cgi。網站委外的公司，請廠商確認。</li>
+<li>🔴 自己管理cPanel主機並使用Acronis備份外掛：1.9.3版更新到1.9.3.1040；1.9.4版還沒有修正版，先向原廠確認做法。使用代管主機的公司，問主機商是否已更新。</li>
+<li>🟡 有Linux檔案伺服器或NAS：查原廠有沒有Samba的更新，並確認139和445連接埠沒有從網際網路連得到。公司內部分享檔案仍會用到，不要全部關閉。</li>
+<li>🟡 把公司和員工的iPhone更新到iOS 27.3.1，還在用iOS 26的也要升級；XS、XS Max和XR更新到18.7.13。</li>
+<li>🟡 告訴員工：廠商傳來的檢測工具，先用原本留存的電話確認再執行；驗證碼不告訴任何人。</li>
+
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>資安新聞 (8)</h2>
+            
+        <div class="event-card">
+            <h3><a href="https://www.ithome.com.tw/news/181655" target="_blank" rel="noopener">一週內至少9家上市櫃公司公告資安事件，有員工、會員或經銷商資料遭存取</a></h3>
+            <p class="event-meta">iThome · 2026-12-24</p>
+            <p>12月21日到26日，展碁國際、美好證券、同致、國巨、揚秦、宜鼎、研華、雄獅和晶豪科公告遭攻擊或疑似入侵。宜鼎的部分履歷和員工姓名、公務信箱，以及揚秦的部分會員資料遭存取；展碁的經銷商窗口資料可能遭存取；晶豪科確認部分資料外洩，內容還在釐清。同致仍在調查影響和是否外洩，其他公司初步評估沒有重大影響。目前沒有公開證據顯示這些事件有關。</p>
+        </div>
+        
+        <div class="event-card">
+            <h3><a href="https://www.cna.com.tw/news/afe/202612240308.aspx" target="_blank" rel="noopener">國泰世華網銀遭攻擊、瑞興銀行疑遭駭，部分網路服務暫停</a></h3>
+            <p class="event-meta">中央社 · 2026-12-24</p>
+            <p>12月20日，境外IP嘗試登入國泰世華網銀，部分客戶收到不是自己要求的驗證簡訊或帳號被鎖，銀行暫停網頁版網銀。12月24日，瑞興銀行說疑似有駭客開立數位帳戶，關閉數位開戶、網銀和行動網銀。兩家都說目前沒有發現客戶損失或個資外洩，調查還在進行。公司若用網銀付款，請準備臨櫃等備用方式；驗證碼不要告訴任何人。</p>
+        </div>
+        
+        <div class="event-card">
+            <h3><a href="https://www.ettoday.net/news/20261224/3294346.htm" target="_blank" rel="noopener">台灣好市多870筆會員資料遭存取，511筆含身分證字號</a></h3>
+            <p class="event-meta">ETtoday · 2026-12-24</p>
+            <p>好市多12月24日說明，外部攻擊者盜用會員帳號，異常存取系統。511筆包含姓名、電子郵件、電話、地址和身分證字號，另外359筆只有會員卡號，密碼和完整信用卡資料沒有外洩。好市多已通知受影響的會員。接到自稱好市多、要求提供密碼或付款資料的電話，請改打官方客服查證。</p>
+        </div>
+        
+        <div class="event-card">
+            <h3><a href="https://money.udn.com/money/story/5648/9960980" target="_blank" rel="noopener">刑事局誤封CloudFront共用網域，合法網站斷線約1.5小時</a></h3>
+            <p class="event-meta">經濟日報 · 2026-12-24</p>
+            <p>12月23日下午，刑事局要封鎖詐騙網站時，把許多網站共用的cloudfront.net整個列入名單。封鎖從16:51到18:25，部分中華電信用戶到晚上7點半左右才恢復。公視新聞網和部分電商平台受影響；LINE Pay同時段也無法付款，但還沒有官方說法證實是同一原因。刑事局承認沒有先比對白名單。網站放在共用雲端網域的公司，請先想好斷線時怎麼通知客人和收款。</p>
+        </div>
+        
+        <div class="event-card">
+            <h3><a href="https://www.ithome.com.tw/news/181531" target="_blank" rel="noopener">駭客盜用維護廠商的客服帳號，假裝幫政府機關檢測電腦</a></h3>
+            <p class="event-meta">iThome · 2026-12-21</p>
+            <p>資安署公布，駭客先入侵委外廠商員工的電腦，再用廠商的客服帳號傳訊息給機關人員，請對方執行「檢測工具」。壓縮檔裡有正常程式，也夾帶惡意檔案。機關人員覺得不對勁，沒有執行，清查後沒有電腦受害。中小企業也常靠廠商遠端維護：收到廠商傳來的工具，先用原本留存的電話確認，再決定要不要執行。</p>
+        </div>
+        
+        <div class="event-card">
+            <h3><a href="https://www.huntress.com/blog/hostile-harbor-phishing-kit" target="_blank" rel="noopener">新釣魚工具盜用265家組織的Microsoft 365帳號，只改密碼不夠</a></h3>
+            <p class="event-meta">Huntress · 2026-12-14</p>
+            <p>資安公司Huntress統計，這套工具涉及265家組織的286個帳號，成功登入逾2,890次。信件多半從已被盜的往來客戶信箱寄出，假裝是發票或文件，再把人帶到假的微軟登入頁。得手後最快18秒就加入駭客自己的驗證器，改密碼後仍可能進得去。懷疑被盜時，要登出所有裝置、刪除陌生的驗證器和信箱規則，再改密碼。建議改用實體金鑰或密碼金鑰（passkey），管理員和財務先換。</p>
+        </div>
+        
+        <div class="event-card">
+            <h3><a href="https://www.tenable.com/blog/frequently-asked-questions-about-papercut-ngmf-zero-day-vulnerabilities" target="_blank" rel="noopener">列印管理系統PaperCut遭攻擊，修正版預定台灣時間12月29日早上釋出</a></h3>
+            <p class="event-meta">Tenable · 2026-12-24</p>
+            <p>PaperCut在12月24日表示，有人針對能從網際網路連到的NG和MF伺服器發動攻擊，並用AI串接多個漏洞。修正版26.0.8和25.0.15預定台灣時間12月29日早上7點釋出；24版以前不會有修正，要先升級到26版。現在先擋掉外部連線，並檢查有沒有陌生的管理員帳號；沒有對外的伺服器也要更新。若懷疑已遭入侵，原廠建議重建伺服器，再用乾淨的備份還原。</p>
+        </div>
+        
+        <div class="event-card">
+            <h3><a href="https://securityaffairs.com/206148/hacking/apple-fixes-exploited-iphone-zero-day-and-serious-tls-security-flaw.html" target="_blank" rel="noopener">Apple修補可能已遭利用的iPhone漏洞；Meta也警告舊版iOS遭攻擊</a></h3>
+            <p class="event-meta">Security Affairs · 2026-12-22</p>
+            <p>Apple在12月21日修補備份功能的漏洞CVE-2026-145459，並說它可能已被用來攻擊特定人士。Meta另外警告，有惡意程式攻擊沒更新的iPhone，只要打開受感染的網頁就可能中招，只更新臉書或IG的App沒有用。iPhone 11以後的機型請更新到iOS 27.3.1；XS、XS Max和XR請更新到18.7.13，但這版沒有列出備份漏洞的修補，Apple也沒說舊機型是否受影響。</p>
+        </div>
+        
+        </section>
+
+        <section>
+            <h2>漏洞追蹤 (7)</h2>
+            <table>
+                <thead>
+                    <tr><th>CVE ID</th><th>描述</th><th>嚴重性</th><th>CVSS</th></tr>
+                </thead>
+                <tbody>
+        <tr>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125615" target="_blank">CVE-2026-125615</a></td>
+            <td>網站系統Movable Type免登入執行指令，已遭利用，請更新到9.3.3、9.0.13或8.8.9</td>
+            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
+            <td>9.8</td>
+        </tr>
+        
+        <tr>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152070" target="_blank">CVE-2026-152070</a></td>
+            <td>cPanel主機的Acronis備份外掛可被用來取得最高權限，已遭利用，請更新到1.9.3.1040</td>
+            <td style="color: #f97316; font-weight: 600;">HIGH</td>
+            <td>8.8</td>
+        </tr>
+        
+        <tr>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145459" target="_blank">CVE-2026-145459</a></td>
+            <td>iPhone備份功能漏洞，可能已用於針對特定人士的攻擊，請更新到iOS 27.3.1</td>
+            <td style="color: #f97316; font-weight: 600;">HIGH</td>
+            <td>7.0</td>
+        </tr>
+        
+        <tr>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152654" target="_blank">CVE-2026-152654</a></td>
+            <td>SonicWall SMA 1000免登入繞過驗證，疑似已有攻擊，請更新到12.4.3-04052</td>
+            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
+            <td>9.8</td>
+        </tr>
+        
+        <tr>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125632" target="_blank">CVE-2026-125632</a></td>
+            <td>檔案分享軟體Samba免登入就能偷走帳號的密碼資料，攻擊程式已公開，NAS也要留意原廠更新</td>
+            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
+            <td>9.8</td>
+        </tr>
+        
+        <tr>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135113" target="_blank">CVE-2026-135113</a></td>
+            <td>用Samba當網域控制站的公司，免登入就可能被執行程式，請更新到4.25.4、4.24.11或4.23.15</td>
+            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
+            <td>9.8</td>
+        </tr>
+        
+        <tr>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126983" target="_blank">CVE-2026-126983</a></td>
+            <td>Windows檔案分享（SMB）漏洞還沒有更新，能攔截網路的人可能竄改檔案，先照微軟建議調整設定</td>
+            <td style="color: #f97316; font-weight: 600;">HIGH</td>
+            <td>7.4</td>
+        </tr>
+        </tbody>
+            </table>
+        </section>
+
+        
+
+        <footer>
+            <p>
+                <a href="../feed.xml">訂閱 RSS</a> ·
+                由 <a href="https://github.com/AstroicerS/security-weekly-mcp">security-weekly-mcp</a> 生成
+            </p>
+        </footer>
+    </div>
+</body>
+</html>

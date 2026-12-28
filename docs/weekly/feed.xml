@@ -6,8 +6,21 @@
     <description>台灣資安週報，每週更新最新資安威脅、漏洞與新聞</description>
     <language>zh-TW</language>
     <atom:link href="https://glossary.astroicers.link/weekly/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 26 Dec 2026 23:28:24 +0800</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 09:53:02 +0800</lastBuildDate>
     <generator>security-weekly-mcp RSS Generator</generator>
+    <item>
+      <title>資安週報 2026/12/21 - 2026/12/27</title>
+      <link>https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-52.html</link>
+      <guid isPermaLink="false">SEC-WEEKLY-2026-52</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0800</pubDate>
+      <description>威脅等級：高
+本期收錄 8 則事件、7 個漏洞
+
+重點新聞：
+• 一週內至少9家上市櫃公司公告資安事件，有員工、會員或經銷商資料遭存取
+• 國泰世華網銀遭攻擊、瑞興銀行疑遭駭，部分網路服務暫停
+• 台灣好市多870筆會員資料遭存取，511筆含身分證字號</description>
+    </item>
     <item>
       <title>資安週報停刊期間總整理 2026/10/12 - 2026/12/20</title>
       <link>https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-42-51.html</link>
@@ -292,21 +305,6 @@
 • Splunk Enterprise 重大 RCE 漏洞 CVE-2026-20253（CVSS 9.8）允許未授權...
 
 相關術語：KEV, CVE, CVSS, RCE, Rootkit</description>
-    </item>
-    <item>
-      <title>資安週報 2026/06/01 - 2026/06/07</title>
-      <link>https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-23.html</link>
-      <guid isPermaLink="false">SEC-WEEKLY-2026-23</guid>
-      <pubDate>Mon, 08 Jun 2026 00:00:00 +0800</pubDate>
-      <description>威脅等級：升高
-本期收錄 13 則事件、12 個漏洞
-
-重點新聞：
-• Miasma蠕蟲供應鏈攻擊入侵73個Microsoft GitHub儲存庫
-• Cisco Catalyst SD-WAN Manager CVE-2026-20245零時差漏洞遭積極利用（全年...
-• IronWorm與Miasma雙波攻擊衝擊npm生態系，逾700個程式碼庫遭汙染
-
-相關術語：CVSS, OAuth, Cybersecurity, Vulnerability, SSRF</description>
     </item>
   </channel>
 </rss>
