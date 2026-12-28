@@ -21,7 +21,6 @@
 - 新增測試覆蓋：`TestFindTerms`（3 項）、`TestValidate`（3 項）對應 SPEC-001 DW-2/DW-3
 
 ### Changed
-- 術語頁的網頁標題加上中文名稱，例如「Access Log 存取日誌」；頁面大標和網址不變
 - 更新 README：移除 Monorepo 遷移警告，修正術語數量至實際值（428），新增 `pending/` 說明
 - 更新 `.gitignore`：改為精確排除 docs 子目錄（保留 docs/adr、docs/specs）
 
