@@ -228,6 +228,15 @@ def generate_term_json(term: dict) -> dict:
     }
 
 
+def category_page_name(cat_id: str, term_ids: set[str]) -> str:
+    """Return the category page's file stem, kept apart from term pages.
+
+    glossary/malware.md 和 glossary/malware/index.md 會發布到同一個網址，
+    分類和術語同名時，分類頁改用另一個檔名，兩頁才都看得到。
+    """
+    return f"{cat_id}_category" if cat_id in term_ids else cat_id
+
+
 def generate_category_page(cat_id: str, cat_terms: list[dict], categories: dict[str, dict]) -> str:
     """Generate a category-specific glossary page."""
     cat = categories.get(cat_id, {})
@@ -305,12 +314,13 @@ def generate_glossary_index(terms: list[dict], categories: dict[str, dict]) -> s
     ]
 
     # Generate category links
+    term_ids = {term["id"] for term in terms}
     for cat_id in sorted(counts.keys()):
         cat = categories.get(cat_id, {})
         cat_name = cat.get("name_zh", cat_id)
         cat_icon = cat.get("icon", "📚")
         count = counts[cat_id]
-        lines.append(f"| [{cat_icon} {cat_name}]({cat_id}.md) | {count} |")
+        lines.append(f"| [{cat_icon} {cat_name}]({category_page_name(cat_id, term_ids)}.md) | {count} |")
 
     lines.append("")
     return "\n".join(lines)
@@ -587,7 +597,7 @@ def main():
 
     for cat_id, cat_terms in by_category.items():
         page_content = generate_category_page(cat_id, cat_terms, categories)
-        (GLOSSARY_DIR / f"{cat_id}.md").write_text(page_content, encoding="utf-8")
+        (GLOSSARY_DIR / f"{category_page_name(cat_id, known_ids)}.md").write_text(page_content, encoding="utf-8")
 
     print(f"  Generated {len(by_category)} category pages")
 
