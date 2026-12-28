@@ -36,9 +36,15 @@ theme:
   icon:
     repo: fontawesome/brands/github
 
-# 樣板是給產生器用的，不要跟著發布
+# 樣板是給產生器用的，ADR 和 SPEC 是內部文件，都不要跟著發布
 exclude_docs: |
-  /overrides/partials/
+  /overrides/
+  /adr/
+  /specs/
+
+# 把每一期週報放進列表頁和網站地圖
+hooks:
+  - scripts/docs_hooks.py
 
 plugins:
   - search:
