@@ -30,58 +30,7 @@ hide:
 
 ## 歷史週報
 
-<div class="report-list" id="report-list">
-載入中...
-</div>
-
-<script>
-(function() {
-  const reportList = document.getElementById('report-list');
-  const reportsDir = 'reports/';
-
-  // 從 feed.xml 動態讀取週報清單
-  fetch('feed.xml')
-    .then(r => r.text())
-    .then(xml => {
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(xml, 'application/xml');
-      const items = doc.querySelectorAll('item');
-      if (items.length === 0) {
-        reportList.innerHTML = '<p>尚無週報，請訂閱 RSS 以獲取最新通知。</p>';
-        return;
-      }
-      let html = '<div class="report-grid">';
-      items.forEach(item => {
-        const title = item.querySelector('title').textContent;
-        const guid = item.querySelector('guid').textContent;
-        const pubDate = item.querySelector('pubDate').textContent;
-        // 以台灣時間顯示發布日，避免換算成 UTC 後少一天
-        const date = new Date(pubDate).toLocaleDateString('sv-SE', { timeZone: 'Asia/Taipei' });
-        const weekMatch = guid.match(/(\d+)$/);
-        const weekNum = weekMatch ? weekMatch[1] : '';
-        const year = guid.match(/(\d{4})/);
-        const yearStr = year ? year[1] : '';
-        // 跨週的總整理（例如 SEC-WEEKLY-2026-42-51）標出週次範圍
-        const range = guid.match(/-(\d{2})-(\d{2})$/);
-        const label = range
-          ? `${yearStr} 年第 ${parseInt(range[1])} 至 ${parseInt(range[2])} 週總整理`
-          : `${yearStr} 年第 ${parseInt(weekNum)} 週`;
-        html += `
-          <a href="${reportsDir}${guid}.html" class="report-card">
-            <div class="report-id">${guid}</div>
-            <div class="report-title">${label}</div>
-            <div class="report-date">${date}</div>
-          </a>
-        `;
-      });
-      html += '</div>';
-      reportList.innerHTML = html;
-    })
-    .catch(() => {
-      reportList.innerHTML = '<p>無法載入週報清單，請<a href="feed.xml">查看 RSS Feed</a>。</p>';
-    });
-})();
-</script>
+<!-- weekly-reports -->
 
 <style>
 .report-grid {
