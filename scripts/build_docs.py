@@ -73,6 +73,18 @@ def iter_references(references: dict) -> list[tuple[str, str]]:
     return result
 
 
+def term_page_title(term: dict) -> str:
+    """網頁標題：英文加中文，例如「Access Log 存取日誌」。
+
+    只影響瀏覽器分頁、搜尋結果和轉貼時看到的標題，頁面上的大標不變。
+    其中一個名稱已經含有另一個時不重複，例如「LockBit 勒索軟體」。
+    """
+    term_en, term_zh = term["term_en"].strip(), term["term_zh"].strip()
+    if term_zh in term_en:
+        return term_en
+    return term_zh if term_en in term_zh else f"{term_en} {term_zh}"
+
+
 def generate_term_markdown(term: dict, categories: dict[str, dict], known_ids: set[str]) -> str:
     """Generate markdown content for a single term.
 
@@ -94,6 +106,8 @@ def generate_term_markdown(term: dict, categories: dict[str, dict], known_ids: s
 
     lines = [
         "---",
+        # JSON 字串也是合法的 YAML 字串，名稱裡有引號或冒號也不會壞
+        f"title: {json.dumps(term_page_title(term), ensure_ascii=False)}",
         f'description: "{brief_escaped}"',
         f'term_en: "{term_en}"',
         f'term_zh: "{term_zh}"',
