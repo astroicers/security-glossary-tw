@@ -149,7 +149,7 @@
 
         <section>
             <h2>本期總覽</h2>
-            <p>停刊十週，台灣的事故有兩個共同點。第一，出事的常是供應商。開店平台、電子發票、訂位、售票和網銀系統各出一次事，就牽連數家到上千家客戶。第二，攻擊變快。攻擊者用AI代理自動找漏洞，NemesIIS在公開後很快遭大量利用，主管機關也把修補與通報時限定為72小時。中小企業的第一步，是知道哪些廠商握有自己的客戶資料，以及哪些對外系統還沒更新。</p>
+            <p>停刊十週，台灣的事故有兩個共同點。第一，出事的常是供應商。開店平台、電子發票、訂位、售票和網銀系統各出一次事，就牽連數家到上千家客戶。第二，攻擊變快。攻擊者用AI代理自動找漏洞，NemesIIS在公開後很快遭大量利用，主管機關也把修補與通報時限定為72小時。中小企業的第一步，是知道哪些廠商握有自己的客戶資料，以及哪些對外系統還沒更新。（12月28日更正：Drupal、vCenter、GitLab和PHP在11月底到12月中又有新的更新，本頁12月22日刊出時沒有寫進去。漏洞表已改成現在應更新到的版本。）</p>
         </section>
 
         <section>
@@ -158,7 +158,7 @@
                 <ul>
                     <li>🔴 有對外網站跑在Windows IIS上：確認12月8日的.NET Framework更新和12月10日的緊急更新都已安裝，並重新開機。</li>
 <li>🔴 自己架Exchange：確認緊急緩解已套用。還在用2016或2019的公司，排定移轉時程，這兩版不會再有更新。</li>
-<li>🔴 使用VPN、vCenter、GitLab、PHP或Drupal：依下方漏洞表核對版本。Ivanti VPN和Drupal在10月、11月更新過的，還要再更新一次。</li>
+<li>🔴 使用VPN、vCenter、GitLab、PHP或Drupal：依下方漏洞表核對版本。這幾項在10月、11月更新過的，多半還要再更新一次。</li>
 <li>🔴 盤點手上有客戶資料的外部廠商，例如開店平台、電子發票、訂位和售票系統，記下窗口、資料欄位與合約裡的通報時限。</li>
 <li>🟡 先寫好個資外洩通知範本，指定誰能核准發送。數發部的要求是72小時內通報並通知當事人。</li>
 <li>🟡 刪除不需要的個資，例如舊訂單、身分證字號和生日。沒有保存的資料不會外洩。</li>
@@ -275,21 +275,21 @@
         
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123890" target="_blank">CVE-2026-123890</a></td>
-            <td>VMware vCenter免登入繞過驗證，9月起遭利用，沒有替代緩解方式</td>
+            <td>VMware vCenter免登入繞過驗證，9月起遭利用；11月、12月又再修補，請更新到9.1.2.0100、9.0.2.0400或8.0 U3n</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
             <td>9.8</td>
         </tr>
         
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97229" target="_blank">CVE-2026-97229</a></td>
-            <td>GitLab自管版免登入執行程式，請更新到19.4.2、19.3.5或19.2.8以上</td>
+            <td>GitLab自管版免登入執行程式；12月15日又修補重大漏洞，請更新到19.6.4或19.5.11以上</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
             <td>10.0</td>
         </tr>
         
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-109618" target="_blank">CVE-2026-109618</a></td>
-            <td>PHP2Shell：PHP免登入執行程式，搭配Apache mod_php的網站風險最高</td>
+            <td>PHP2Shell：PHP免登入執行程式，搭配Apache mod_php風險最高，請更新到8.6.1、8.5.14、8.4.29、8.3.38或8.2.37</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
             <td>9.2</td>
         </tr>
@@ -310,7 +310,7 @@
         
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-132165" target="_blank">CVE-2026-132165</a></td>
-            <td>Drupal安裝程式可被用來接管網站，請直接更新到11.4.14、11.3.23或10.6.23</td>
+            <td>Drupal安裝程式可被用來接管網站；12月16日又修補另一個已遭利用的漏洞，請更新到12.0.1、11.5.1、11.4.15或10.6.24</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
             <td>9.8</td>
         </tr>
