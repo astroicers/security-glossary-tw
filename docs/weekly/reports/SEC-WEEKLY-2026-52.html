@@ -159,14 +159,14 @@
 
         <section>
             <h2>本期總覽</h2>
-            <p>本週至少9家上市櫃公司公告資安事件，國泰世華網銀遭攻擊，瑞興銀行也疑似遭駭。另外兩起事件都是冒用信任：駭客用維護廠商的客服帳號、往來客戶的信箱來騙人。中小企業這週先做兩件事：檢查Microsoft 365有沒有陌生的驗證器和信箱規則；PaperCut先擋住外部連線、等12月29日的修正版，Movable Type則馬上更新。</p>
+            <p>本週至少9家上市櫃公司公告資安事件，國泰世華網銀遭攻擊，瑞興銀行也疑似遭駭。另外兩起事件都是冒用信任：駭客用維護廠商的客服帳號、往來客戶的信箱來騙人。中小企業這週先做兩件事：檢查Microsoft 365有沒有陌生的驗證器和信箱規則；PaperCut和Movable Type都有修正版，馬上更新。（12月29日更新：PaperCut修正版已釋出，相關內容已改寫。）</p>
         </section>
 
         <section>
             <h2>行動建議</h2>
             <div class="actions">
                 <ul>
-                    <li>🔴 使用PaperCut NG或MF：現在就擋掉外部連線，12月29日早上修正版釋出後，更新到26.0.8或25.0.15。24版和更早的版本要先升級到26版。</li>
+                    <li>🔴 使用PaperCut NG或MF：先備份，再把主伺服器和各據點的伺服器一起更新到26.0.8；要留在25版的裝25.0.15，但伺服器是macOS或Linux的請裝26.0.8。24版和更早的版本沒有修正，也要換到26.0.8。更新完成前擋掉外部連線。取件站（Release Station）裝在其他電腦上的，要先照原廠的升級檢查表設定，否則更新後會連不上。</li>
 <li>🔴 使用Microsoft 365：檢查每個帳號的驗證方式、信箱規則和已授權的應用程式。發現不認得的就刪除，同時重設密碼並登出所有裝置。</li>
 <li>🔴 網站使用Movable Type：先備份資料庫，再更新到9.3.3、9.0.13或8.8.9（Premium 2.x版更新到2.21），完成後刪除mt-wizard.cgi和mt-check.cgi。網站委外的公司，請廠商確認。</li>
 <li>🔴 自己管理cPanel主機並使用Acronis備份外掛：1.9.3版更新到1.9.3.1040；1.9.4版還沒有修正版，先向原廠確認做法。使用代管主機的公司，問主機商是否已更新。</li>
@@ -218,9 +218,9 @@
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.tenable.com/blog/frequently-asked-questions-about-papercut-ngmf-zero-day-vulnerabilities" target="_blank" rel="noopener">列印管理系統PaperCut遭攻擊，修正版預定台灣時間12月29日早上釋出</a></h3>
-            <p class="event-meta">Tenable · 2026-12-24</p>
-            <p>PaperCut在12月24日表示，有人針對能從網際網路連到的NG和MF伺服器發動攻擊，並用AI串接多個漏洞。修正版26.0.8和25.0.15預定台灣時間12月29日早上7點釋出；24版以前不會有修正，要先升級到26版。現在先擋掉外部連線，並檢查有沒有陌生的管理員帳號；沒有對外的伺服器也要更新。若懷疑已遭入侵，原廠建議重建伺服器，再用乾淨的備份還原。</p>
+            <h3><a href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/" target="_blank" rel="noopener">列印管理系統PaperCut遭攻擊，修正版26.0.8和25.0.15已釋出</a></h3>
+            <p class="event-meta">PaperCut · 2026-12-29</p>
+            <p>PaperCut證實，少數能從網際網路連到的NG和MF伺服器遭攻擊，駭客最多串接4個漏洞來執行程式。12月29日釋出的26.0.8和25.0.15修好7個漏洞，最嚴重的是CVE-2026-160619和CVE-2026-160620（<a href="https://glossary.astroicers.link/glossary/cvss" class="term-link" title="通用漏洞評分系統">CVSS</a> 4.0版評9.2分）。沒有對外的也要更新。更新趕不走已經進來的人，還要檢查有沒有很像管理員的帳號、陌生的掃描動作；懷疑遭入侵就重建伺服器，用乾淨的備份還原。</p>
         </div>
         
         <div class="event-card">
@@ -290,6 +290,19 @@
             </table>
         </section>
 
+        
+        <section class="terms-section">
+            <h2>📚 本期術語 (1)</h2>
+            <div class="terms-grid">
+                
+            <div class="term-card">
+                <h3><a href="https://glossary.astroicers.link/glossary/cvss" target="_blank">CVSS</a></h3>
+                <p class="term-zh">通用漏洞評分系統</p>
+                <p class="term-def">評估漏洞嚴重程度的標準化計分系統</p>
+            </div>
+            
+            </div>
+        </section>
         
 
         <footer>
