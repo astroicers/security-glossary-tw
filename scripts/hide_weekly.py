@@ -25,7 +25,11 @@ search:
 # 資安週報
 
 資安週報已停止公開。術語庫照常開放，請到[術語總覽](../glossary/index.md)。
+
+<!-- weekly-reports -->
 """
+# PAGE 最後那行是 docs_hooks.py 放週報清單的位置，少了會停止建站。檔案都拿掉了，放進去的是空清單。
+
 FEED = """<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>

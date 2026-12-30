@@ -38,6 +38,38 @@ jobs:
         run: |
           python -m pytest tests/ -v --tb=short --ignore=tests/test_yaml_validation.py --ignore=tests/test_glossary.py
 
+  build-site:
+    # 和 pages.yml 一樣的指令，合併前先確定網站建得起來
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install mkdocs-material pyyaml
+
+      - name: Build documentation
+        run: |
+          python scripts/build_docs.py
+          python scripts/hide_weekly.py
+          mkdocs build
+
+      - name: Check that no weekly report is published
+        run: |
+          test -f site/weekly/index.html
+          grep -q "已停止公開" site/weekly/index.html
+          grep -q "SEC-WEEKLY-CLOSED" site/weekly/feed.xml
+          test ! -e site/weekly/reports
+          if grep -rlE "SEC-WEEKLY-[0-9]" site; then exit 1; fi
+          echo "網頁：$(find site -name '*.html' | wc -l)，網站地圖：$(grep -c '<loc>' site/sitemap.xml)"
+          grep "weekly" site/sitemap.xml || true
+
   lint-yaml:
     runs-on: ubuntu-latest
     steps:
