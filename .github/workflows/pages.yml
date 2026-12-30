@@ -34,6 +34,7 @@ jobs:
       - name: Build documentation
         run: |
           python scripts/build_docs.py
+          python scripts/hide_weekly.py  # 公開網站不放週報，檔案留在 repo
           mkdocs build
 
       - name: Setup Pages
