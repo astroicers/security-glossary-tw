@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OpenClaw AI Agent Flaws Could Enable Prompt Injection and…｜資安週報 - 第11週</title>
-    <meta name="description" content="本期重點：OpenClaw AI Agent Flaws Could Enable Prompt Injection and…；GlassWorm Supply-Chain Attack Abuses 72 Open VSX…。">
+    <title>Chrome兩個漏洞已遭利用，請更新並重新啟動瀏覽器｜資安週報 2026/03/09 - 03/15</title>
+    <meta name="description" content="本期重點：Chrome兩個漏洞已遭利用，請更新並重新啟動瀏覽器；自動化工具n8n的漏洞已遭利用，登入的人可能執行任意程式；新美齊部分系統遭網路攻擊，請外部專家協助。">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="資安週報">
     <meta property="og:locale" content="zh_TW">
-    <meta property="og:title" content="OpenClaw AI Agent Flaws Could Enable Prompt Injection and…｜資安週報 - 第11週">
-    <meta property="og:description" content="本期重點：OpenClaw AI Agent Flaws Could Enable Prompt Injection and…；GlassWorm Supply-Chain Attack Abuses 72 Open VSX…。">
+    <meta property="og:title" content="Chrome兩個漏洞已遭利用，請更新並重新啟動瀏覽器｜資安週報 2026/03/09 - 03/15">
+    <meta property="og:description" content="本期重點：Chrome兩個漏洞已遭利用，請更新並重新啟動瀏覽器；自動化工具n8n的漏洞已遭利用，登入的人可能執行任意程式；新美齊部分系統遭網路攻擊，請外部專家協助。">
     <meta property="og:url" content="https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-11.html">
     <meta property="og:image" content="https://glossary.astroicers.link/assets/og-weekly.png">
     <meta property="og:image:width" content="1200">
@@ -131,6 +131,11 @@
         }
         footer { margin-top: 3rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; }
         footer a { color: var(--primary); text-decoration: none; }
+        .viewpoint { margin-top: 0.75rem; padding-left: 0.75rem; border-left: 3px solid var(--primary); }
+        .viewpoint-note { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem; }
+        .sources-section { font-size: 0.875rem; }
+        .sources-section li { margin-left: 1.25rem; }
+        .sources-section p { color: var(--text-muted); margin-top: 0.5rem; }
     </style>
 </head>
 <body>
@@ -138,207 +143,126 @@
         <a href="../" class="back-link">&larr; 返回週報列表</a>
 
         <header>
-            <h1>資安週報 - 第11週</h1>
+            <h1>資安週報 2026/03/09 - 2026/03/15</h1>
             <p class="meta">報告編號：SEC-WEEKLY-2026-11 · 發布日期：2026-03-16</p>
         </header>
 
         <div class="summary-grid">
             <div class="summary-card">
-                <div class="value" style="color: #eab308;">升高</div>
+                <div class="value" style="color: #f97316;">高</div>
                 <div class="label">威脅等級</div>
             </div>
             <div class="summary-card">
-                <div class="value">15</div>
+                <div class="value">5</div>
                 <div class="label">資安事件</div>
             </div>
             <div class="summary-card">
-                <div class="value">20</div>
+                <div class="value">5</div>
                 <div class="label">漏洞數量</div>
             </div>
         </div>
 
         <section>
+            <h2>本期總覽</h2>
+            <p>本週Chrome有兩個漏洞已遭利用，自動化工具n8n去年12月公布的漏洞也被列入已遭利用清單。新美齊公告部分系統遭攻擊。中小企業先做兩件事：全公司把Chrome重新啟動一次；確認公司有沒有人在用n8n，有就更新。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號是最低要更新到的版本，現在請直接裝原廠最新的版本。）</p>
+        </section>
+
+        <section>
             <h2>行動建議</h2>
             <div class="actions">
                 <ul>
-                    <li>🔴 檢查並更新所有系統安全補丁</li>
-<li>🟡 檢視和強化網路監控措施</li>
-<li>🟡 進行員工資安意識訓練</li>
+                    <li>🔴 全公司把Chrome關掉再打開，到「關於Google Chrome」確認已經是最新版。</li>
+<li>🔴 使用n8n：更新到最新版，登入頁不要開放到網際網路。流程轉到現任同事的帳號後，再刪掉不用的帳號，並逐一更換存在裡面的重要金鑰。</li>
+<li>🔴 使用HPE Aruba AOS-CX交換器或Ivanti Endpoint Manager：請維護廠商更新，管理頁面只讓管理用的電腦連得到。</li>
+<li>🟡 檢查辦公室有哪些電視盒、攝影機和其他連網設備，沒有人說得出用途的先拔掉，要留的更新後放到訪客網路。</li>
+<li>🟡 收到補繳規費或改匯款帳號的信，從官網查電話打過去確認，不用信裡的電話。</li>
+<li>🟡 找一天實際還原一次備份，並把維護廠商的緊急電話印在紙上。</li>
 
                 </ul>
             </div>
         </section>
 
         <section>
-            <h2>資安新聞 (15)</h2>
+            <h2>資安新聞 (5)</h2>
+            <p class="viewpoint-note">每則先寫公告和紀錄裡查得到的事實。標明「我們的觀點」的段落，是坤安科技根據這些事實做的判斷和建議。</p>
             
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/03/openclaw-ai-agent-flaws-could-enable.html" target="_blank" rel="noopener">OpenClaw AI Agent Flaws Could Enable Prompt Injection and Data Exfiltration</a></h3>
-            <p class="event-meta">The Hacker News · </p>
-            <p>China&#x27;s National Computer Network Emergency Response Technical Team (CNCERT) has issued a warning about the security stemming from the use of OpenClaw (formerly Clawdbot and Moltbot), an open-source a…</p>
+            <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-3909" target="_blank" rel="noopener">Chrome兩個漏洞已遭利用，請更新並重新啟動瀏覽器</a></h3>
+            <p class="event-meta">NVD · 2026-03-13</p>
+            <p><a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2026-3909和CVE-2026-3910都在3月13日公布，評分都是8.8，CISA同一天列入已遭利用漏洞清單。前一個出在畫面繪圖的元件，後一個出在執行網頁程式的元件，兩個都可以用惡意網頁觸發。更新到146.0.7680.80或更新的版本，兩個就都修好。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>Chrome平常會自己下載更新，但要重新啟動才會換成新版。我們認為小公司最容易漏的就是這一步，因為員工的分頁可能一開就是好幾天。建議約一個時間，請全公司關掉Chrome再打開，並到「關於Google Chrome」看版本。其他瀏覽器也各自檢查一次更新。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/03/glassworm-supply-chain-attack-abuses-72.html" target="_blank" rel="noopener">GlassWorm Supply-Chain Attack Abuses 72 Open VSX Extensions to Target Developers</a></h3>
-            <p class="event-meta">The Hacker News · </p>
-            <p><a href="https://glossary.astroicers.link/glossary/cybersecurity" class="term-link" title="網路安全">Cybersecurity</a> researchers have flagged a new iteration of the GlassWorm campaign that they say represents a &quot;significant escalation&quot; in how it propagates through the Open VSX registry. &quot;Instead of req…</p>
+            <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-68613" target="_blank" rel="noopener">自動化工具n8n的漏洞已遭利用，登入的人可能執行任意程式</a></h3>
+            <p class="event-meta">NVD · 2026-03-11</p>
+            <p>n8n把不同的服務串在一起，自動跑流程。CVE-2025-68613讓已經登入的使用者，透過流程裡的運算式執行程式。這個漏洞在2025年12月公布，1.120.4、1.121.1和1.122.0已修好；CISA在2026年3月11日把它列入已遭利用漏洞清單。GitHub給9.9分，NVD給8.8分。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>這類工具常存著信箱、雲端硬碟和收款服務的金鑰，我們認為真正的風險是它能打開多少扇門。建議更新後做三件事：登入頁不要開放到網際網路；先把流程轉到現任同事的帳號，再刪掉離職和共用的帳號；重要金鑰一把一把換，換完測試流程有沒有正常跑。不知道公司有沒有用，就問負責自動化或行銷的同事。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/03/chinese-hackers-target-southeast-asian.html" target="_blank" rel="noopener">Chinese Hackers Target Southeast Asian Militaries with AppleChris and MemFun Malware</a></h3>
-            <p class="event-meta">The Hacker News · </p>
-            <p>A suspected China-based <a href="https://glossary.astroicers.link/glossary/cyber_espionage" class="term-link" title="網路間諜活動">cyber espionage</a> operation has targeted Southeast Asian military organizations as part of a <a href="https://glossary.astroicers.link/glossary/state_sponsored" class="term-link" title="國家支持的">state-sponsored</a> campaign that dates back to at least 2020. Palo Alto Networks Unit 42…</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/3d2068fd-1257-4cb0-ae3f-5344de6ae9d1/" target="_blank" rel="noopener">新美齊部分系統遭網路攻擊，請外部專家協助</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-03-15</p>
+            <p>資安院第36期資安週報整理的公司公告中，新美齊在3月15日說有一部分電腦系統受到攻擊，已啟動防禦和復原，請外部資安專家協助，並會追查原因。公司評估對財務、業務和營運沒有重大影響。整理的內容沒有寫攻擊手法，也沒有提到資料有沒有外洩。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>3月15日是星期日。我們建議拿這個情境問自己：週末系統全部打不開，先打給誰、星期一怎麼接單和收款？把維護廠商的緊急電話和備份放在哪裡印在紙上，因為到時候電腦可能也打不開。另外找一天實際還原一次備份，確認真的救得回來。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://krebsonsecurity.com/2026/03/iran-backed-hackers-claim-wiper-attack-on-medtech-firm-stryker/" target="_blank" rel="noopener">Iran-Backed Hackers Claim Wiper Attack on Medtech Firm Stryker</a></h3>
-            <p class="event-meta">Krebs on Security · </p>
-            <p>A <a href="https://glossary.astroicers.link/glossary/hacktivist" class="term-link" title="駭客行動主義者">hacktivist</a> group with links to Iran&#x27;s intelligence agencies is claiming responsibility for a data-wiping attack against Stryker, a global medical technology company based in Michigan. News reports o…</p>
+            <h3><a href="https://www.ic3.gov/PSA/2026/PSA260312" target="_blank" rel="noopener">FBI提醒：家裡和小公司的網路，可能被拿去幫罪犯掩護</a></h3>
+            <p class="event-meta">FBI網路犯罪申訴中心（IC3） · 2026-03-12</p>
+            <p>FBI在3月12日發布公告，說明罪犯會借用一般家庭和小公司的網路位址，讓自己的連線看起來像普通人。網路被借走的原因，包括有些免費VPN（條款裡藏著同意）、宣稱分享網路就能賺錢的App、盜版軟體和影片，也可能是買到之前就被動過手腳的電視盒和連網設備。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>別人用你的網路做壞事，先被查到的會是你公司的網路位址（IP）。我們認為辦公室最該注意的是沒有人管的東西：會議室的電視盒、來路不明的攝影機、員工自己裝的免費VPN。說不出誰買的、做什麼用的，先拔掉；要留的，更新後放到訪客網路，和公司電腦分開。分開能保護電腦，但擋不住設備被借去連線，所以來路不明的還是別用。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://krebsonsecurity.com/2026/03/microsoft-patch-tuesday-march-2026-edition/" target="_blank" rel="noopener">Microsoft Patch Tuesday, March 2026 Edition</a></h3>
-            <p class="event-meta">Krebs on Security · </p>
-            <p>Microsoft Corp. today pushed security updates to fix at least 77 vulnerabilities in its Windows operating systems and other software. There are no pressing &quot;<a href="https://glossary.astroicers.link/glossary/zero_day" class="term-link" title="零日漏洞">zero-day</a>&quot; flaws this month (compared to Feb…</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.securityweek.com/loblaw-data-breach-impacts-customer-information/" target="_blank" rel="noopener">Loblaw Data Breach Impacts Customer Information</a></h3>
-            <p class="event-meta">SecurityWeek · </p>
-            <p>Personal information such as names, email addresses, and phone numbers was accessed by hackers. The post</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.securityweek.com/critical-hpe-aos-cx-vulnerability-allows-admin-password-resets/" target="_blank" rel="noopener">Critical HPE AOS-CX Vulnerability Allows Admin Password Resets</a></h3>
-            <p class="event-meta">SecurityWeek · </p>
-            <p>The <a href="https://glossary.astroicers.link/glossary/vulnerability" class="term-link" title="漏洞">vulnerability</a> can be exploited remotely, without authentication, to circumvent existing <a href="https://glossary.astroicers.link/glossary/authentication" class="term-link" title="身分驗證">authentication</a> controls. The post</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.securityweek.com/starbucks-data-breach-impacts-employees/" target="_blank" rel="noopener">Starbucks Data Breach Impacts Employees</a></h3>
-            <p class="event-meta">SecurityWeek · </p>
-            <p>Starbucks said the incident involved <a href="https://glossary.astroicers.link/glossary/phishing" class="term-link" title="網路釣魚">phishing</a> attacks targeting an employee portal, affecting hundreds. The post</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.darkreading.com/vulnerabilities-threats/fake-pocs-risks-cisco-sd-wan" target="_blank" rel="noopener">Fake PoCs, Misunderstood Risks Cause Cisco SD-WAN Chaos</a></h3>
-            <p class="event-meta">Dark Reading · </p>
-            <p>The excitement around Cisco&#x27;s latest SD-WAN bugs has inspired some light fraud, misunderstandings, and overlooked risks.</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.darkreading.com/threat-intelligence/data-gap-why-nonprofit-cyber-incidents-go-underreported" target="_blank" rel="noopener">The Data Gap: Why Nonprofit Cyber Incidents Go Underreported</a></h3>
-            <p class="event-meta">Dark Reading · </p>
-            <p>Threat actors target nonprofits due to security gaps and highly coveted information, but a lack of sufficient data makes it difficult to grasp the entire picture.</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.darkreading.com/cyber-risk/cyberattackers-dont-care-about-good-causes" target="_blank" rel="noopener">Cyberattackers Don&#x27;t Care About Good Causes</a></h3>
-            <p class="event-meta">Dark Reading · </p>
-            <p>Sightline Security&#x27;s founder and advisory board discuss how cybersecurity poses significant problems for nonprofits and suggest ways the industry can help.</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.schneier.com/blog/archives/2026/03/upcoming-speaking-engagements-54.html" target="_blank" rel="noopener">Upcoming Speaking Engagements</a></h3>
-            <p class="event-meta">Schneier on Security · </p>
-            <p>This is a current list of where and when I am scheduled to speak: I’m giving the Ross Anderson Lecture at t...</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.schneier.com/blog/archives/2026/03/friday-squid-blogging-increased-squid-population-in-the-falklands.html" target="_blank" rel="noopener">Friday Squid Blogging: Increased Squid Population in the Falklands</a></h3>
-            <p class="event-meta">Schneier on Security · </p>
-            <p>Some good news : squid stocks seem to be recovering in the wate...</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.schneier.com/blog/archives/2026/03/academia-and-the-ai-brain-drain.html" target="_blank" rel="noopener">Academia and the “AI Brain Drain”</a></h3>
-            <p class="event-meta">Schneier on Security · </p>
-            <p>In 2025, Google, Amazon, Microsoft and Meta collectively spent US$380 billion on building artificial-intelligence tools. That number is expected to surge still higher this year, to $650 billion, to...</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.infosecurity-magazine.com/news/interpol-operation-synergia3-94/" target="_blank" rel="noopener">Interpol&#x27;s &#x27;Operation Synergia III&#x27; Nets 94 Arrests in Major Cybercrime Sweep</a></h3>
-            <p class="event-meta">Infosecurity Magazine · </p>
-            <p>A new law enforcement operation against phishing and <a href="https://glossary.astroicers.link/glossary/ransomware" class="term-link" title="勒索軟體">ransomware</a> operators led to the takedown of 45,000 malicious IP addresses</p>
+            <h3><a href="https://www.ic3.gov/PSA/2026/PSA260309" target="_blank" rel="noopener">FBI警告：有人假冒市政府人員，寄信催繳許可規費</a></h3>
+            <p class="event-meta">FBI網路犯罪申訴中心（IC3） · 2026-03-09</p>
+            <p>FBI在3月9日發布公告：美國有人假冒市和郡的承辦人員，寄信給正在申請土地使用許可的人，要求補繳費用。他們先從公開的許可資料查到案件，信裡寫著真的案號、地址和承辦人姓名，再附上帳單，要求用匯款、個人對個人的轉帳App或加密貨幣付款。帳單還要對方用電子郵件問付款方式，不要打電話。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>這是美國的案例，但做法搬到台灣也行得通：標案、公司登記和工程案件，有些資料同樣公開查得到。我們認為，對方說得出案號，不能當成身分證明。建議會計收到補繳通知時，自己從機關官網查電話打過去問；信裡特別要你別打電話，更要打。</p>
         </div>
         
         </section>
 
         <section>
-            <h2>漏洞追蹤 (20)</h2>
+            <h2>漏洞追蹤 (5)</h2>
             <table>
                 <thead>
                     <tr><th>CVE ID</th><th>描述</th><th>嚴重性</th><th>CVSS</th></tr>
                 </thead>
                 <tbody>
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-3799" target="_blank">CVE-2026-3799</a></td>
-            <td></td>
-            <td style="color: #22c55e; font-weight: 600;">LOW</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-3909" target="_blank">CVE-2026-3909</a></td>
+            <td>Chrome打開惡意網頁就可能受害，已遭利用，請更新到146.0.7680.80或更新的版本並重新啟動</td>
+            <td style="color: #f97316; font-weight: 600;">HIGH</td>
             <td>8.8</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-3801" target="_blank">CVE-2026-3801</a></td>
-            <td></td>
-            <td style="color: #22c55e; font-weight: 600;">LOW</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-3910" target="_blank">CVE-2026-3910</a></td>
+            <td>Chrome打開惡意網頁就可能被執行程式，已遭利用，和上一個一起更新就好</td>
+            <td style="color: #f97316; font-weight: 600;">HIGH</td>
             <td>8.8</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-3802" target="_blank">CVE-2026-3802</a></td>
-            <td></td>
-            <td style="color: #22c55e; font-weight: 600;">LOW</td>
-            <td>8.8</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-68613" target="_blank">CVE-2025-68613</a></td>
+            <td>自動化工具n8n登入後可執行任意程式，已遭利用，請更新到1.120.4、1.121.1、1.122.0或更新的版本</td>
+            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
+            <td>9.9</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-3803" target="_blank">CVE-2026-3803</a></td>
-            <td></td>
-            <td style="color: #22c55e; font-weight: 600;">LOW</td>
-            <td>8.8</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-23813" target="_blank">CVE-2026-23813</a></td>
+            <td>HPE Aruba交換器的管理網頁可能不用帳號就能登入，有時還能重設管理員密碼，請更新韌體</td>
+            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
+            <td>9.8</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-3804" target="_blank">CVE-2026-3804</a></td>
-            <td></td>
-            <td style="color: #22c55e; font-weight: 600;">LOW</td>
-            <td>8.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-3807" target="_blank">CVE-2026-3807</a></td>
-            <td></td>
-            <td style="color: #22c55e; font-weight: 600;">LOW</td>
-            <td>8.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-3808" target="_blank">CVE-2026-3808</a></td>
-            <td></td>
-            <td style="color: #22c55e; font-weight: 600;">LOW</td>
-            <td>8.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-3809" target="_blank">CVE-2026-3809</a></td>
-            <td></td>
-            <td style="color: #22c55e; font-weight: 600;">LOW</td>
-            <td>8.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-3810" target="_blank">CVE-2026-3810</a></td>
-            <td></td>
-            <td style="color: #22c55e; font-weight: 600;">LOW</td>
-            <td>8.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-41756" target="_blank">CVE-2025-41756</a></td>
-            <td></td>
-            <td style="color: #22c55e; font-weight: 600;">LOW</td>
-            <td>8.1</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-1603" target="_blank">CVE-2026-1603</a></td>
+            <td>電腦管理系統Ivanti Endpoint Manager可能被偷走存在裡面的部分帳號密碼，已遭利用，請更新到2024 SU5</td>
+            <td style="color: #f97316; font-weight: 600;">HIGH</td>
+            <td>8.6</td>
         </tr>
         </tbody>
             </table>
@@ -346,66 +270,24 @@
 
         
         <section class="terms-section">
-            <h2>📚 本期術語 (9)</h2>
+            <h2>📚 本期術語 (1)</h2>
             <div class="terms-grid">
                 
             <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cybersecurity" target="_blank">Cybersecurity</a></h3>
-                <p class="term-zh">網路安全</p>
-                <p class="term-def">保護資訊系統免受網路攻擊的實務與技術</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/state_sponsored" target="_blank">State-Sponsored</a></h3>
-                <p class="term-zh">國家支持的</p>
-                <p class="term-def">由國家政府資助或指揮的網路行動</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cyber_espionage" target="_blank">Cyber Espionage</a></h3>
-                <p class="term-zh">網路間諜活動</p>
-                <p class="term-def">透過網路入侵竊取機密資訊的活動</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/hacktivist" target="_blank">Hacktivist</a></h3>
-                <p class="term-zh">駭客行動主義者</p>
-                <p class="term-def">基於政治或社會理念進行網路攻擊的駭客</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/zero_day" target="_blank">Zero-Day</a></h3>
-                <p class="term-zh">零日漏洞</p>
-                <p class="term-def">尚未有修補程式的漏洞</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/authentication" target="_blank">Authentication</a></h3>
-                <p class="term-zh">身分驗證</p>
-                <p class="term-def">驗證使用者或系統身分的過程</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/vulnerability" target="_blank">Vulnerability</a></h3>
-                <p class="term-zh">漏洞</p>
-                <p class="term-def">系統或軟體中可被利用的安全弱點</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/phishing" target="_blank">Phishing</a></h3>
-                <p class="term-zh">網路釣魚</p>
-                <p class="term-def">透過偽造信件或網站騙取敏感資訊的攻擊手法</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/ransomware" target="_blank">Ransomware</a></h3>
-                <p class="term-zh">勒索軟體</p>
-                <p class="term-def">加密受害者資料並要求贖金的惡意程式</p>
+                <h3><a href="https://glossary.astroicers.link/glossary/cve" target="_blank">CVE</a></h3>
+                <p class="term-zh">通用漏洞揭露</p>
+                <p class="term-def">公開已知漏洞的統一編號系統</p>
             </div>
             
             </div>
         </section>
         
+
+        <section class="sources-section">
+            <h2>資料來源</h2>
+            <ul><li><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/3d2068fd-1257-4cb0-ae3f-5344de6ae9d1/" target="_blank" rel="noopener">資安週報第36期，國家資通安全研究院，115年3月19日</a></li><li><a href="https://www.ic3.gov/PSA/2026/PSA260312" target="_blank" rel="noopener">PSA260312，關於住宅代理網路的公告，FBI IC3</a></li><li><a href="https://www.ic3.gov/PSA/2026/PSA260309" target="_blank" rel="noopener">PSA260309，關於假冒市和郡人員詐騙的公告，FBI IC3</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-3909" target="_blank" rel="noopener">CVE-2026-3909 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-3910" target="_blank" rel="noopener">CVE-2026-3910 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-68613" target="_blank" rel="noopener">CVE-2025-68613 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-23813" target="_blank" rel="noopener">CVE-2026-23813 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-1603" target="_blank" rel="noopener">CVE-2026-1603 漏洞紀錄，NVD</a></li></ul>
+            <p>資安院的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。引用FBI的公告，不代表FBI為本刊背書。</p><p>漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.</p><p>CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE&#x27;s copyright designation and this license in any such copy.</p>
+        </section>
 
         <footer>
             <p>

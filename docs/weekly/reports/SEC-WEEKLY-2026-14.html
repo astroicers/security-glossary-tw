@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iran-Linked Hackers Breach FBI Director’s Personal Email｜資安週報 2026-W14</title>
-    <meta name="description" content="本期重點：Iran-Linked Hackers Breach FBI Director’s Personal Email；Citrix NetScaler Under Active Recon for CVE-2026-3055…。">
+    <title>振樺電接到外部通知，發現官網等部分資料外流，全部帳號重設密碼｜資安週報 2026/03/30 - 04/05</title>
+    <meta name="description" content="本期重點：振樺電接到外部通知，發現官網等部分資料外流，全部帳號重設密碼；建通和蘇州、越南兩家子公司的部分系統遭網路攻擊。">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="資安週報">
     <meta property="og:locale" content="zh_TW">
-    <meta property="og:title" content="Iran-Linked Hackers Breach FBI Director’s Personal Email｜資安週報 2026-W14">
-    <meta property="og:description" content="本期重點：Iran-Linked Hackers Breach FBI Director’s Personal Email；Citrix NetScaler Under Active Recon for CVE-2026-3055…。">
+    <meta property="og:title" content="振樺電接到外部通知，發現官網等部分資料外流，全部帳號重設密碼｜資安週報 2026/03/30 - 04/05">
+    <meta property="og:description" content="本期重點：振樺電接到外部通知，發現官網等部分資料外流，全部帳號重設密碼；建通和蘇州、越南兩家子公司的部分系統遭網路攻擊。">
     <meta property="og:url" content="https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-14.html">
     <meta property="og:image" content="https://glossary.astroicers.link/assets/og-weekly.png">
     <meta property="og:image:width" content="1200">
@@ -131,6 +131,11 @@
         }
         footer { margin-top: 3rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; }
         footer a { color: var(--primary); text-decoration: none; }
+        .viewpoint { margin-top: 0.75rem; padding-left: 0.75rem; border-left: 3px solid var(--primary); }
+        .viewpoint-note { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem; }
+        .sources-section { font-size: 0.875rem; }
+        .sources-section li { margin-left: 1.25rem; }
+        .sources-section p { color: var(--text-muted); margin-top: 0.5rem; }
     </style>
 </head>
 <body>
@@ -138,8 +143,8 @@
         <a href="../" class="back-link">&larr; 返回週報列表</a>
 
         <header>
-            <h1>資安週報 2026-W14</h1>
-            <p class="meta">報告編號：SEC-WEEKLY-2026-14 · 發布日期：2026-03-30</p>
+            <h1>資安週報 2026/03/30 - 2026/04/05</h1>
+            <p class="meta">報告編號：SEC-WEEKLY-2026-14 · 發布日期：2026-04-06</p>
         </header>
 
         <div class="summary-grid">
@@ -148,197 +153,123 @@
                 <div class="label">威脅等級</div>
             </div>
             <div class="summary-card">
-                <div class="value">15</div>
+                <div class="value">6</div>
                 <div class="label">資安事件</div>
             </div>
             <div class="summary-card">
-                <div class="value">48</div>
+                <div class="value">5</div>
                 <div class="label">漏洞數量</div>
             </div>
         </div>
 
         <section>
+            <h2>本期總覽</h2>
+            <p>本週振樺電和建通公告遭網路攻擊，振樺電是接到外部通知才發現資料外流。遠端連線設備NetScaler和F5 BIG-IP的漏洞也已遭利用。中小企業先做兩件事：問維護廠商有沒有用這兩種設備；看看資安署給中小企業的自我檢查表，有問題可以打免付費專線。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號是最低要更新到的版本，現在請直接裝原廠最新的版本。）</p>
+        </section>
+
+        <section>
             <h2>行動建議</h2>
             <div class="actions">
                 <ul>
-                    <li>🔴 檢視本週 48 個高風險漏洞並評估影響</li>
-<li>🟡 確認系統已套用最新安全更新</li>
-<li>🟢 持續監控資安威脅趨勢</li>
+                    <li>🔴 使用NetScaler：先匯出連線紀錄，再更新到原廠最新版，然後把所有連線強制登出，重要帳號換密碼。要查有沒有被攻擊，請廠商看JPCERT/CC警示裡列的連線位置。</li>
+<li>🔴 使用F5 BIG-IP的APM功能：請廠商先隔離設備、留下紀錄，再更新到原廠最新版，並檢查有沒有被入侵。隔離會讓遠端連線中斷，先排好時間。更新過的也要查。</li>
+<li>🔴 全公司更新Chrome並重新啟動。使用FortiClient EMS的，請維護廠商向原廠確認修正版，管理頁面不要開放到網際網路。</li>
+<li>🟡 打開LINE等通訊軟體的設定，看有哪些裝置登入，把不認得的登出。用訊息要求匯款的，一律打電話確認。</li>
+<li>🟡 到資安署官網下載中小企業自我檢查表，填一次，有問題打0800-280-280。</li>
+<li>🟡 備份至少一份平常不接在網路上，並檢查總公司和據點之間的連線。</li>
 
                 </ul>
             </div>
         </section>
 
         <section>
-            <h2>資安新聞 (15)</h2>
+            <h2>資安新聞 (6)</h2>
+            <p class="viewpoint-note">每則先寫公告和紀錄裡查得到的事實。標明「我們的觀點」的段落，是坤安科技根據這些事實做的判斷和建議。</p>
             
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/03/iran-linked-hackers-breach-fbi.html" target="_blank" rel="noopener">Iran-Linked Hackers Breach FBI Director’s Personal Email, Hit Stryker With Wiper Attack</a></h3>
-            <p class="event-meta">The Hacker News · 2026-03-28</p>
-            <p>Threat actors with ties to Iran successfully broke into the personal email account of Kash Patel, the director of the U.S. Federal Bureau of Investigation (FBI), and leaked a cache of photos and other…</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/433c4cd5-b496-4445-acbe-3e4daa8418f4/" target="_blank" rel="noopener">振樺電接到外部通知，發現官網等部分資料外流，全部帳號重設密碼</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-04-02</p>
+            <p>資安院第39期資安週報整理的公司公告中，振樺電在4月2日說，外部情資單位通知，官網和部分網路服務的資料疑似遭入侵，有部分資料外流。公司已重設所有帳號的密碼，說核心系統的資料和敏感資訊沒有外洩，對產品和客戶隱私沒有影響，之後會加強多因素驗證並定期清理帳號。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>公司是別人告知才知道的。我們認為任何公司都可能遇到，所以要先準備好：有人來信說「你們的資料在外面」時，誰收、怎麼查證。建議在官網放一個真的有人看的聯絡信箱。這份公告的做法，小公司也做得到：全部重設密碼、開兩步驟驗證、刪掉不用的帳號、訓練員工。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/03/citrix-netscaler-under-active-recon-for.html" target="_blank" rel="noopener">Citrix NetScaler Under Active Recon for CVE-2026-3055 (CVSS 9.3) Memory Overread Bug</a></h3>
-            <p class="event-meta">The Hacker News · 2026-03-28</p>
-            <p>A recently disclosed critical security flaw impacting Citrix NetScaler ADC and NetScaler Gateway is witnessing active <a href="https://glossary.astroicers.link/glossary/reconnaissance" class="term-link" title="偵察">reconnaissance</a> activity, according to Defused Cyber and watchTowr. The vulnerabili…</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/433c4cd5-b496-4445-acbe-3e4daa8418f4/" target="_blank" rel="noopener">建通和蘇州、越南兩家子公司的部分系統遭網路攻擊</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-04-01</p>
+            <p>資安院第39期資安週報整理的公司公告中，建通在4月1日說，公司和蘇州、越南兩家子公司有一部分電腦系統受到攻擊，已請外部專家協助並追查原因，對營運沒有重大影響。整理的內容沒有寫攻擊怎麼發生，也沒有提到資料有沒有外洩。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>公告列出三家公司都受影響，但沒有說原因。我們的看法是，總公司和據點的網路如果全部互通，一個地方出事，其他地方就可能跟著停。建議請廠商檢查據點之間的連線，只留真的需要的；備份至少一份平常不接在網路上，才不會一起壞掉。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/03/ta446-deploys-leaked-darksword-ios.html" target="_blank" rel="noopener">TA446 Deploys DarkSword iOS Exploit Kit in Targeted Spear-Phishing Campaign</a></h3>
-            <p class="event-meta">The Hacker News · 2026-03-28</p>
-            <p>Proofpoint has disclosed details of a targeted email campaign in which threat actors with ties to Russia are leveraging the recently disclosed DarkSword <a href="https://glossary.astroicers.link/glossary/exploit_kit" class="term-link" title="漏洞利用套件">exploit kit</a> to target iOS devices. The activity…</p>
+            <h3><a href="https://www.jpcert.or.jp/at/2026/at260008.html" target="_blank" rel="noopener">遠端連線設備NetScaler的漏洞已遭利用，可能洩漏記憶體裡的資料</a></h3>
+            <p class="event-meta">JPCERT/CC、NVD · 2026-03-31</p>
+            <p><a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2026-3055出在Citrix NetScaler ADC和Gateway，設備設成SAML身分提供者（替其他服務做登入驗證）時才受影響。不用登入就可能讀到記憶體裡的資料，NVD評9.8分。CISA在3月30日列入已遭利用漏洞清單。JPCERT/CC說，原廠沒有提供暫時的避開方法，建議更新。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>記憶體裡可能有登入中的憑證，所以我們認為只更新還不夠。建議更新前先匯出連線紀錄，更新後把所有連線強制登出、重要帳號換密碼，再請廠商查紀錄裡有沒有異常。小公司不一定自己有這種設備，但員工遠端連回公司時，走的可能就是它，問一下維護廠商最快。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://krebsonsecurity.com/2026/03/canisterworm-springs-wiper-attack-targeting-iran/" target="_blank" rel="noopener">‘CanisterWorm’ Springs Wiper Attack Targeting Iran</a></h3>
-            <p class="event-meta">Krebs on Security · 2026-03-23</p>
-            <p>A financially motivated data theft and extortion group is attempting to inject itself into the Iran war, unleashing a <a href="https://glossary.astroicers.link/glossary/worm" class="term-link" title="蠕蟲">worm</a> that spreads through poorly secured cloud services and wipes data on infected…</p>
+            <h3><a href="https://www.jpcert.or.jp/at/2026/at260007.html" target="_blank" rel="noopener">F5 BIG-IP的漏洞原本評估為服務中斷，後來發現可以執行程式，已遭利用</a></h3>
+            <p class="event-meta">JPCERT/CC、英國NCSC、NVD · 2026-03-30</p>
+            <p>CVE-2025-53521影響使用APM（登入和存取控管功能）的F5 BIG-IP。2025年10月公布時，說明是可能讓服務中斷；今年3月更正為不用登入就能執行程式，<a href="https://glossary.astroicers.link/glossary/cvss" class="term-link" title="通用漏洞評分系統">CVSS</a> 3.1版評9.8分。CISA在3月27日列入已遭利用漏洞清單。JPCERT/CC在3月30日建議，更新的同時也要查有沒有被入侵；英國NCSC說，不管什麼時候更新的都要查。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>這則提醒我們，漏洞的嚴重程度會改變。去年評估不急、先擱著的，今年可能變成最急的。我們建議請維護廠商每季列出「知道但還沒修」的項目，重新看一次有沒有新的說法。用F5的公司，請廠商先隔離設備、留下紀錄，再更新和檢查；沒辦法檢查的，NCSC建議清掉重建。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.securityweek.com/cloudflare-themed-clickfix-attack-drops-infiniti-stealer-on-macs/" target="_blank" rel="noopener">Cloudflare-Themed ClickFix Attack Drops Infiniti Stealer on Macs</a></h3>
-            <p class="event-meta">SecurityWeek · 2026-03-28</p>
-            <p>The infection chain includes a fake CAPTCHA page, a Bash script, a Nuitka <a href="https://glossary.astroicers.link/glossary/loader" class="term-link" title="載入器">loader</a>, and the Python-based <a href="https://glossary.astroicers.link/glossary/infostealer" class="term-link" title="資訊竊取程式">infostealer</a>. The post Cloudflare-Themed ClickFix Attack Drops Infiniti Stealer on</p>
+            <h3><a href="https://moda.gov.tw/ACS/press/news/press/19324" target="_blank" rel="noopener">資安署整理給中小企業的三項協助：諮詢專線、自我檢查表和學生健檢團</a></h3>
+            <p class="event-meta">數位發展部資通安全署 · 2026-03-31</p>
+            <p>資安署在3月31日說明給中小企業的三項協助：和經濟部中小及新創企業署合作的諮詢（免付費專線0800-280-280，另有24小時聊天機器人），2月上線到3月底已超過100次；3月27日公布的「中小企業基本資安防護指引」和自我檢查表，可在資安署官網下載；由學生組成的資安健檢團。新聞稿沒有寫健檢怎麼申請。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>我們認為自我檢查表很適合當起點，因為它不用花錢，也不用先懂技術。建議老闆和負責電腦的人花一小時一起填，填不出來的項目就是要先補的。指引列的項目裡，我們建議先補三項：密碼和兩步驟驗證、離職當天停用帳號、一份離線的備份。做完再決定要不要花錢請人。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.securityweek.com/pro-iranian-hacking-group-claims-credit-for-hack-of-fbi-director-kash-patels-personal-account/" target="_blank" rel="noopener">Pro-Iranian Hacking Group Claims Credit for Hack of FBI Director Kash Patel’s Personal Account</a></h3>
-            <p class="event-meta">SecurityWeek · 2026-03-27</p>
-            <p>The group that it was making available for download emails and other documents from Patel’s account. The post Pro-Iranian Hacking Group Claims Credit for H</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.securityweek.com/in-other-news-palo-alto-recruiter-scam-anti-deepfake-chip-google-sets-2029-quantum-deadline/" target="_blank" rel="noopener">In Other News: Palo Alto Recruiter Scam, Anti-Deepfake Chip, Google Sets 2029 Quantum Deadline</a></h3>
-            <p class="event-meta">SecurityWeek · 2026-03-27</p>
-            <p>Other noteworthy stories that might have slipped under the radar: Heritage Bank <a href="https://glossary.astroicers.link/glossary/data_breach" class="term-link" title="資料外洩事件">data breach</a>, new State Department unit tackles cyber threats, LA Metro disruptions. The post</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.darkreading.com/threat-intelligence/china-upgrades-backdoor-spy-telcos" target="_blank" rel="noopener">China Upgrades the Backdoor It Uses to Spy on Telcos Globally</a></h3>
-            <p class="event-meta">Dark Reading · 2026-03-27</p>
-            <p><a href="https://glossary.astroicers.link/glossary/chinese_apt" class="term-link" title="中國 APT 組織">Chinese APT</a> Red Menshen&#x27;s super-advanced BPFdoor <a href="https://glossary.astroicers.link/glossary/malware" class="term-link" title="惡意程式">malware</a> defeats traditional <a href="https://glossary.astroicers.link/glossary/cybersecurity" class="term-link" title="網路安全">cybersecurity</a> protections. All telcos can do, really, is try hunting it down.</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.darkreading.com/cyber-risk/wartime-usage-of-compromised-ip-cameras-highlight-their-danger" target="_blank" rel="noopener">Wartime Usage of Compromised IP Cameras Highlight Their Danger</a></h3>
-            <p class="event-meta">Dark Reading · 2026-03-27</p>
-            <p>The list of countries exploiting Internet-connected cameras to give them eyes inside their adversaries&#x27; borders continues to expand. What should companies look out for?</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.darkreading.com/threat-intelligence/infrastructure-attacks-physical-consequences-down" target="_blank" rel="noopener">Infrastructure Attacks With Physical Consequences Down 25%</a></h3>
-            <p class="event-meta">Dark Reading · 2026-03-27</p>
-            <p>Operational technology (OT) at industrial and <a href="https://glossary.astroicers.link/glossary/critical_infrastructure" class="term-link" title="關鍵基礎設施">critical infrastructure</a> sites seem to have been benefitting from a lull in <a href="https://glossary.astroicers.link/glossary/ransomware" class="term-link" title="勒索軟體">ransomware</a>, and hackers&#x27; relative ignorance of <a href="https://glossary.astroicers.link/glossary/ot" class="term-link" title="營運技術">OT</a> systems.</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.schneier.com/blog/archives/2026/03/friday-squid-blogging-bioluminescent-bacteria-in-squid.html" target="_blank" rel="noopener">Friday Squid Blogging: Bioluminescent Bacteria in Squid</a></h3>
-            <p class="event-meta">Schneier on Security · 2026-03-27</p>
-            <p>The Hawaiian bobtail squid has bioluminescent bacteria .</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.schneier.com/blog/archives/2026/03/as-the-us-midterms-approach-ai-is-going-to-emerge-as-a-key-issue-concerning-voters.html" target="_blank" rel="noopener">As the US Midterms Approach, AI Is Going to Emerge as a Key Issue Concerning Voters</a></h3>
-            <p class="event-meta">Schneier on Security · 2026-03-26</p>
-            <p>In December, the Trump administration signed an executive order that neutered states’ ability to regulate AI by ordering his administration to both sue and withhold funds from states that try to do so…</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.schneier.com/blog/archives/2026/03/sen-wyden-warns-of-another-section-702-abuse.html" target="_blank" rel="noopener">Sen. Wyden Warns of Another Section 702 Abuse</a></h3>
-            <p class="event-meta">Schneier on Security · 2026-03-25</p>
-            <p>Sen. Ron Wyden is warning us of an abuse of Section 702: Wyden took to the Senate floor to deliver a lengthy speech, ostensibly about the</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.infosecurity-magazine.com/news/phishing-targets-tiktok-for/" target="_blank" rel="noopener">New Wave of AiTM Phishing Targets TikTok for Business</a></h3>
-            <p class="event-meta">Infosecurity Magazine · 2026-03-27</p>
-            <p>Push Security has uncovered a new <a href="https://glossary.astroicers.link/glossary/aitm" class="term-link" title="中間人對手攻擊">AiTM</a> <a href="https://glossary.astroicers.link/glossary/phishing" class="term-link" title="網路釣魚">phishing</a> campaign targeting TikTok for Business accounts using Google and TikTok themed login pages</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.infosecurity-magazine.com/news/teampcp-targets-telnyx-pypi-package/" target="_blank" rel="noopener">TeamPCP Targets Telnyx Package in Latest PyPI Software Supply Chain Attack</a></h3>
-            <p class="event-meta">Infosecurity Magazine · 2026-03-27</p>
-            <p>Socket and Endor Labs discovered a new TeamPCP campaign leading to the delivery of credential-stealing malware</p>
+            <h3><a href="https://www.ncsc.gov.uk/sites/default/files/2026-07/NCSC-warns-of-messaging-app-targeting_0.pdf" target="_blank" rel="noopener">英國NCSC提醒：有人假冒熟人，騙走通訊軟體帳號</a></h3>
+            <p class="event-meta">英國國家網路安全中心（NCSC） · 2026-03-31</p>
+            <p>英國國家網路安全中心（NCSC）在3月31日提醒，有攻擊者鎖定重要人士的通訊軟體帳號。手法包括假冒認識的人、騙取登入或復原帳號的驗證碼、傳惡意連結或QR Code，以及偷偷把自己的裝置加進對方的帳號。NCSC建議定期檢查帳號連了哪些裝置，不要把驗證碼給任何人。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>這次鎖定的是重要人士，但手法對一般公司也有用。很多小公司用LINE談訂單和匯款，老闆的帳號被拿走，會計就可能收到假的付款指示。我們建議現在就打開通訊軟體的設定，把不認得的已登入裝置登出；另外講好，用訊息說要匯款的，一律再打電話確認。</p>
         </div>
         
         </section>
 
         <section>
-            <h2>漏洞追蹤 (48)</h2>
+            <h2>漏洞追蹤 (5)</h2>
             <table>
                 <thead>
                     <tr><th>CVE ID</th><th>描述</th><th>嚴重性</th><th>CVSS</th></tr>
                 </thead>
                 <tbody>
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-2580" target="_blank">CVE-2026-2580</a></td>
-            <td>The WP Maps – Store Locator,Google Maps,OpenStreetMap,Mapbox,Listing,Directory &amp; Filters plugin for…</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.5</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-3055" target="_blank">CVE-2026-3055</a></td>
+            <td>遠端連線設備NetScaler可能洩漏記憶體裡的資料，已遭利用，請更新到14.1-66.59、13.1-62.23或更新的版本</td>
+            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
+            <td>9.8</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-4562" target="_blank">CVE-2026-4562</a></td>
-            <td>A security flaw has been discovered in MacCMS 2025.1000.4052. This affects an unknown part of the fi…</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.3</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-53521" target="_blank">CVE-2025-53521</a></td>
+            <td>F5 BIG-IP不用登入就能執行程式，已遭利用，請更新到17.5.1.3、17.1.3、16.1.6.1、15.1.10.8或更新的版本</td>
+            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
+            <td>9.8</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-4565" target="_blank">CVE-2026-4565</a></td>
-            <td>A <a href="https://glossary.astroicers.link/glossary/vulnerability" class="term-link" title="漏洞">vulnerability</a> was detected in Tenda AC21 16.03.08.16. Impacted is the function formSetQosBand of t…</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-35616" target="_blank">CVE-2026-35616</a></td>
+            <td>電腦管理系統FortiClient EMS不用登入就能執行程式，已遭利用，請向原廠確認修正版</td>
+            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
+            <td>9.8</td>
+        </tr>
+        
+        <tr>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-5281" target="_blank">CVE-2026-5281</a></td>
+            <td>Chrome的漏洞已遭利用，請更新到146.0.7680.178或更新的版本並重新啟動</td>
             <td style="color: #f97316; font-weight: 600;">HIGH</td>
             <td>8.8</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-4566" target="_blank">CVE-2026-4566</a></td>
-            <td>A flaw has been found in Belkin F9K1122 1.00.33. The affected element is the function formWISP5G of…</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-3502" target="_blank">CVE-2026-3502</a></td>
+            <td>視訊會議軟體TrueConf更新時沒有檢查檔案，可能裝進惡意程式，已遭利用，請從原廠官網下載8.5.3.884或更新的版本</td>
             <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-10679" target="_blank">CVE-2025-10679</a></td>
-            <td>The ReviewX – WooCommerce Product Reviews with Multi-Criteria, Reminder Emails, Google Reviews, Sche…</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.3</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-4579" target="_blank">CVE-2026-4579</a></td>
-            <td>A vulnerability was identified in code-projects Simple Laundry System 1.0. This affects an unknown f…</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.3</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-4580" target="_blank">CVE-2026-4580</a></td>
-            <td>A security flaw has been discovered in code-projects Simple Laundry System 1.0. This impacts an unkn…</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.3</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-4581" target="_blank">CVE-2026-4581</a></td>
-            <td>A weakness has been identified in code-projects Simple Laundry System 1.0. Affected is an unknown fu…</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.3</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-32969" target="_blank">CVE-2026-32969</a></td>
-            <td>An unauthenticated remote attacker can <a href="https://glossary.astroicers.link/glossary/exploit" class="term-link" title="漏洞利用程式">exploit</a> a Pre-Auth blind <a href="https://glossary.astroicers.link/glossary/sql_injection" class="term-link" title="SQL 注入">SQL Injection</a> vulnerability in the u…</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.5</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-4645" target="_blank">CVE-2026-4645</a></td>
-            <td>A flaw was found in the `github.com/antchfx/xpath` component. A remote attacker could exploit this v…</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.5</td>
+            <td>7.8</td>
         </tr>
         </tbody>
             </table>
@@ -346,72 +277,30 @@
 
         
         <section class="terms-section">
-            <h2>📚 本期術語 (17)</h2>
+            <h2>📚 本期術語 (2)</h2>
             <div class="terms-grid">
                 
             <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/reconnaissance" target="_blank">Reconnaissance</a></h3>
-                <p class="term-zh">偵察</p>
-                <p class="term-def">攻擊前蒐集目標資訊的活動</p>
+                <h3><a href="https://glossary.astroicers.link/glossary/cve" target="_blank">CVE</a></h3>
+                <p class="term-zh">通用漏洞揭露</p>
+                <p class="term-def">公開已知漏洞的統一編號系統</p>
             </div>
             
             <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/exploit_kit" target="_blank">Exploit Kit</a></h3>
-                <p class="term-zh">漏洞利用套件</p>
-                <p class="term-def">自動化利用瀏覽器漏洞感染訪客的工具包</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/worm" target="_blank">Worm</a></h3>
-                <p class="term-zh">蠕蟲</p>
-                <p class="term-def">能自我複製並在網路上傳播的惡意程式</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/infostealer" target="_blank">Infostealer</a></h3>
-                <p class="term-zh">資訊竊取程式</p>
-                <p class="term-def">專門竊取敏感資訊的惡意程式</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/loader" target="_blank">Loader</a></h3>
-                <p class="term-zh">載入器</p>
-                <p class="term-def">用於下載並執行其他惡意程式的工具</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/data_breach" target="_blank">Data Breach</a></h3>
-                <p class="term-zh">資料外洩事件</p>
-                <p class="term-def">敏感資料被未授權存取或洩露的安全事件</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cybersecurity" target="_blank">Cybersecurity</a></h3>
-                <p class="term-zh">網路安全</p>
-                <p class="term-def">保護資訊系統免受網路攻擊的實務與技術</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/malware" target="_blank">Malware</a></h3>
-                <p class="term-zh">惡意程式</p>
-                <p class="term-def">設計用來損害系統或竊取資料的軟體總稱</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/chinese_apt" target="_blank">Chinese APT</a></h3>
-                <p class="term-zh">中國 APT 組織</p>
-                <p class="term-def">與中國政府有關聯的國家級駭客組織統稱</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/ot" target="_blank">OT</a></h3>
-                <p class="term-zh">營運技術</p>
-                <p class="term-def">用於監控和控制實體設備的硬體和軟體</p>
+                <h3><a href="https://glossary.astroicers.link/glossary/cvss" target="_blank">CVSS</a></h3>
+                <p class="term-zh">通用漏洞評分系統</p>
+                <p class="term-def">評估漏洞嚴重程度的標準化計分系統</p>
             </div>
             
             </div>
         </section>
         
+
+        <section class="sources-section">
+            <h2>資料來源</h2>
+            <ul><li><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/433c4cd5-b496-4445-acbe-3e4daa8418f4/" target="_blank" rel="noopener">資安週報第39期，國家資通安全研究院，115年4月10日</a></li><li><a href="https://moda.gov.tw/ACS/press/news/press/19324" target="_blank" rel="noopener">資安防護，政府相挺，數位發展部資通安全署，115年3月31日</a></li><li><a href="https://moda.gov.tw/ACS/press/news/press/19496" target="_blank" rel="noopener">資安署發布中小企業基本資安防護指引，三大面向16項檢核協助產業防駭，數位發展部資通安全署，115年4月16日（本期之後的說明）</a></li><li><a href="https://www.jpcert.or.jp/at/2026/at260008.html" target="_blank" rel="noopener">NetScaler ADCおよびNetScaler Gatewayにおける境界外読み取りの脆弱性（CVE-2026-3055）に関する注意喚起，JPCERT/CC</a></li><li><a href="https://www.jpcert.or.jp/at/2026/at260007.html" target="_blank" rel="noopener">F5 BIG-IP Access Policy Managerの脆弱性（CVE-2025-53521）に関する注意喚起，JPCERT/CC</a></li><li><a href="https://www.ncsc.gov.uk/news/vulnerabilities-affecting-citrix-netscaler-adc-gateway" target="_blank" rel="noopener">Citrix NetScaler ADC和Gateway的漏洞，NCSC</a></li><li><a href="https://www.ncsc.gov.uk/sites/default/files/2026-04/Vulnerability-affecting-F5-BIG-IP-APM.pdf" target="_blank" rel="noopener">F5 BIG-IP APM的漏洞，NCSC</a></li><li><a href="https://www.ncsc.gov.uk/sites/default/files/2026-07/NCSC-warns-of-messaging-app-targeting_0.pdf" target="_blank" rel="noopener">通訊軟體帳號遭鎖定的提醒，NCSC</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-3055" target="_blank" rel="noopener">CVE-2026-3055 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-53521" target="_blank" rel="noopener">CVE-2025-53521 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-35616" target="_blank" rel="noopener">CVE-2026-35616 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-5281" target="_blank" rel="noopener">CVE-2026-5281 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-3502" target="_blank" rel="noopener">CVE-2026-3502 漏洞紀錄，NVD</a></li></ul>
+            <p>資安署的資料，依數位發展部的政府網站資料開放宣告使用。資安院和JPCERT/CC的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。</p><p>Contains public sector information licensed under the Open Government Licence v3.0.（英國NCSC）</p><p>漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.</p><p>CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE&#x27;s copyright designation and this license in any such copy.</p>
+        </section>
 
         <footer>
             <p>
