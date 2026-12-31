@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>一週內至少9家上市櫃公司公告資安事件｜資安週報 2026/12/21 - 12/27</title>
-    <meta name="description" content="本期重點：一週內至少9家上市櫃公司公告資安事件；國泰世華網銀遭攻擊、瑞興銀行疑遭駭，部分網路服務暫停；台灣好市多870筆會員資料遭存取，511筆含身分證字號。">
+    <title>駭客盜用維護廠商的客服帳號，傳「檢測工具」給機關人員｜資安週報 2026/12/21 - 12/27</title>
+    <meta name="description" content="本期重點：駭客盜用維護廠商的客服帳號，傳「檢測工具」給機關人員；刑事局誤把cloudfront.net列入封鎖清單，一批正常網站連不上。">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="資安週報">
     <meta property="og:locale" content="zh_TW">
-    <meta property="og:title" content="一週內至少9家上市櫃公司公告資安事件｜資安週報 2026/12/21 - 12/27">
-    <meta property="og:description" content="本期重點：一週內至少9家上市櫃公司公告資安事件；國泰世華網銀遭攻擊、瑞興銀行疑遭駭，部分網路服務暫停；台灣好市多870筆會員資料遭存取，511筆含身分證字號。">
+    <meta property="og:title" content="駭客盜用維護廠商的客服帳號，傳「檢測工具」給機關人員｜資安週報 2026/12/21 - 12/27">
+    <meta property="og:description" content="本期重點：駭客盜用維護廠商的客服帳號，傳「檢測工具」給機關人員；刑事局誤把cloudfront.net列入封鎖清單，一批正常網站連不上。">
     <meta property="og:url" content="https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-52.html">
     <meta property="og:image" content="https://glossary.astroicers.link/assets/og-weekly.png">
     <meta property="og:image:width" content="1200">
@@ -131,6 +131,11 @@
         }
         footer { margin-top: 3rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; }
         footer a { color: var(--primary); text-decoration: none; }
+        .viewpoint { margin-top: 0.75rem; padding-left: 0.75rem; border-left: 3px solid var(--primary); }
+        .viewpoint-note { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem; }
+        .sources-section { font-size: 0.875rem; }
+        .sources-section li { margin-left: 1.25rem; }
+        .sources-section p { color: var(--text-muted); margin-top: 0.5rem; }
     </style>
 </head>
 <body>
@@ -148,7 +153,7 @@
                 <div class="label">威脅等級</div>
             </div>
             <div class="summary-card">
-                <div class="value">8</div>
+                <div class="value">4</div>
                 <div class="label">資安事件</div>
             </div>
             <div class="summary-card">
@@ -159,74 +164,55 @@
 
         <section>
             <h2>本期總覽</h2>
-            <p>本週至少9家上市櫃公司公告資安事件，國泰世華網銀遭攻擊，瑞興銀行也疑似遭駭。另外兩起事件都是冒用信任：駭客用維護廠商的客服帳號、往來客戶的信箱來騙人。中小企業這週先做兩件事：檢查Microsoft 365有沒有陌生的驗證器和信箱規則；PaperCut和Movable Type都有修正版，馬上更新。（12月29日更新：PaperCut修正版已釋出，相關內容已改寫。）</p>
+            <p>本週資安署公布一個案例：駭客盜用維護廠商的客服帳號，想騙機關人員執行惡意檔案，但沒有成功。中小企業這週先做兩件事：跟維護廠商約好，收到檔案時怎麼確認是本人傳的；查公司有沒有用PaperCut、Movable Type或SonicWall SMA 1000，有就先擋掉外部連線並備份，再盡快更新。（12月30日改寫：內容改以主管機關、原廠的公告和漏洞紀錄為依據，加上我們的觀點，並補上到12月29日的更新。上市櫃公司和銀行的事件、好市多和Microsoft 365釣魚都不符合新的引用範圍，先移除，不是內容有誤。）</p>
         </section>
 
         <section>
             <h2>行動建議</h2>
             <div class="actions">
                 <ul>
-                    <li>🔴 使用PaperCut NG或MF：先備份，再把主伺服器和各據點的伺服器一起更新到26.0.8；要留在25版的裝25.0.15，但伺服器是macOS或Linux的請裝26.0.8。24版和更早的版本沒有修正，也要換到26.0.8。更新完成前擋掉外部連線。取件站（Release Station）裝在其他電腦上的，要先照原廠的升級檢查表設定，否則更新後會連不上。</li>
-<li>🔴 使用Microsoft 365：檢查每個帳號的驗證方式、信箱規則和已授權的應用程式。發現不認得的就刪除，同時重設密碼並登出所有裝置。</li>
-<li>🔴 網站使用Movable Type：先備份資料庫，再更新到9.3.3、9.0.13或8.8.9（Premium 2.x版更新到2.21），完成後刪除mt-wizard.cgi和mt-check.cgi。網站委外的公司，請廠商確認。</li>
-<li>🔴 自己管理cPanel主機並使用Acronis備份外掛：1.9.3版更新到1.9.3.1040；1.9.4版還沒有修正版，先向原廠確認做法。使用代管主機的公司，問主機商是否已更新。</li>
-<li>🟡 有Linux檔案伺服器或NAS：查原廠有沒有Samba的更新，並確認139和445連接埠沒有從網際網路連得到。公司內部分享檔案仍會用到，不要全部關閉。</li>
-<li>🟡 把公司和員工的iPhone更新到iOS 27.3.1，還在用iOS 26的也要升級；XS、XS Max和XR更新到18.7.13。</li>
-<li>🟡 告訴員工：廠商傳來的檢測工具，先用原本留存的電話確認再執行；驗證碼不告訴任何人。</li>
+                    <li>🔴 使用PaperCut NG或MF：先擋掉外部連線並備份，檢查有沒有被入侵的跡象，再把主伺服器和各據點的伺服器一起更新到26.0.8，沒有對外的也要更新。要留在25版的裝25.0.15，但伺服器是macOS或Linux的請裝26.0.8。24版和更早的版本沒有修正，也要換到26.0.8。取件站裝在其他電腦上的，更新前先看原廠的升級檢查表，沒先設定會連不上。</li>
+<li>🔴 網站使用Movable Type：先備份，再更新到9.3.3、9.0.13或8.8.9（Premium 2.x版更新到2.21），刪除用不到的安裝程式mt-wizard.cgi，更新後檢查有沒有陌生的帳號和檔案。使用PowerCMS的，也要刪除mt-wizard.cgi，並請廠商確認其他漏洞修好了沒有。</li>
+<li>🔴 使用SonicWall SMA 1000：版本是12.4.3-03670或更早的，馬上聯絡維護廠商更新；管理介面和SSH（遠端管理主機用的連線）不要開放到網際網路，並檢查有沒有陌生的帳號和被改過的設定。</li>
+<li>🔴 今天就告訴員工：廠商傳來的檔案或工具，先打原本留存的電話確認再執行；要更改匯款帳號的信也一樣。</li>
+<li>🟡 自己管理cPanel主機並使用Acronis備份外掛：1.9.3版更新到1.9.3.1039或更新的1.9.3版；1.9.4版先問原廠是否受影響、該裝哪一版。使用代管主機的公司，問主機商更新了沒有。</li>
+<li>🟡 有NAS或Linux檔案伺服器：安裝最新的系統更新，用Samba管理公司帳號登入（網域控制站）的更要先做。檔案分享用的139和445連接埠不要開放到網際網路；公司內部還會用到，不要全部關掉。</li>
+<li>🟡 把公司和員工的iPhone、iPad更新到27.3.1，老闆、財務和常出國的人先做。收不到27.3.1的，先更新到能裝的最新版本。</li>
 
                 </ul>
             </div>
         </section>
 
         <section>
-            <h2>資安新聞 (8)</h2>
+            <h2>資安新聞 (4)</h2>
+            <p class="viewpoint-note">每則先寫公告和紀錄裡查得到的事實。標明「我們的觀點」的段落，是坤安科技根據這些事實做的判斷和建議。</p>
             
         <div class="event-card">
-            <h3><a href="https://www.ithome.com.tw/news/181655" target="_blank" rel="noopener">一週內至少9家上市櫃公司公告資安事件，有員工、會員或經銷商資料遭存取</a></h3>
-            <p class="event-meta">iThome · 2026-12-24</p>
-            <p>12月21日到26日，展碁國際、美好證券、同致、國巨、揚秦、宜鼎、研華、雄獅和晶豪科公告遭攻擊或疑似入侵。宜鼎的部分履歷和員工姓名、公務信箱，以及揚秦的部分會員資料遭存取；展碁的經銷商窗口資料可能遭存取；晶豪科確認部分資料外洩，內容還在釐清。同致仍在調查影響和是否外洩，其他公司初步評估沒有重大影響。目前沒有公開證據顯示這些事件有關。</p>
+            <h3><a href="https://moda.gov.tw/ACS/press/report/21870" target="_blank" rel="noopener">駭客盜用維護廠商的客服帳號，傳「檢測工具」給機關人員</a></h3>
+            <p class="event-meta">數位發展部資通安全署 · 2026-12-21</p>
+            <p>資安署的11月月報寫到一個案例：駭客先入侵維護廠商員工的電腦，拿到客服帳號，再從機關內部的通訊軟體傳壓縮檔，請人協助檢測電腦。壓縮檔外表是正常的檢測程式，其實藏了惡意程式。收到的人起疑，沒有照做；機關事後全面檢查，沒有電腦中招，資料也沒有外流。月報也說，當月收到199件資安事件通報（含11件演練），最多的是非法入侵。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>騙機關人員這一步，靠的不是漏洞，而是「對方是熟人」。把電腦、網站和收銀系統交給廠商維護的中小企業，我們認為也有類似的風險。建議跟廠商約好三件事：要裝任何東西，先用另一個管道確認；客服和遠端連線的帳號都開兩步驟驗證；遠端連線要用時才打開，用完就關。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.cna.com.tw/news/afe/202612240308.aspx" target="_blank" rel="noopener">國泰世華網銀遭攻擊、瑞興銀行疑遭駭，部分網路服務暫停</a></h3>
-            <p class="event-meta">中央社 · 2026-12-24</p>
-            <p>12月20日，境外IP嘗試登入國泰世華網銀，部分客戶收到不是自己要求的驗證簡訊或帳號被鎖，銀行暫停網頁版網銀。12月24日，瑞興銀行說疑似有駭客開立數位帳戶，關閉數位開戶、網銀和行動網銀。兩家都說目前沒有發現客戶損失或個資外洩，調查還在進行。公司若用網銀付款，請準備臨櫃等備用方式；驗證碼不要告訴任何人。</p>
+            <h3><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1886&amp;serno=e4c8a240-71bb-4da8-a03e-34585652bd91" target="_blank" rel="noopener">刑事局誤把cloudfront.net列入封鎖清單，一批正常網站連不上</a></h3>
+            <p class="event-meta">內政部警政署刑事警察局 · 2026-12-24</p>
+            <p>cloudfront.net是亞馬遜的網站加速服務，很多網站共用。刑事局說明，12月23日整理詐騙網站清單時，因為好幾個詐騙網址都用這個主網域，誤把它也放進清單，送出前又漏了比對不該封鎖的名單，正常網站因此跟著連不上。刑事局17時30分接到台灣網路資訊中心（TWNIC）通知後要求解除，18時25分起陸續恢復。之後會加強送出前的複核，並增加不該封鎖的名單。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>網站沒有被駭，也可能因為別人的問題斷線。我們建議先問架站廠商：網站、訂單和收款頁各用了哪些外部服務，其中一個停掉時，還剩下什麼能用。再準備一個不靠網站的聯絡方式，例如電話或LINE官方帳號，斷線時才能馬上告訴客人。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.ettoday.net/news/20261224/3294346.htm" target="_blank" rel="noopener">台灣好市多870筆會員資料遭存取，511筆含身分證字號</a></h3>
-            <p class="event-meta">ETtoday · 2026-12-24</p>
-            <p>好市多12月24日說明，外部攻擊者盜用會員帳號，異常存取系統。511筆包含姓名、電子郵件、電話、地址和身分證字號，另外359筆只有會員卡號，密碼和完整信用卡資料沒有外洩。好市多已通知受影響的會員。接到自稱好市多、要求提供密碼或付款資料的電話，請改打官方客服查證。</p>
+            <h3><a href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/" target="_blank" rel="noopener">列印管理系統PaperCut修補7個漏洞，原廠說已有伺服器遭攻擊</a></h3>
+            <p class="event-meta">PaperCut、NVD · 2026-12-29</p>
+            <p>PaperCut在12月29日釋出NG和MF的26.0.8和25.0.15，修好7個漏洞。最嚴重的兩個，<a href="https://glossary.astroicers.link/glossary/cvss" class="term-link" title="通用漏洞評分系統">CVSS</a> 4.0版都評9.2分：CVE-2026-160619出在MF和事務機的整合功能，不用登入，但要先能把檔案寫進特定位置，才能執行程式；<a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2026-160620讓人註冊名稱很像管理員的帳號，取得管理員權限。原廠說，少數對外的伺服器已遭攻擊，但沒有說7個漏洞都被利用。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>我們認為列印伺服器容易被當成事務機的附屬品，盤點和更新時漏掉。建議先擋掉外部連線並備份，再查有沒有很像管理員的帳號、陌生的掃描設定和不認得的裝置。有可疑就先別更新，找廠商處理，必要時重建伺服器；沒有可疑再更新，更新後再查一次。只做更新，趕不走已經進來的人。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://money.udn.com/money/story/5648/9960980" target="_blank" rel="noopener">刑事局誤封CloudFront共用網域，合法網站斷線約1.5小時</a></h3>
-            <p class="event-meta">經濟日報 · 2026-12-24</p>
-            <p>12月23日下午，刑事局要封鎖詐騙網站時，把許多網站共用的cloudfront.net整個列入名單。封鎖從16:51到18:25，部分中華電信用戶到晚上7點半左右才恢復。公視新聞網和部分電商平台受影響；LINE Pay同時段也無法付款，但還沒有官方說法證實是同一原因。刑事局承認沒有先比對白名單。網站放在共用雲端網域的公司，請先想好斷線時怎麼通知客人和收款。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.ithome.com.tw/news/181531" target="_blank" rel="noopener">駭客盜用維護廠商的客服帳號，假裝幫政府機關檢測電腦</a></h3>
-            <p class="event-meta">iThome · 2026-12-21</p>
-            <p>資安署公布，駭客先入侵委外廠商員工的電腦，再用廠商的客服帳號傳訊息給機關人員，請對方執行「檢測工具」。壓縮檔裡有正常程式，也夾帶惡意檔案。機關人員覺得不對勁，沒有執行，清查後沒有電腦受害。中小企業也常靠廠商遠端維護：收到廠商傳來的工具，先用原本留存的電話確認，再決定要不要執行。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.huntress.com/blog/hostile-harbor-phishing-kit" target="_blank" rel="noopener">新釣魚工具盜用265家組織的Microsoft 365帳號，只改密碼不夠</a></h3>
-            <p class="event-meta">Huntress · 2026-12-14</p>
-            <p>資安公司Huntress統計，這套工具涉及265家組織的286個帳號，成功登入逾2,890次。信件多半從已被盜的往來客戶信箱寄出，假裝是發票或文件，再把人帶到假的微軟登入頁。得手後最快18秒就加入駭客自己的驗證器，改密碼後仍可能進得去。懷疑被盜時，要登出所有裝置、刪除陌生的驗證器和信箱規則，再改密碼。建議改用實體金鑰或密碼金鑰（passkey），管理員和財務先換。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/" target="_blank" rel="noopener">列印管理系統PaperCut遭攻擊，修正版26.0.8和25.0.15已釋出</a></h3>
-            <p class="event-meta">PaperCut · 2026-12-29</p>
-            <p>PaperCut證實，少數能從網際網路連到的NG和MF伺服器遭攻擊，駭客最多串接4個漏洞來執行程式。12月29日釋出的26.0.8和25.0.15修好7個漏洞，最嚴重的是CVE-2026-160619和CVE-2026-160620（<a href="https://glossary.astroicers.link/glossary/cvss" class="term-link" title="通用漏洞評分系統">CVSS</a> 4.0版評9.2分）。沒有對外的也要更新。更新趕不走已經進來的人，還要檢查有沒有很像管理員的帳號、陌生的掃描動作；懷疑遭入侵就重建伺服器，用乾淨的備份還原。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://securityaffairs.com/206148/hacking/apple-fixes-exploited-iphone-zero-day-and-serious-tls-security-flaw.html" target="_blank" rel="noopener">Apple修補可能已遭利用的iPhone漏洞；Meta也警告舊版iOS遭攻擊</a></h3>
-            <p class="event-meta">Security Affairs · 2026-12-22</p>
-            <p>Apple在12月21日修補備份功能的漏洞CVE-2026-145459，並說它可能已被用來攻擊特定人士。Meta另外警告，有惡意程式攻擊沒更新的iPhone，只要打開受感染的網頁就可能中招，只更新臉書或IG的App沒有用。iPhone 11以後的機型請更新到iOS 27.3.1；XS、XS Max和XR請更新到18.7.13，但這版沒有列出備份漏洞的修補，Apple也沒說舊機型是否受影響。</p>
+            <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145459" target="_blank" rel="noopener">iPhone備份功能的漏洞可能已遭利用，請更新到iOS 27.3.1</a></h3>
+            <p class="event-meta">NVD · 2026-12-22</p>
+            <p>CVE-2026-145459出在iPhone和iPad的備份功能：處理惡意的資料庫檔案時，可能讓人執行程式。iOS和iPadOS 27.3.1已經修好。漏洞紀錄寫明，Apple接獲通報，它可能被用在手法精密、針對特定人士的攻擊，對象是iOS 27.3之前的版本。美國CISA在12月22日把它列入已遭利用漏洞清單。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>這種攻擊多半挑特定的人，一般公司不用恐慌，但也不要拖：修補公開之後，別人也能研究同一個漏洞。我們建議老闆、財務和常出國的人先更新。公司沒有統一管理手機的話，請同仁一週內傳版本畫面給負責的人；收不到27.3.1的舊手機，先裝它能收到的最新版本，再評估要不要換機。</p>
         </div>
         
         </section>
@@ -239,52 +225,52 @@
                 </thead>
                 <tbody>
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125615" target="_blank">CVE-2026-125615</a></td>
-            <td>網站系統Movable Type免登入執行指令，已遭利用，請更新到9.3.3、9.0.13或8.8.9</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139968" target="_blank">CVE-2026-139968</a></td>
+            <td>網站系統Movable Type免登入就能執行程式，已遭利用，請更新到9.3.3、9.0.13或8.8.9</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
             <td>9.8</td>
         </tr>
         
         <tr>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152654" target="_blank">CVE-2026-152654</a></td>
+            <td>遠端連線設備SonicWall SMA 1000免登入就能進管理介面，已遭利用，12.4.3-03670和更早的版本都要更新</td>
+            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
+            <td>9.8</td>
+        </tr>
+        
+        <tr>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160620" target="_blank">CVE-2026-160620</a></td>
+            <td>PaperCut NG和MF可用很像管理員的帳號取得權限，請更新到26.0.8或25.0.15（9.2分是CVSS 4.0版）</td>
+            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
+            <td>9.2</td>
+        </tr>
+        
+        <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152070" target="_blank">CVE-2026-152070</a></td>
-            <td>cPanel主機的Acronis備份外掛可被用來取得最高權限，已遭利用，請更新到1.9.3.1040</td>
+            <td>cPanel主機的Acronis備份外掛可讓低權限帳號提高權限，已遭利用，1.9.3版請更新到1.9.3.1039或更新的1.9.3版</td>
             <td style="color: #f97316; font-weight: 600;">HIGH</td>
             <td>8.8</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145459" target="_blank">CVE-2026-145459</a></td>
-            <td>iPhone備份功能漏洞，可能已用於針對特定人士的攻擊，請更新到iOS 27.3.1</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.0</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152654" target="_blank">CVE-2026-152654</a></td>
-            <td>SonicWall SMA 1000免登入繞過驗證，疑似已有攻擊，請更新到12.4.3-04052</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.8</td>
-        </tr>
-        
-        <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125632" target="_blank">CVE-2026-125632</a></td>
-            <td>檔案分享軟體Samba免登入就能偷走帳號的密碼資料，攻擊程式已公開，NAS也要留意原廠更新</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135113" target="_blank">CVE-2026-135113</a></td>
-            <td>用Samba當網域控制站的公司，免登入就可能被執行程式，請更新到4.25.4、4.24.11或4.23.15</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.8</td>
+            <td>檔案分享軟體Samba免登入就能讀到程式記憶體裡的部分內容，請更新到4.25.4、4.24.11或4.23.15</td>
+            <td style="color: #f97316; font-weight: 600;">HIGH</td>
+            <td>7.5</td>
         </tr>
         
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126983" target="_blank">CVE-2026-126983</a></td>
-            <td>Windows檔案分享（SMB）漏洞還沒有更新，能攔截網路的人可能竄改檔案，先照微軟建議調整設定</td>
+            <td>Samba分享的檔案可能被偷看或竄改，攻擊者要先能攔截網路，更新到4.25.4、4.24.11或4.23.15可一起修好</td>
             <td style="color: #f97316; font-weight: 600;">HIGH</td>
             <td>7.4</td>
+        </tr>
+        
+        <tr>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145459" target="_blank">CVE-2026-145459</a></td>
+            <td>iPhone和iPad備份功能的漏洞，可能已用在針對特定人士的攻擊，請更新到27.3.1</td>
+            <td style="color: #f97316; font-weight: 600;">HIGH</td>
+            <td>7.0</td>
         </tr>
         </tbody>
             </table>
@@ -292,9 +278,15 @@
 
         
         <section class="terms-section">
-            <h2>📚 本期術語 (1)</h2>
+            <h2>📚 本期術語 (2)</h2>
             <div class="terms-grid">
                 
+            <div class="term-card">
+                <h3><a href="https://glossary.astroicers.link/glossary/cve" target="_blank">CVE</a></h3>
+                <p class="term-zh">通用漏洞揭露</p>
+                <p class="term-def">公開已知漏洞的統一編號系統</p>
+            </div>
+            
             <div class="term-card">
                 <h3><a href="https://glossary.astroicers.link/glossary/cvss" target="_blank">CVSS</a></h3>
                 <p class="term-zh">通用漏洞評分系統</p>
@@ -304,6 +296,12 @@
             </div>
         </section>
         
+
+        <section class="sources-section">
+            <h2>資料來源</h2>
+            <ul><li><a href="https://moda.gov.tw/ACS/press/report/21870" target="_blank" rel="noopener">資通安全網路月報（115年11月），數位發展部資通安全署</a></li><li><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1886&amp;serno=e4c8a240-71bb-4da8-a03e-34585652bd91" target="_blank" rel="noopener">刑事局誤停止解析AWS CloudFront澄清說明，內政部警政署刑事警察局</a></li><li><a href="https://jvn.jp/jp/JVN87281170/" target="_blank" rel="noopener">Movable Type的多個漏洞（JVN87281170），JVN</a></li><li><a href="https://jvn.jp/jp/JVN47533099/index.html" target="_blank" rel="noopener">Movable Type和PowerCMS的漏洞（JVN47533099），JVN</a></li><li><a href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/" target="_blank" rel="noopener">PaperCut NG/MF安全公告，2026年12月29日，PaperCut</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160619" target="_blank" rel="noopener">CVE-2026-160619 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160620" target="_blank" rel="noopener">CVE-2026-160620 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139968" target="_blank" rel="noopener">CVE-2026-139968 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125615" target="_blank" rel="noopener">CVE-2026-125615 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144980" target="_blank" rel="noopener">CVE-2026-144980 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152654" target="_blank" rel="noopener">CVE-2026-152654 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152070" target="_blank" rel="noopener">CVE-2026-152070 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152079" target="_blank" rel="noopener">CVE-2026-152079 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125632" target="_blank" rel="noopener">CVE-2026-125632 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126983" target="_blank" rel="noopener">CVE-2026-126983 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145459" target="_blank" rel="noopener">CVE-2026-145459 漏洞紀錄，NVD</a></li></ul>
+            <p>資安署和刑事警察局的資料，依兩個機關的政府網站資料開放宣告使用。本刊的內容和建議是坤安科技寫的，不代表這些機關的立場。</p><p>漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.</p><p>CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE&#x27;s copyright designation and this license in any such copy.</p>
+        </section>
 
         <footer>
             <p>

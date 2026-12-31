@@ -6,7 +6,7 @@
     <description>台灣資安週報，每週更新最新資安威脅、漏洞與新聞</description>
     <language>zh-TW</language>
     <atom:link href="https://glossary.astroicers.link/weekly/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 29 Dec 2026 11:33:30 +0800</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 11:40:03 +0800</lastBuildDate>
     <generator>security-weekly-mcp RSS Generator</generator>
     <item>
       <title>資安週報 2026/12/21 - 2026/12/27</title>
@@ -14,14 +14,14 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-52</guid>
       <pubDate>Mon, 28 Dec 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：高
-本期收錄 8 則事件、7 個漏洞
+本期收錄 4 則事件、7 個漏洞
 
 重點新聞：
-• 一週內至少9家上市櫃公司公告資安事件，有員工、會員或經銷商資料遭存取
-• 國泰世華網銀遭攻擊、瑞興銀行疑遭駭，部分網路服務暫停
-• 台灣好市多870筆會員資料遭存取，511筆含身分證字號
+• 駭客盜用維護廠商的客服帳號，傳「檢測工具」給機關人員
+• 刑事局誤把cloudfront.net列入封鎖清單，一批正常網站連不上
+• 列印管理系統PaperCut修補7個漏洞，原廠說已有伺服器遭攻擊
 
-相關術語：CVSS</description>
+相關術語：CVE, CVSS</description>
     </item>
     <item>
       <title>資安週報停刊期間總整理 2026/10/12 - 2026/12/20</title>
