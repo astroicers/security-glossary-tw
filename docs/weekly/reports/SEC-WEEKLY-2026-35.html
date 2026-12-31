@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>APT24 再度入侵台灣廣告供應鏈｜資安週報 2026/08/24 - 08/30</title>
-    <meta name="description" content="本期重點：APT24 再度入侵台灣廣告供應鏈；貿聯-KY 8/21 偵測系統遭網路入侵、8/24 公告後股價跌停；中國 UNC5174 以 SNOWLIGHT 下載器利用 Oracle…。">
+    <title>貿聯偵測到資安事件，隔離系統並請外部專家調查｜資安週報 2026/08/24 - 08/30</title>
+    <meta name="description" content="本期重點：貿聯偵測到資安事件，隔離系統並請外部專家調查；偉訓和富驊同一天公告資安事件，都說目前評估沒有資料外洩；列印管理系統PaperCut有兩個漏洞，外人可能改設定、執行程式。">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="資安週報">
     <meta property="og:locale" content="zh_TW">
-    <meta property="og:title" content="APT24 再度入侵台灣廣告供應鏈｜資安週報 2026/08/24 - 08/30">
-    <meta property="og:description" content="本期重點：APT24 再度入侵台灣廣告供應鏈；貿聯-KY 8/21 偵測系統遭網路入侵、8/24 公告後股價跌停；中國 UNC5174 以 SNOWLIGHT 下載器利用 Oracle…。">
+    <meta property="og:title" content="貿聯偵測到資安事件，隔離系統並請外部專家調查｜資安週報 2026/08/24 - 08/30">
+    <meta property="og:description" content="本期重點：貿聯偵測到資安事件，隔離系統並請外部專家調查；偉訓和富驊同一天公告資安事件，都說目前評估沒有資料外洩；列印管理系統PaperCut有兩個漏洞，外人可能改設定、執行程式。">
     <meta property="og:url" content="https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-35.html">
     <meta property="og:image" content="https://glossary.astroicers.link/assets/og-weekly.png">
     <meta property="og:image:width" content="1200">
@@ -131,6 +131,11 @@
         }
         footer { margin-top: 3rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; }
         footer a { color: var(--primary); text-decoration: none; }
+        .viewpoint { margin-top: 0.75rem; padding-left: 0.75rem; border-left: 3px solid var(--primary); }
+        .viewpoint-note { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem; }
+        .sources-section { font-size: 0.875rem; }
+        .sources-section li { margin-left: 1.25rem; }
+        .sources-section p { color: var(--text-muted); margin-top: 0.5rem; }
     </style>
 </head>
 <body>
@@ -148,124 +153,108 @@
                 <div class="label">威脅等級</div>
             </div>
             <div class="summary-card">
-                <div class="value">7</div>
+                <div class="value">5</div>
                 <div class="label">資安事件</div>
             </div>
             <div class="summary-card">
-                <div class="value">6</div>
+                <div class="value">4</div>
                 <div class="label">漏洞數量</div>
             </div>
         </div>
 
         <section>
+            <h2>本期總覽</h2>
+            <p>本週貿聯、偉訓和富驊公告發生資安事件。列印管理系統PaperCut的漏洞已經有人利用。中小企業先做兩件事：查辦公室有沒有用PaperCut，有的話先限制誰連得到；確認自己網站的資料介面，沒有登入就拿不到資料。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）</p>
+        </section>
+
+        <section>
             <h2>行動建議</h2>
             <div class="actions">
                 <ul>
-                    <li>🔴 立即修補 Oracle HTTP Server / WebLogic Server Proxy CVE-2026-21962（CVSS 10.0，中國 UNC5174 積極利用）：（1）確認所有 Oracle HTTP Server 及 WebLogic Server（含 Proxy Plug-in for Apache HTTP Server 及 Microsoft IIS）版本，套用 2026 年 1 月 Oracle CPU 修補（若尚未更新）；（2）檢查 Oracle HTTP Server 過去 90 天的存取記錄，搜尋源自非預期地理位置或 IP 的非授權存取嘗試，以及大量 404 或異常 HTTP 回應；（3）若確認使用 Oracle HTTP Server 且對網際網路暴露，立即評估是否能透過防火牆限制存取來源至受信任 IP 範圍作為臨時緩解；（4）確認 Oracle WebLogic 後端應用伺服器是否有非預期的新建連線或進程，評估 SNOWLIGHT 下載器感染的可能性（<a href="https://glossary.astroicers.link/glossary/ioc" class="term-link" title="入侵指標">IoC</a>：異常的網路外傳流量、新建 cron job 或排程任務）。</li>
-<li>🔴 立即修補 PaperCut NG/MF 雙零日漏洞（CVE-2026-82078 + CVE-2026-81578）並稽核後 IoC：（1）確認所有 PaperCut NG 及 PaperCut MF 部署版本（24、25、26），立即套用 8 月 28 日發布的第二版緊急修補（須確認為最新版，首版修補已被繞過）；（2）無法立即修補者，立即透過防火牆或 ACL 限制 PaperCut 應用伺服器管理埠（9191 及 9192 等）僅允許受信任 IP 存取，並停止對網際網路直接暴露；（3）修補後應稽核系統設定是否有非預期改動（如新建管理員帳號、修改設定）；（4）搜尋 <a href="https://glossary.astroicers.link/glossary/webshell" class="term-link" title="網頁後門">Web Shell</a> <a href="https://glossary.astroicers.link/glossary/signature" class="term-link" title="特徵碼">特徵</a>：PaperCut 應用伺服器目錄中的非預期 JSP 或 Groovy 腳本檔案，以及 server-command.log 中的異常命令執行記錄；（5）確認是否有非預期的外部連線（反向 Shell 或遠端存取工具的出站連線）。</li>
-<li>🔴 立即修補 Citrix NetScaler ADC/Gateway CVE-2026-8452（pre-auth RCE，CISA KEV 8/26，FCEB 截止 8/29）：（1）確認所有 NetScaler ADC 及 NetScaler Gateway 版本，立即升級至 14.1-73.32、13.1-63.21 或更新版本（參照 Citrix 公告 CTX696604）；（2）修補後掃描設備上的非預期 Web Shell（特別是 NetScaler 的 /netscaler/ 及 /nsconfig/ 目錄）；（3）稽核設備管理員登入記錄及 AAA 事件記錄，確認是否有未授權的認證嘗試或設定變更；（4）若有設備尚未修補，應立即透過網路 ACL 限制 Gateway <a href="https://glossary.astroicers.link/glossary/vpn" class="term-link" title="虛擬私人網路">VPN</a> 及 AAA 虛擬伺服器的存取來源，並優先修補面向網際網路的設備。</li>
-<li>🔴 確認 APT24 廣告供應鏈攻擊影響並加強台灣廣告聯播安全：（1）若組織網站採用第三方廣告聯播服務，應立即聯繫廣告聯播商確認其系統是否受 APT24 相關入侵影響；（2）稽核網站前端程式碼（含廣告腳本），搜尋呼叫非預期外部域名（如 analytics.czbook[.]org）的 JavaScript 片段；（3）部署內容安全政策（<a href="https://glossary.astroicers.link/glossary/csp_header" class="term-link" title="內容安全政策">CSP</a>）限制網站允許載入的第三方腳本來源，降低廣告腳本投毒的攻擊面；（4）員工若使用台灣新聞網站或小說平台（包含太報、小說狂人等），應確認端點防護是否已偵測到 BadAudio 相關 IoC，並確認近期無異常網路連線至 analytics.czbook[.]org。</li>
-<li>🟡 套用 OpenSSL 8/28 安全更新並評估 QUIC 服務暴露面：（1）確認所有部署 OpenSSL 4.0、3.6、3.5、3.4 或 3.0 版本的系統（特別是使用 QUIC 功能的伺服器），套用 8 月 28 日發布的安全更新；（2）識別組織內對外暴露 QUIC 服務的端點（如使用 HTTP/3 的 Web 伺服器），評估其對 CVE-2026-18798 的暴露風險；（3）若使用 OpenSSL CMS 功能處理外部傳入的 S/MIME 或 CMS 訊息，應確認 CVE-2026-63072 的修補已套用，避免惡意 CMS 訊息導致的 DoS 攻擊。</li>
-<li>🟡 加強台灣製造業廠商入侵偵測並縮短事件揭露時程：（1）貿聯-KY 及群光電子事件提醒台灣高科技製造業應持續強化網路側向移動偵測能力（使用者行為分析、異常登入偵測）；（2）台灣上市企業資安長應確認重大資安事件揭露流程符合主管機關要求，縮短從偵測到公告的時間差（貿聯案延遲三天），避免監理及市場信任風險；（3）供應鏈連動評估：確認自家廠商及客戶中是否有同類製造業者近期遭受攻擊，評估橫向連動風險。</li>
+                    <li>🔴 問事務機廠商有沒有用PaperCut，有的話先限制只有公司內部連得到，檢查有沒有被入侵的跡象，再更新到26.0.8。</li>
+<li>🔴 使用NetScaler：請維護廠商確認版本，更新到原廠最新版，並檢查有沒有被入侵。</li>
+<li>🟡 寫一張緊急聯絡單：誰能決定斷網、維護廠商電話、保險公司的通報期限，印出來貼在公司。</li>
+<li>🟡 請開發廠商列出網站和App的所有資料介面，在沒有登入的情況下逐一測試。</li>
+<li>🟡 告訴員工和客人：要去ATM或提供提款序號的「驗證」都是詐騙，先打165。</li>
 
                 </ul>
             </div>
         </section>
 
         <section>
-            <h2>資安新聞 (7)</h2>
+            <h2>資安新聞 (5)</h2>
+            <p class="viewpoint-note">每則先寫公告和紀錄裡查得到的事實。標明「我們的觀點」的段落，是坤安科技根據這些事實做的判斷和建議。</p>
             
         <div class="event-card">
-            <h3><a href="https://www.ithome.com.tw/news/178472" target="_blank" rel="noopener">APT24 再度入侵台灣廣告供應鏈，新聞網站太報與小說狂人遭植入 BadAudio，約 8 萬次點擊中 76% 受害者來自台灣</a></h3>
-            <p class="event-meta">iThome 資安日報 8/27 / 資安人 / Google Threat Intelligence · 2026-08-27</p>
-            <p>Google 威脅情報小組追蹤的中國駭客組織 APT24 於 8 月 27 日再度被 iThome 及資安人揭露，以台灣某數位行銷業者為跳板，對採用其廣告聯播服務的知名網站發動水坑攻擊。此次攻擊目標為台灣新聞媒體太報（Taisounds）及小說平台小說狂人（CZBooks）。攻擊者在廣告商廣告程式碼中植入混淆的惡意 JavaScript「FingerprintJS2」，向造訪網站的 Windows…</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/12fb2b21-ebac-4969-bab0-85e8615304db/" target="_blank" rel="noopener">貿聯偵測到資安事件，隔離系統並請外部專家調查</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-08-24</p>
+            <p>資安院第60期資安週報整理的公司公告中，貿聯在8月24日說發生資安事件，已隔離受影響的系統，並請外部資安專家協助。整理的內容沒有寫對營運的影響、攻擊方式，也沒有提到資料有沒有外洩。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>發現異常後的頭幾天，最需要有人做決定。我們建議小公司先寫好一張紙：週末出事打給誰、誰能決定斷網、維護廠商的緊急電話、保險公司的通報期限。有買資安保險的，先看清楚要不要在動手復原前就通知，並保留紀錄。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.ithome.com.tw/news/178357" target="_blank" rel="noopener">貿聯-KY 8/21 偵測系統遭網路入侵、8/24 公告後股價跌停，延遲揭露引發市場透明度質疑</a></h3>
-            <p class="event-meta">iThome 資安 / Yahoo 財經 / 民視財經 / 壹蘋新聞 · 2026-08-24</p>
-            <p>台灣連接器及電源管理元件廠商貿聯-KY（股票代號 3665）於 8 月 24 日開盤前發布重大訊息，公告公司於 8 月 21 日（星期五）偵測到部分資訊系統遭受網路安全入侵，已立即啟動資安應變機制、隔離受影響系統，並聘請外部資安專家協助調查與復原。公司初步評估認為此事件對整體營運及財務無重大影響，但尚未公開說明攻擊類型、受影響系統範圍及潛在資料外洩情形。消息公告後，市場信心受損，當日股價跌停至 2…</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/12fb2b21-ebac-4969-bab0-85e8615304db/" target="_blank" rel="noopener">偉訓和富驊同一天公告資安事件，都說目前評估沒有資料外洩</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-08-30</p>
+            <p>資安院第60期資安週報整理的公司公告中，偉訓和富驊都在8月30日說系統出了資安事件，已隔離受影響的系統，目前評估沒有個資或機密資料外洩，對營運沒有重大影響。整理的內容沒有寫攻擊方式，也沒有說兩件事有沒有關係。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>「目前沒有外洩」是當下的判斷，調查後可能會變。我們建議往來的公司先當成還不確定：對方寄來的匯款帳號變更、報價單和附件，用原本的電話再確認一次。自己公司出事時，對外也要寫清楚哪些已經查完、哪些還在查，之後有變化再補充，客戶才知道要不要先防範。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.securityweek.com/cisa-warns-of-exploited-oracle-weblogic-vulnerability/" target="_blank" rel="noopener">中國 UNC5174 以 SNOWLIGHT 下載器利用 Oracle CVE-2026-21962（CVSS 10.0）攻擊 100 國以上政府與商業基礎設施，CISA KEV 8/24 列入</a></h3>
-            <p class="event-meta">The Hacker News / SecurityWeek / SOCRadar / TechTimes / CISA · 2026-08-24</p>
-            <p>CISA 於 8 月 24 日將 Oracle HTTP Server 及 Oracle WebLogic Server <a href="https://glossary.astroicers.link/glossary/proxy" class="term-link" title="代理伺服器">Proxy</a> Plug-in 的最高危漏洞 <a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2026-21962（<a href="https://glossary.astroicers.link/glossary/cvss" class="term-link" title="通用漏洞評分系統">CVSS</a> 10.0）列入 <a href="https://glossary.astroicers.link/glossary/kev" class="term-link" title="已知遭利用漏洞清單">KEV</a>，要求聯邦民事機構於 8 月 27 日前完成修補。此漏洞允許未驗證攻擊者僅需透過 HTTP 網路存取，即可取得 Oracle HTTP Server 及 WebLogic S…</p>
+            <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-81578" target="_blank" rel="noopener">列印管理系統PaperCut有兩個漏洞，外人可能改設定、執行程式，已遭利用</a></h3>
+            <p class="event-meta">NVD、JPCERT/CC · 2026-08-28</p>
+            <p>PaperCut NG/MF用來管理辦公室的列印和影印。CVE-2026-81578讓外人不用登入就能改部分設定，<a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2026-82078讓能改設定的人在伺服器上執行程式。兩個都在8月28日公布，CISA在8月31日列入已遭利用漏洞清單。日本的資安通報機構JPCERT/CC說，原廠確認已有攻擊，要求只讓信任的位址連到伺服器，做不到的先裝緊急修補。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>影印機的管理主機常由事務機廠商裝好，之後就沒有人更新。我們認為把兩個漏洞放在一起看，外人可能一路做到執行程式，所以要兩個一起修。建議今天就問事務機廠商三件事：我們有沒有用PaperCut、是哪一版、從外面連不連得到。12月底又有對外的伺服器遭攻擊，請更新到26.0.8；24版和更早的版本沒有修正版，也要換到26.0.8。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.helpnetsecurity.com/2026/08/27/netscaler-adc-gateway-cve-2026-8452/" target="_blank" rel="noopener">Citrix NetScaler CVE-2026-8452 確認可達 pre-auth RCE（原廠僅宣稱 DoS），CISA KEV 8/26 列入，FCEB 截止 8/29</a></h3>
-            <p class="event-meta">SecurityWeek / Help Net Security / CISA / watchTowr / BleepingComputer · 2026-08-27</p>
-            <p>8 月 26 日，CISA 將 Citrix NetScaler ADC 及 NetScaler Gateway 的 CVE-2026-8452 列入 KEV，同時資安研究機構 watchTowr 公布技術分析，揭示此漏洞的實際危害遠超 Citrix 原廠宣稱的範疇。Citrix 在 6 月修補公告中僅說明攻擊者可利用此漏洞執行拒絕服務攻擊，但 watchTowr 於 8 月證明，在設定 Gate…</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/12fb2b21-ebac-4969-bab0-85e8615304db/" target="_blank" rel="noopener">資安院：不用登入，送出空白的要求就拿得到資料</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-08-30</p>
+            <p>資安院第60期資安週報（涵蓋8月24日到30日）舉出一個例子：某機關的資料介面沒有檢查身分，任何人不用登入，送出一個空白的要求就拿得到資料，測試和正式系統都一樣。資安院建議每次要求都檢查身分和權限，拒絕空白或不正常的內容，並比對測試和正式環境的設定。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>手機App、訂購頁和報表背後都有這種資料介面，使用者看不到，攻擊者卻會直接去試。我們建議請開發廠商列出所有介面，一個一個在沒有登入的情況下測，看會回什麼。測試機裡如果放了真的客戶資料，先換成假資料，因為測試機通常最沒有人管。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.rapid7.com/blog/post/etr-papercut-ng-mf-critical-zero-day-exploited-in-the-wild/" target="_blank" rel="noopener">PaperCut NG/MF 零日漏洞鏈（CVE-2026-82078 + CVE-2026-81578）遭積極利用，組合可達 pre-auth RCE，緊急修補發布 48 小時後首版被繞過</a></h3>
-            <p class="event-meta">Rapid7 / Help Net Security / SecurityWeek / eSentire / Qualys / CISA · 2026-08-27</p>
-            <p>PaperCut Software 於 8 月 27 日緊急揭露兩個零日漏洞，確認已有客戶確認遭受實際攻擊。CVE-2026-81578（CVSS 8.8）為 PaperCut NG 及 PaperCut MF 網頁管理介面的不當存取控制漏洞，允許未驗證遠端攻擊者修改系統設定；CVE-2026-82078（CVSS 9.4）為資料庫連線工具中的不安全動態類別載入缺陷，可導致任意 Java 程式碼執…</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.cybersecuritydive.com/news/nevada-ransomware-attack-traced-back-to-malware-download-by-employee/805011/" target="_blank" rel="noopener">Nevada 州政府 60 餘機構遭勒索軟體癱瘓，根因為員工遭 SEO 毒化下載惡意 IT 工具，復原耗時 28 天、花費 150 萬美元</a></h3>
-            <p class="event-meta">Cybersecurity Dive / StateScoop / The Nevada Independent / Paubox · 2026-08-24</p>
-            <p>8 月 24 日，勒索軟體攻擊導致美國內華達州政府系統大規模停擺，受影響機構超過 60 個，包含機動車輛局（DMV）、衛生與公共服務部、公共安全部，全州網站、電話服務及臨場服務均告中斷，僅 911 緊急通報及薪資系統維持運作。事後調查揭露，攻擊起源於 5 月 14 日，一名員工透過遭 SEO 毒化廣告推廣的假冒網站，下載了含有惡意程式的系統管理工具。攻擊者潛伏三個多月，在網路內橫向移動、竊取 26…</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://cyberpress.org/openssl-patches-nine-vulnerabilities/" target="_blank" rel="noopener">群光電子 8/30 偵測資安事件系統已隔離；OpenSSL 修補 9 個漏洞含 QUIC double-free DoS 及 CMS 堆疊越界寫入</a></h3>
-            <p class="event-meta">CyberPress / iThome 資安日報 8/28 / Hendryadrian.com · 2026-08-28</p>
-            <p>台灣電腦零組件製造商群光電子（Compucase）於 8 月 30 日偵測到網路安全事件，事件影響範圍局限於部分電腦網路，公司已立即隔離受影響系統並引入外部資安專家協助調查。初步評估顯示無個人或機密資料外洩，整體營運不受影響。群光電子為繼上週貿聯-KY 後，本週台灣第二家公開披露資安事件的製造業廠商，顯示台灣製造業近期持續承受網路攻擊壓力。與此同時，OpenSSL 於 8 月 28 日發布安全更新…</p>
+            <h3><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1887&amp;serno=7ae725be-4f00-4252-b86f-d4ed643ea73b" target="_blank" rel="noopener">假冒售票系統客服，要求用無卡提款「驗證身分」</a></h3>
+            <p class="event-meta">內政部警政署刑事警察局 · 2026-08-29</p>
+            <p>刑事局在8月29日說明，有人在Threads上假裝賣票，再寄出假冒售票系統的信件，引導被害人加假的LINE客服，用「身分與金流驗證」的理由，要求操作無卡提款，被害人損失36,200元。刑事局提醒，無卡提款的序號等於現金，售票系統不會透過LINE驗證身分。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>這套話術換個名字，就能用在網拍賣家、開店平台和公司的收款帳號上。我們建議有在網路上賣東西的公司告訴員工和客人：平台要驗證，只會在平台自己的頁面裡做，不會要你去ATM或給提款序號。收到「賣場沒認證、不能下單」的訊息，自己打開官方App看，不要點對方給的連結。</p>
         </div>
         
         </section>
 
         <section>
-            <h2>漏洞追蹤 (6)</h2>
+            <h2>漏洞追蹤 (4)</h2>
             <table>
                 <thead>
                     <tr><th>CVE ID</th><th>描述</th><th>嚴重性</th><th>CVSS</th></tr>
                 </thead>
                 <tbody>
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-21962" target="_blank">CVE-2026-21962</a></td>
-            <td>Oracle HTTP Server / WebLogic Server Proxy 不當存取控制（CVSS 10.0，中國 UNC5174 積極利用，CISA KEV 8/24，FCEB 截止 8/…</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>10.0</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-82078" target="_blank">CVE-2026-82078</a></td>
-            <td>PaperCut NG/MF 資料庫連線工具不安全動態類別載入（CVSS 9.4，與 CVE-2026-81578 組合達 pre-auth <a href="https://glossary.astroicers.link/glossary/rce" class="term-link" title="遠端程式碼執行">RCE</a>，零日積極利用，CISA KEV 8/31）</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.4</td>
-        </tr>
-        
-        <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-81578" target="_blank">CVE-2026-81578</a></td>
-            <td>PaperCut NG/MF 網頁管理介面不當存取控制（CVSS 8.8，與 CVE-2026-82078 組合達 pre-auth RCE，零日積極利用，CISA KEV 8/31）</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.8</td>
+            <td>列印管理系統PaperCut不用登入就能改部分設定，已遭利用，請更新到26.0.8</td>
+            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
+            <td>9.8</td>
         </tr>
         
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-8452" target="_blank">CVE-2026-8452</a></td>
-            <td>Citrix NetScaler ADC/Gateway 記憶體溢位（CVSS 8.8，原廠稱 <a href="https://glossary.astroicers.link/glossary/dos" class="term-link" title="阻斷服務攻擊">DoS</a> 實為 pre-auth root RCE，CISA KEV 8/26，FCEB 截止 8/29）</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.8</td>
+            <td>遠端連線設備NetScaler的記憶體漏洞，已遭利用，請更新到原廠最新的版本</td>
+            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
+            <td>9.8</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-18798" target="_blank">CVE-2026-18798</a></td>
-            <td>OpenSSL QUIC 伺服器堆疊 double-free（CVSS 7.5，畸形封包可導致 DoS，8/28 修補）</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.5</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-60004" target="_blank">CVE-2026-60004</a></td>
+            <td>自己架的程式碼平台Gitea可被遠端執行程式，已遭利用，請更新到1.27.1或更新的版本</td>
+            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
+            <td>9.8</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-63072" target="_blank">CVE-2026-63072</a></td>
-            <td>OpenSSL CMS_decrypt() 8 bytes 越界堆疊寫入（CVSS 7.5，CMS 金鑰解包可觸發 DoS，8/28 修補）</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.5</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-82078" target="_blank">CVE-2026-82078</a></td>
+            <td>能改PaperCut設定的人可在伺服器上執行程式，已遭利用，要和CVE-2026-81578一起修好</td>
+            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
+            <td>9.1</td>
         </tr>
         </tbody>
             </table>
@@ -273,72 +262,24 @@
 
         
         <section class="terms-section">
-            <h2>📚 本期術語 (11)</h2>
+            <h2>📚 本期術語 (1)</h2>
             <div class="terms-grid">
                 
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/kev" target="_blank">KEV</a></h3>
-                <p class="term-zh">已知遭利用漏洞清單</p>
-                <p class="term-def">CISA 維護的已確認遭實際利用的漏洞清單</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cvss" target="_blank">CVSS</a></h3>
-                <p class="term-zh">通用漏洞評分系統</p>
-                <p class="term-def">評估漏洞嚴重程度的標準化計分系統</p>
-            </div>
-            
             <div class="term-card">
                 <h3><a href="https://glossary.astroicers.link/glossary/cve" target="_blank">CVE</a></h3>
                 <p class="term-zh">通用漏洞揭露</p>
                 <p class="term-def">公開已知漏洞的統一編號系統</p>
             </div>
             
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/proxy" target="_blank">Proxy</a></h3>
-                <p class="term-zh">代理伺服器</p>
-                <p class="term-def">作為中介轉發網路請求的伺服器</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/rce" target="_blank">RCE</a></h3>
-                <p class="term-zh">遠端程式碼執行</p>
-                <p class="term-def">攻擊者可遠端在目標系統執行任意程式碼的漏洞</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/dos" target="_blank">DoS</a></h3>
-                <p class="term-zh">阻斷服務攻擊</p>
-                <p class="term-def">癱瘓目標系統使其無法提供正常服務的攻擊</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/ioc" target="_blank">IoC</a></h3>
-                <p class="term-zh">入侵指標</p>
-                <p class="term-def">用於識別系統是否遭入侵的技術證據</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/signature" target="_blank">Signature</a></h3>
-                <p class="term-zh">特徵碼</p>
-                <p class="term-def">用於識別特定惡意程式或攻擊的特徵模式</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/webshell" target="_blank">Webshell</a></h3>
-                <p class="term-zh">網頁後門</p>
-                <p class="term-def">植入網站伺服器的惡意腳本，提供遠端存取</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/vpn" target="_blank">VPN</a></h3>
-                <p class="term-zh">虛擬私人網路</p>
-                <p class="term-def">透過加密通道在公共網路上建立私密連線</p>
-            </div>
-            
             </div>
         </section>
         
+
+        <section class="sources-section">
+            <h2>資料來源</h2>
+            <ul><li><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/12fb2b21-ebac-4969-bab0-85e8615304db/" target="_blank" rel="noopener">資安週報第60期，國家資通安全研究院，115年9月3日</a></li><li><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1887&amp;serno=7ae725be-4f00-4252-b86f-d4ed643ea73b" target="_blank" rel="noopener">假網拍結合釣魚郵件！詐團假冒售票客服，內政部警政署刑事警察局，115年8月29日</a></li><li><a href="https://www.jpcert.or.jp/wr/2026/wr260902.html" target="_blank" rel="noopener">Weekly Report 2026年9月2日，JPCERT/CC</a></li><li><a href="https://www.jpcert.or.jp/at/2026/at260024.html" target="_blank" rel="noopener">NetScaler的漏洞（CVE-2026-8452）警示，JPCERT/CC</a></li><li><a href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/" target="_blank" rel="noopener">PaperCut NG/MF安全公告，2026年12月29日，PaperCut</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-81578" target="_blank" rel="noopener">CVE-2026-81578 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-82078" target="_blank" rel="noopener">CVE-2026-82078 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-8452" target="_blank" rel="noopener">CVE-2026-8452 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-60004" target="_blank" rel="noopener">CVE-2026-60004 漏洞紀錄，NVD</a></li></ul>
+            <p>刑事警察局的資料，依該局的政府網站資料開放宣告使用。資安院和JPCERT/CC的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。</p><p>漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.</p><p>CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE&#x27;s copyright designation and this license in any such copy.</p>
+        </section>
 
         <footer>
             <p>

@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fortinet FortiMail CVE-2026-104286 零時差漏洞積極利用｜資安週報 2026/09/28 - 10/04</title>
-    <meta name="description" content="本期重點：Fortinet FortiMail CVE-2026-104286 零時差漏洞積極利用；Red Heron 疑似中國 APT 組織利用 Gitea CVE-2026-60004 入侵…。">
+    <title>神腦的伺服器遭自動化攻擊，部分訂單資料被取走｜資安週報 2026/09/28 - 10/04</title>
+    <meta name="description" content="本期重點：神腦的伺服器遭自動化攻擊，部分訂單資料被取走；鈊象遭入侵，一週後說部分玩家的姓名、電話和信箱外洩；安心食品：消費者收到第三方來信，對方似乎有他們的資料。">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="資安週報">
     <meta property="og:locale" content="zh_TW">
-    <meta property="og:title" content="Fortinet FortiMail CVE-2026-104286 零時差漏洞積極利用｜資安週報 2026/09/28 - 10/04">
-    <meta property="og:description" content="本期重點：Fortinet FortiMail CVE-2026-104286 零時差漏洞積極利用；Red Heron 疑似中國 APT 組織利用 Gitea CVE-2026-60004 入侵…。">
+    <meta property="og:title" content="神腦的伺服器遭自動化攻擊，部分訂單資料被取走｜資安週報 2026/09/28 - 10/04">
+    <meta property="og:description" content="本期重點：神腦的伺服器遭自動化攻擊，部分訂單資料被取走；鈊象遭入侵，一週後說部分玩家的姓名、電話和信箱外洩；安心食品：消費者收到第三方來信，對方似乎有他們的資料。">
     <meta property="og:url" content="https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-40.html">
     <meta property="og:image" content="https://glossary.astroicers.link/assets/og-weekly.png">
     <meta property="og:image:width" content="1200">
@@ -131,6 +131,11 @@
         }
         footer { margin-top: 3rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; }
         footer a { color: var(--primary); text-decoration: none; }
+        .viewpoint { margin-top: 0.75rem; padding-left: 0.75rem; border-left: 3px solid var(--primary); }
+        .viewpoint-note { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem; }
+        .sources-section { font-size: 0.875rem; }
+        .sources-section li { margin-left: 1.25rem; }
+        .sources-section p { color: var(--text-muted); margin-top: 0.5rem; }
     </style>
 </head>
 <body>
@@ -144,82 +149,82 @@
 
         <div class="summary-grid">
             <div class="summary-card">
-                <div class="value" style="color: #f97316;">高</div>
+                <div class="value" style="color: #ef4444;">嚴重</div>
                 <div class="label">威脅等級</div>
             </div>
             <div class="summary-card">
-                <div class="value">7</div>
+                <div class="value">5</div>
                 <div class="label">資安事件</div>
             </div>
             <div class="summary-card">
-                <div class="value">5</div>
+                <div class="value">6</div>
                 <div class="label">漏洞數量</div>
             </div>
         </div>
 
         <section>
+            <h2>本期總覽</h2>
+            <p>本週神腦、鈊象和安心食品都公告資安事件，鈊象一週後確認玩家個資外洩。刑事局提醒，假的停車費信件一封只要120元，卻有人被刷走約15萬元。中小企業先做兩件事：iPhone和Mac更新到最新版；提醒員工不要從信件連結繳任何費用。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）</p>
+        </section>
+
+        <section>
             <h2>行動建議</h2>
             <div class="actions">
                 <ul>
-                    <li>🔴 立即緩解 Fortinet FortiMail CVE-2026-104286（CVSS 9.8，積極利用中，CISA KEV 10/1，大多數版本尚無修補）：（1）確認所有 FortiMail 部署版本（8.0.x、7.6.x、7.4.x、7.2.x）；（2）立即執行緩解措施：（a）停用 IBE（Identity-Based <a href="https://glossary.astroicers.link/glossary/encryption" class="term-link" title="加密">Encryption</a>）功能支援；（b）以 ACL 或防火牆規則限制管理介面，僅允許受信任 IP 存取，封鎖外部對管理埠的直接存取；（3）對照 Fortinet 發布的 <a href="https://glossary.astroicers.link/glossary/ioc" class="term-link" title="入侵指標">IoC</a> 清單（攻擊者 IP、可疑文件路徑及組態變更），稽核現有部署是否已遭利用；（4）稽核 FortiMail 系統日誌，搜尋 10/1 前後的可疑 HTTP/HTTPS 請求（異常路徑遍歷字元序列）；（5）有 FortiMail 暴露於外部網路的組織，優先評估是否可能已遭利用，考慮臨時隔離並進行取證分析；（6）持續關注 Fortinet 修補版本（8.0.2、7.6.7、7.4.9）發布進度，一旦發布立即套用。</li>
-<li>🔴 確認 Gitea 已升級並稽核 Red Heron 入侵指標（台灣半導體、國防、能源相關組織尤重要）：（1）確認所有 Gitea 自架實例版本，立即升級至 1.27.1 以上——版本 1.17 至 1.27.0 均受 CVE-2026-60004（CVSS 9.8 <a href="https://glossary.astroicers.link/glossary/rce" class="term-link" title="遠端程式碼執行">RCE</a>）影響；（2）稽核 Gitea 存取記錄，搜尋自 2026/7/29 以來異常的管理員操作、儲存庫複製、大量下載或新建 SSH 金鑰及 webhook；（3）Red Heron 鎖定國防、能源、航太、電信、半導體及政府相關組織——此類組織應進行完整入侵指標比對；（4）確認 Gitea 伺服器的 Linux 環境無非預期核心模組載入（執行 lsmod 並比對正常基線，稽核 /proc/modules），排除 SIXZUT <a href="https://glossary.astroicers.link/glossary/rootkit" class="term-link" title="根套件">rootkit</a>；（5）若 Gitea 伺服器同處 Proxmox 虛擬化叢集，確認 Proxmox 管理介面無非預期存取記錄及非預期 VM 快照建立。</li>
-<li>🔴 確認 Citrix NetScaler 已修補 CVE-2026-88779，稽核 SAML 組態曝險狀態：（1）確認所有 NetScaler ADC 及 Gateway 設備版本，升級至 14.1-73.41 或 13.1-64.28；（2）確認是否配置 SAML SP（show authentication samlAction）或 SAML IdP（show <a href="https://glossary.astroicers.link/glossary/authentication" class="term-link" title="身分驗證">authentication</a> samlIdPProfile）——僅有上述組態的設備才有直接暴露風險；（3）無法立即修補者評估是否可臨時停用 SAML 組態，並以替代方式提供遠端存取；（4）稽核設備記錄，搜尋本週（10/1–10/4）起的 SAML 端點異常請求及非預期系統重啟事件；（5）2026 年已有六個 NetScaler 漏洞進入 CISA KEV——評估是否需要規劃基礎設施升級或替代方案，而非僅被動應對逐一修補。</li>
-<li>🔴 立即套用 Atlassian CVE-2026-21589 修補，稽核 Crowd 憑證及管理員帳號：（1）確認所有自架 Atlassian 產品（Jira、Confluence、Bitbucket、Bamboo、Crowd、Jira Service Management、Crucible、Fisheye）已升級至 10/5 發布的修補版本；（2）Crowd 部署須重點稽核：搜尋 WEB-INF/classes/crowd.properties 的存取記錄，確認是否有憑證洩漏；（3）比對管理員帳號建立及群組成員記錄，搜尋 10/1–10/7 期間（漏洞公開窗口）新增的非預期帳號或 jira-administrators 群組成員；（4）Atlassian Cloud 版本已預先修補，僅自架 Data Center 及 Server 版本受影響；（5）自架 Jira DC 可套用 Atlassian 提供的 rewrite.config 臨時緩解檔案作為修補前的過渡措施。</li>
-<li>🟡 稽核內部部署 SharePoint 環境並評估 Warlock 殘存風險，<a href="https://glossary.astroicers.link/glossary/hardening" class="term-link" title="系統強化">強化</a> API 速率限制防禦自動化爬取：（1）確認所有內部部署 SharePoint Server 已套用 ToolShell 相關漏洞修補（CVE-2025-49704、CVE-2025-49706 等），並輪換 SharePoint 農場帳號密碼、服務帳號憑證及 Web 應用程式金鑰；（2）搜尋 SharePoint 伺服器上的 <a href="https://glossary.astroicers.link/glossary/webshell" class="term-link" title="網頁後門">Webshell</a>（比對 Symantec IoC 中的已知惡意文件雜湊值及路徑），稽核 SYSVOL 共享目錄是否有非預期執行檔；（3）稽核域內是否有 <a href="https://glossary.astroicers.link/glossary/edr" class="term-link" title="端點偵測與回應">EDR</a> 服務被停用的主機（Warlock 批量部署勒索軟體的前置步驟）；（4）面向神腦國際等台灣電商與零售業者的自動化爬取事件：評估訂單查詢 API 的速率限制、異常行為偵測（單 IP 高頻請求、非正常使用者代理）及 CAPTCHA 機制是否完備，降低自動化爬取風險。</li>
+                    <li>🔴 iPhone、iPad和Mac更新到最新版並打開自動更新，收不到更新的舊機不要登入公司信箱和網路銀行。</li>
+<li>🔴 使用NetScaler或FortiMail：請維護廠商更新到原廠現在的最新版。</li>
+<li>🔴 告訴員工：停車費、通行費和電信費，一律從官方App或網站自己查，不點信件和簡訊的連結。</li>
+<li>🟡 公司信用卡調低單筆上限，打開每筆消費的即時通知。</li>
+<li>🟡 客服收到「這封信是你們寄的嗎」就記下來，同一天超過兩件就通知主管。</li>
+<li>🟡 對外的伺服器只留最近幾個月的訂單，其他移到裡面。</li>
 
                 </ul>
             </div>
         </section>
 
         <section>
-            <h2>資安新聞 (7)</h2>
+            <h2>資安新聞 (5)</h2>
+            <p class="viewpoint-note">每則先寫公告和紀錄裡查得到的事實。標明「我們的觀點」的段落，是坤安科技根據這些事實做的判斷和建議。</p>
             
         <div class="event-card">
-            <h3><a href="https://www.helpnetsecurity.com/2026/10/02/fortinet-fortimail-vulnerability-cve-2026-104286/" target="_blank" rel="noopener">Fortinet FortiMail CVE-2026-104286（CVSS 9.8）零時差漏洞積極利用：未驗證任意寫檔可取得初始存取，CISA KEV 10/1 列入，FCEB 截止 10/4 而修補版本仍未發布</a></h3>
-            <p class="event-meta">Fortinet / CISA / The Register / Help Net Security / eSentire · 2026-10-01</p>
-            <p>Fortinet 於 10 月 1 日揭露 FortiMail 的路徑遍歷與空字元注入組合漏洞 <a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2026-104286（<a href="https://glossary.astroicers.link/glossary/cvss" class="term-link" title="通用漏洞評分系統">CVSS</a> 9.8），揭露與 CISA <a href="https://glossary.astroicers.link/glossary/kev" class="term-link" title="已知遭利用漏洞清單">KEV</a> 列入係同一天——顯示 Fortinet 在協調披露前即已知野外利用活動已發生。漏洞成因為 CWE-22（<a href="https://glossary.astroicers.link/glossary/path_traversal" class="term-link" title="路徑遍歷">路徑遍歷</a>）與 <a href="https://glossary.astroicers.link/glossary/cwe" class="term-link" title="通用弱點列舉">CWE</a>-158（空字元注入）的組合缺陷，允許未驗證攻擊者透過特製 HTTP/<a href="https://glossary.astroicers.link/glossary/https" class="term-link" title="安全超文字傳輸協定">HTTPS</a> 請求在底層作業系統任…</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/ec65ba6a-4da8-4074-8293-5d1df1a516e8/" target="_blank" rel="noopener">神腦的伺服器遭自動化攻擊，部分訂單資料被取走</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-09-29</p>
+            <p>資安院第65期資安週報整理的公司公告中，神腦在9月29日說，外部伺服器遭自動化攻擊，部分訂單資料被取走。整理的內容沒有寫有多少筆、包含哪些欄位，也沒有寫伺服器由誰管理。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>訂單資料對詐騙集團特別有用，因為知道你買了什麼、什麼時候買，假客服聽起來就很真。我們建議有網路訂單的公司，把出貨超過一定時間的訂單移出對外的伺服器，網站上只留客人查得到的那幾個月。客服也要先準備好一段話：我們不會用電話要求你操作ATM或給驗證碼。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.acronis.com/en/tru/posts/red-heron-exploits-gitea-n-day-flaw-in-multinational-campaign-exposing-new-linux-rootkit/" target="_blank" rel="noopener">Red Heron 疑似中國 APT 組織利用 Gitea CVE-2026-60004（CVSS 9.8）入侵台灣工業自動化業者：竊取數百個程式碼儲存庫、在 Proxmox 叢集取得 root 存取，部署未知 Linux rootkit SIXZUT</a></h3>
-            <p class="event-meta">Acronis / The Hacker News / Security Brief · 2026-09-29</p>
-            <p>Acronis 威脅研究團隊 9 月 15 日揭露的 Red Heron 攻擊行動，本週仍在台灣及全球範圍持續擴散。此組織針對自架 Gitea 原始碼管理平台，在全球六國 13 個組織造成成功入侵，台灣為主要目標。確認的台灣受害案例中，一家工業自動化業者遭竊數百個程式碼儲存庫；另一台灣環境中，攻擊者從存在漏洞的 Gitea 伺服器橫向移動至三節點 Proxmox 虛擬化叢集並取得 root 存取，…</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/ec65ba6a-4da8-4074-8293-5d1df1a516e8/" target="_blank" rel="noopener">鈊象遭入侵，一週後說部分玩家的姓名、電話和信箱外洩</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-09-29</p>
+            <p>資安院第65期資安週報整理的公司公告中，鈊象在9月29日說有人侵入公司的營運設備。第66期又整理了10月7日的補充：部分遊戲玩家的姓名、電話和信箱在這次入侵中外洩。整理的內容沒有寫影響人數和遊戲名稱。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>第一則公告沒提外洩，不代表沒有外洩，往往是還沒查完。我們建議公司對外說明時分開寫三件事：已經確認的、還在查的、什麼時候會再說明，這樣更能讓客人放心。收到通知的人，把重複使用的密碼換掉，並小心指名道姓的電話和信件。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/10/new-netscaler-zero-day-exploited-in.html" target="_blank" rel="noopener">Citrix NetScaler ADC/Gateway CVE-2026-88779（CVSS 8.7）SAML 端點零時差積極利用：CISA KEV 10/4 列入，兩週三零時差、2026 年第六個 NetScaler KEV 漏洞</a></h3>
-            <p class="event-meta">Citrix / CISA / SecurityWeek / BleepingComputer / watchTowr / CyberScoop · 2026-10-03</p>
-            <p>Citrix 於 10 月 3 日發布 CTX697174 公告，揭露 NetScaler ADC 及 NetScaler Gateway 的 <a href="https://glossary.astroicers.link/glossary/saml" class="term-link" title="SAML 身分驗證協定">SAML</a> 端點記憶體溢位漏洞 CVE-2026-88779（CVSS 4.0: 8.7），已確認有針對性的積極利用活動發生於公告發布前。CISA 於 10 月 4 日列入 KEV，要求聯邦民事機構於 10 月 7 日前完成修補。此為 Citrix 在不到兩…</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/ec65ba6a-4da8-4074-8293-5d1df1a516e8/" target="_blank" rel="noopener">安心食品：消費者收到第三方來信，對方似乎有他們的資料</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-10-01</p>
+            <p>資安院第65期資安週報整理的公司公告中，安心食品在10月1日說，有消費者收到第三方來信，對方似乎握有他們的資料，公司已要求委外廠商修補。整理的內容沒有寫廠商和平台的名稱，也沒有寫影響人數。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>這次的線索是客人收到的信。我們認為客服是最早的警報器：同一天有兩三個客人問「這封信是你們寄的嗎」，就該當成資安事件處理，不是一般客訴。建議給客服一張簡單的表，記下時間、信件內容和客人用哪個平台下單，並指定一個人每天看。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://securityaffairs.com/?p=200304" target="_blank" rel="noopener">Warlock 勒索軟體持續利用 SharePoint ToolShell 漏洞攻擊水利、電信等關鍵基礎設施，使用 EDR 停用工具橫向清除 33 台主機防護後批量部署（Symantec 10/1 報告）</a></h3>
-            <p class="event-meta">Symantec / Cloud Security Alliance / BleepingComputer / Security Affairs / Infosecurity Magazine · 2026-10-01</p>
-            <p>Symantec 於 10 月 1 日發布分析報告，揭露中國連結勒索軟體組織 Warlock（Symantec 追蹤為 Longlegs，微軟稱 Storm-2603）在 2026 年延續利用 SharePoint ToolShell 漏洞鏈（CVE-2025-49704、CVE-2025-49706 等，僅影響內部部署版 SharePoint Server），確認過去兩個月內攻擊水利業者、電信業…</p>
+            <h3><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1887&amp;serno=30d9751e-7140-4c8f-acb5-af3e313b8c54" target="_blank" rel="noopener">假的120元停車費通知，讓人被刷走約15萬元</a></h3>
+            <p class="event-meta">內政部警政署刑事警察局 · 2026-10-02</p>
+            <p>刑事局在10月2日提醒，有人假冒遠通電收寄信，說有120元停車費今天到期，信裡放了真的客服電話，但連結是假的。一名被害人輸入卡號和簡訊驗證碼後，約9分鐘內被刷卡4次，損失約154,000元。今年1月1日到9月27日，假帳單、ETC和停車費的案件有401件，損失超過1,764萬元。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>金額小、期限短，就是要你不多想。公司車的停車費和通行費常由行政同仁代繳，更容易中。我們建議公司車統一設定自動扣繳，或固定每週一次從官方App查，不從任何信件和簡訊的連結付款。公司信用卡把單筆上限調低，並打開每一筆消費的即時通知。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.ithome.com.tw/news/179308" target="_blank" rel="noopener">神腦國際（2450）外部伺服器遭自動化攻擊，部分訂單資訊遭未授權擷取（9/29 重大訊息）</a></h3>
-            <p class="event-meta">公開資訊觀測站 / iThome 資安 · 2026-09-29</p>
-            <p>神腦國際（股票代號 2450，上市電信通路商）於 9 月 29 日在公開資訊觀測站發布重大訊息，揭露其外部伺服器遭受自動化攻擊，攻擊者對部分訂單資訊實施擷取。公司表示獲報後立即啟動資安應變機制，採取必要防護與阻斷措施，初步評估對公司營運、財務及服務提供無重大影響。神腦未在公告中說明受影響訂單資訊的具體欄位（如姓名、電話、地址、付款資訊）、確切受影響筆數，亦未說明是否已完成主管機關通報。此事件屬「自…</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://konbriefing.com/en-topics/cyber-attacks.html" target="_blank" rel="noopener">大阪市立大學遭勒索軟體攻擊：約 500 台伺服器下線，逾 13 萬師生個資恐外洩，部分課程暫停（10 月初）</a></h3>
-            <p class="event-meta">KonBriefing / CM Alliance · 2026-10-02</p>
-            <p>10 月初，大阪市立大學（Osaka Metropolitan University）遭勒索軟體攻擊，約 500 台伺服器被迫下線，波及學術系統、行政作業及研究資料，部分課程因此中斷。初步調查顯示，遭竊或暴露的資料涉及逾 13 萬名在學學生及教職員的個人資訊。攻擊發生後，學校緊急隔離受感染網段並通報主管機關，日本警察廳已介入調查，勒索軟體組織及初始入侵手法尚未公開。此為本週 APAC 高等教育機構…</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://asec.ahnlab.com/en/95545/" target="_blank" rel="noopener">Metaencryptor 勒索軟體鎖定東亞製造業供應鏈：日本汽車零組件製造商與韓國相機模組業者確認遭攻擊（9 月第四週，ASEC 報告）</a></h3>
-            <p class="event-meta">AhnLab ASEC · 2026-09-28</p>
-            <p>AhnLab ASEC 9 月第四週（9 月 22–28 日）深色網頁與勒索軟體監控報告指出，新興勒索軟體組織 Metaencryptor 確認攻擊兩家東亞製造業業者：一家韓國相機模組製造商及一家日本汽車零組件製造商。Metaencryptor 採雙重勒索模式（先竊取資料後加密），以不公開資料為籌碼施壓要求贖款，初始入侵手法仍在調查中。此事件凸顯東亞製造業供應鏈對新興勒索軟體組織的持續吸引力，相關…</p>
+            <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-86950" target="_blank" rel="noopener">iPhone和Mac打開惡意檔案就可能被執行程式，已遭利用</a></h3>
+            <p class="event-meta">NVD · 2026-09-29</p>
+            <p><a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2026-86950影響iPhone、iPad和Mac，處理惡意檔案時可能執行程式，評分8.8。紀錄寫明，蘋果知道有報告指出，它可能被用在針對特定人士的精密攻擊。CISA在9月29日列入已遭利用漏洞清單。當時的修正版是iOS 18.7.11、26.7.1，macOS 15.8.1、26.7.1，之後又有新的更新。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>這種攻擊一開始通常針對特定的人，但方法公開後就可能被更多人拿去用。我們建議公司配發的iPhone和Mac都打開自動更新，並請老闆和財務主管今天就先更新。太舊、已經收不到更新的手機，不要再用來收公司信件或登入網路銀行。</p>
         </div>
         
         </section>
 
         <section>
-            <h2>漏洞追蹤 (5)</h2>
+            <h2>漏洞追蹤 (6)</h2>
             <table>
                 <thead>
                     <tr><th>CVE ID</th><th>描述</th><th>嚴重性</th><th>CVSS</th></tr>
@@ -227,37 +232,44 @@
                 <tbody>
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-104286" target="_blank">CVE-2026-104286</a></td>
-            <td>Fortinet FortiMail 未驗證任意寫檔（CVSS 9.8，零時差積極利用，CISA KEV 10/1，FCEB 截止 10/4，揭露時修補版本仍未發布）</td>
+            <td>郵件防護設備FortiMail不用登入就能寫入檔案，已遭利用，請更新到原廠最新的版本</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
             <td>9.8</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-88779" target="_blank">CVE-2026-88779</a></td>
-            <td>Citrix NetScaler ADC/Gateway SAML 端點記憶體溢位（CVSS 8.7，零時差積極利用，CISA KEV 10/4，兩週第三個 NetScaler 零時差）</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-76504" target="_blank">CVE-2026-76504</a></td>
+            <td>Cisco SD-WAN管理系統可被外人當成管理員操作，已遭利用，請向原廠或維護廠商確認修正版</td>
+            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
+            <td>9.8</td>
+        </tr>
+        
+        <tr>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-102489" target="_blank">CVE-2026-102489</a></td>
+            <td>客服工單系統Zammad的連線可被冒用並執行程式，已遭利用，請更新到7.2.3或更新的版本</td>
+            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
+            <td>9.8</td>
+        </tr>
+        
+        <tr>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-86950" target="_blank">CVE-2026-86950</a></td>
+            <td>iPhone、iPad和Mac打開惡意檔案就可能被執行程式，已遭利用，請更新到現在的最新版</td>
             <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.7</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-21589" target="_blank">CVE-2026-21589</a></td>
-            <td>Atlassian 八項產品未驗證任意文件讀取（CVSS 9.3，<a href="https://glossary.astroicers.link/glossary/poc" class="term-link" title="概念驗證">PoC</a> 發布數小時後遭利用，修補版本 10/5 發布，可鏈接 Crowd 憑證取得管理員權限）</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.3</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-60004" target="_blank">CVE-2026-60004</a></td>
-            <td>Gitea 未驗證遠端程式碼執行（CVSS 9.8，Red Heron 疑似中國 <a href="https://glossary.astroicers.link/glossary/apt" class="term-link" title="進階持續性威脅">APT</a> 積極利用，台灣工業業者確認受害，修補後兩天即遭利用）</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.8</td>
+            <td>8.8</td>
         </tr>
         
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-102490" target="_blank">CVE-2026-102490</a></td>
-            <td>Zammad 本機權限提升至 root（CISA KEV 10/2，與 CVE-2026-102489 Session 劫持組合可實現完整系統入侵）</td>
+            <td>用套件安裝的Zammad，可讓已進入主機的人取得最高權限，已遭利用，請更新到7.2.3或更新的版本</td>
             <td style="color: #f97316; font-weight: 600;">HIGH</td>
             <td>7.8</td>
+        </tr>
+        
+        <tr>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-88779" target="_blank">CVE-2026-88779</a></td>
+            <td>遠端連線設備NetScaler的記憶體漏洞可能讓服務中斷，已遭利用，請更新到原廠最新的版本</td>
+            <td style="color: #f97316; font-weight: 600;">HIGH</td>
+            <td>7.5</td>
         </tr>
         </tbody>
             </table>
@@ -265,72 +277,24 @@
 
         
         <section class="terms-section">
-            <h2>📚 本期術語 (17)</h2>
+            <h2>📚 本期術語 (1)</h2>
             <div class="terms-grid">
                 
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/https" target="_blank">HTTPS</a></h3>
-                <p class="term-zh">安全超文字傳輸協定</p>
-                <p class="term-def">使用 TLS 加密的安全網頁傳輸協定</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cwe" target="_blank">CWE</a></h3>
-                <p class="term-zh">通用弱點列舉</p>
-                <p class="term-def">軟體和硬體弱點類型的分類系統</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/path_traversal" target="_blank">Path Traversal</a></h3>
-                <p class="term-zh">路徑遍歷</p>
-                <p class="term-def">透過操縱路徑存取未授權檔案的漏洞</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/kev" target="_blank">KEV</a></h3>
-                <p class="term-zh">已知遭利用漏洞清單</p>
-                <p class="term-def">CISA 維護的已確認遭實際利用的漏洞清單</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cvss" target="_blank">CVSS</a></h3>
-                <p class="term-zh">通用漏洞評分系統</p>
-                <p class="term-def">評估漏洞嚴重程度的標準化計分系統</p>
-            </div>
-            
             <div class="term-card">
                 <h3><a href="https://glossary.astroicers.link/glossary/cve" target="_blank">CVE</a></h3>
                 <p class="term-zh">通用漏洞揭露</p>
                 <p class="term-def">公開已知漏洞的統一編號系統</p>
             </div>
             
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/saml" target="_blank">SAML</a></h3>
-                <p class="term-zh">SAML 身分驗證協定</p>
-                <p class="term-def">企業單一登入的身分驗證標準</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/poc" target="_blank">PoC</a></h3>
-                <p class="term-zh">概念驗證</p>
-                <p class="term-def">證明漏洞可被利用的示範程式碼</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/apt" target="_blank">APT</a></h3>
-                <p class="term-zh">進階持續性威脅</p>
-                <p class="term-def">國家級駭客組織發動的長期網路攻擊</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/ioc" target="_blank">IoC</a></h3>
-                <p class="term-zh">入侵指標</p>
-                <p class="term-def">用於識別系統是否遭入侵的技術證據</p>
-            </div>
-            
             </div>
         </section>
         
+
+        <section class="sources-section">
+            <h2>資料來源</h2>
+            <ul><li><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/1362d86d-1307-4b66-8745-eccb28cdc579/" target="_blank" rel="noopener">資安週報第66期，國家資通安全研究院，115年10月15日</a></li><li><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/ec65ba6a-4da8-4074-8293-5d1df1a516e8/" target="_blank" rel="noopener">資安週報第65期，國家資通安全研究院，115年10月8日</a></li><li><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1887&amp;serno=30d9751e-7140-4c8f-acb5-af3e313b8c54" target="_blank" rel="noopener">只欠120元卻可能賠上整張信用卡，內政部警政署刑事警察局，115年10月2日</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-86950" target="_blank" rel="noopener">CVE-2026-86950 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145459" target="_blank" rel="noopener">CVE-2026-145459 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-104286" target="_blank" rel="noopener">CVE-2026-104286 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126166" target="_blank" rel="noopener">CVE-2026-126166 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-88779" target="_blank" rel="noopener">CVE-2026-88779 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141111" target="_blank" rel="noopener">CVE-2026-141111 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-102489" target="_blank" rel="noopener">CVE-2026-102489 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-102490" target="_blank" rel="noopener">CVE-2026-102490 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-130384" target="_blank" rel="noopener">CVE-2026-130384 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-76504" target="_blank" rel="noopener">CVE-2026-76504 漏洞紀錄，NVD</a></li></ul>
+            <p>資安院的資料為引用，文件名和網址列在上面。刑事警察局的資料，依該局的政府網站資料開放宣告使用。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。</p><p>漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.</p><p>CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE&#x27;s copyright designation and this license in any such copy.</p>
+        </section>
 
         <footer>
             <p>

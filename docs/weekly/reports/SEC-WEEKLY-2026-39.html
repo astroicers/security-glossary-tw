@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Citrix NetScaler ADC/Gateway 雙零日遭積極利用數週後曝光｜資安週報 2026/09/21 - 09/27</title>
-    <meta name="description" content="本期重點：Citrix NetScaler ADC/Gateway 雙零日遭積極利用數週後曝光；中國 APT 組織 Red Heron 利用 Gitea CVE-2026-60004 發動多國…。">
+    <title>柏文委外的對外系統遭自動化攻擊，部分員工和會員個資被取走｜資安週報 2026/09/21 - 09/27</title>
+    <meta name="description" content="本期重點：柏文委外的對外系統遭自動化攻擊，部分員工和會員個資被取走；遠端連線設備NetScaler又有兩個漏洞已遭利用；Zyxel GS1900交換器的漏洞已遭利用，後來又有兩個新漏洞。">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="資安週報">
     <meta property="og:locale" content="zh_TW">
-    <meta property="og:title" content="Citrix NetScaler ADC/Gateway 雙零日遭積極利用數週後曝光｜資安週報 2026/09/21 - 09/27">
-    <meta property="og:description" content="本期重點：Citrix NetScaler ADC/Gateway 雙零日遭積極利用數週後曝光；中國 APT 組織 Red Heron 利用 Gitea CVE-2026-60004 發動多國…。">
+    <meta property="og:title" content="柏文委外的對外系統遭自動化攻擊，部分員工和會員個資被取走｜資安週報 2026/09/21 - 09/27">
+    <meta property="og:description" content="本期重點：柏文委外的對外系統遭自動化攻擊，部分員工和會員個資被取走；遠端連線設備NetScaler又有兩個漏洞已遭利用；Zyxel GS1900交換器的漏洞已遭利用，後來又有兩個新漏洞。">
     <meta property="og:url" content="https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-39.html">
     <meta property="og:image" content="https://glossary.astroicers.link/assets/og-weekly.png">
     <meta property="og:image:width" content="1200">
@@ -131,6 +131,11 @@
         }
         footer { margin-top: 3rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; }
         footer a { color: var(--primary); text-decoration: none; }
+        .viewpoint { margin-top: 0.75rem; padding-left: 0.75rem; border-left: 3px solid var(--primary); }
+        .viewpoint-note { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem; }
+        .sources-section { font-size: 0.875rem; }
+        .sources-section li { margin-left: 1.25rem; }
+        .sources-section p { color: var(--text-muted); margin-top: 0.5rem; }
     </style>
 </head>
 <body>
@@ -148,80 +153,78 @@
                 <div class="label">威脅等級</div>
             </div>
             <div class="summary-card">
-                <div class="value">7</div>
+                <div class="value">5</div>
                 <div class="label">資安事件</div>
             </div>
             <div class="summary-card">
-                <div class="value">7</div>
+                <div class="value">9</div>
                 <div class="label">漏洞數量</div>
             </div>
         </div>
 
         <section>
+            <h2>本期總覽</h2>
+            <p>本週柏文公告，委外的對外系統被自動化攻擊，部分員工和會員的個資被取走。遠端連線設備NetScaler、Zyxel交換器和WordPress都有漏洞已遭利用。中小企業先做兩件事：問清楚哪些廠商存著你的會員資料；網站用WordPress的，馬上更新。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）</p>
+        </section>
+
+        <section>
             <h2>行動建議</h2>
             <div class="actions">
                 <ul>
-                    <li>🔴 立即修補 Citrix NetScaler ADC/Gateway CVE-2026-88771 及 CVE-2026-88772（CVSS 9.5，零日漏洞，CISA KEV 9/27，已遭利用逾三週）：（1）確認所有 NetScaler ADC 及 Gateway 部署版本，立即升級至 14.1-38.53、13.1-57.18 或 13.0-98.99 以上修補版本；（2）修補後立即掃描所有 NetScaler 設備的程序列表，排查 WHIPSHOT 及 SLAPSHOT <a href="https://glossary.astroicers.link/glossary/malware" class="term-link" title="惡意程式">惡意程式</a>（查找異常的 root 程序或非標準二進位檔案）；（3）稽核 9 月 1 日以來的管理介面存取記錄，確認無未授權存取或設定變更；（4）檢查所有 NetScaler 設備的 cron job 及持久化機制（/etc/cron.d/、/var/spool/cron/ 及 systemd 服務）；（5）若確認設備已遭入侵，應立即隔離設備並通報資安應變團隊，進行完整鑑識調查後重新部署乾淨設備。</li>
-<li>🔴 立即升級 Gitea 至 1.27.1 並排查 Red Heron（CVE-2026-60004，CVSS 9.8，台灣 477 個目標遭掃描，SIXZUT rootkit）：（1）確認所有內部部署或雲端代管的 Gitea 實例版本，立即升級至 1.27.1 修補版本；（2）若無法立即升級，作為緊急緩解措施應限制 Gitea 的對外存取，僅允許受信任 IP 範圍；（3）掃描所有 Gitea 伺服器是否存在 SIXZUT rootkit（異常核心模組）及 JITTERLY 植入程式（非標準系統程序）；（4）確認 Gitea 儲存庫的存取記錄，搜尋 9 月 1 日以來的可疑複製（git clone/fetch）行為及非授權使用者存取；（5）稽核 Gitea 伺服器上的 SSH 授權金鑰，排除未知的 SSH 金鑰植入；（6）若發現入侵跡象，立即稽核受害 Gitea 儲存庫中的原始碼並評估可能的機密洩漏範圍（API 金鑰、資料庫憑證等）。</li>
-<li>🔴 立即升級 Zyxel GS1900 系列交換器韌體（CVE-2026-7273，CISA KEV，台灣全球第三受害國，FCEB 截止 9/24）：（1）盤點所有 Zyxel GS1900 系列交換器的部署清單及韌體版本，識別執行 2.90(XXXX.1)C0 或更早版本的受影響設備；（2）立即升級至 Zyxel 官方發布的修補韌體版本；（3）在升級韌體後，強制重置所有設備管理憑證（Web 管理帳號、SNMP 社群字串、CLI 帳號）；（4）將升級後的設備現行設定與備份設定檔進行比對，確認無未授權的 VLAN 設定、路由規則或管理帳號變更；（5）稽核過去 60 天的設備 Syslog，搜尋自 8 月 17 日前後的未授權 HTTP 請求及設定下載；（6）若確認設備設定已遭竊取，應評估受影響設備連接的內網拓撲，確認是否有針對性的橫向移動或後續攻擊。</li>
-<li>🔴 確認 Adobe Commerce/Magento 已完整修補 CVE-2026-75650 八步驟（CVSS 10.0，StyleSmuggler，每日逾 550 個利用嘗試）：（1）確認已套用 Adobe 熱修復 VULN-39341（9 月 7 日發布）；（2）依照 Adobe 官方修補指南執行完整八步驟修補，包括受感染範本清除及快取重置——僅套用熱修復不足以清除已植入的後門；（3）掃描所有 PHP 檔案是否包含可疑的 eval()、base64_decode() 或混淆程式碼（PHP 網頁殼特徵）；（4）搜尋系統中是否有非預期的 Rust 撰寫二進位程序（Linux 後門特徵）；（5）稽核 9 月 4 日以來的管理後台登入記錄及範本存取記錄，確認無未授權操作；（6）若為電商業者，應立即啟用信用卡交易監控，排查是否存在 <a href="https://glossary.astroicers.link/glossary/magecart" class="term-link" title="Magecart 竊卡攻擊">Magecart</a> 側錄腳本注入。</li>
-<li>🔴 立即套用 9 月 Patch Tuesday 更新並優先處理兩個積極利用的 Windows 本機提權零日：（1）確保 9 月 8 日 Patch Tuesday 所有安全更新已套用至所有 Windows 端點及伺服器，涵蓋 CVE-2026-85880（Windows ALPC 提權）及 CVE-2026-81963（Windows Update Stack 提權）；（2）稽核 <a href="https://glossary.astroicers.link/glossary/edr" class="term-link" title="端點偵測與回應">EDR</a> 警報，搜尋 9 月以來的異常 ALPC 呼叫及 Windows Update Stack 相關程序的非標準行為；（3）部署 9 月 Patch Tuesday 同時包含的 Windows DHCP Server CVE-2026-69845（CVSS 9.8）修補，若 DHCP 伺服器對外開放應立即優先修補；（4）利用 Windows 安全更新掃描工具確認所有端點的修補合規狀態，識別未修補的高風險設備。</li>
-<li>🟡 套用 CISA KEV 9/22 新增漏洞修補（Check Point、Arista VeloCloud、F5 BIG-IP）並稽核邊界防護設備：（1）確認所有 Check Point 量子安全閘道及 CloudGuard 版本，套用針對 CVE-2026-85102（不當憑證驗證）及 CVE-2026-93616（路徑遍歷）的修補；（2）稽核 Arista VeloCloud SD-WAN Orchestrator 版本，套用針對 CVE-2026-93952（不當輸入驗證）的修補；（3）確認 F5 BIG-IP APM 版本，套用針對 CVE-2026-94127（堆積式緩衝區溢位）的修補；（4）修補後稽核以上設備的管理存取記錄，確認無未授權的設定變更或可疑連線；（5）FCEB 機構截止日 10/13，台灣政府機關應同步參考此時程要求。</li>
-<li>🟡 <a href="https://glossary.astroicers.link/glossary/hardening" class="term-link" title="系統強化">強化</a> AI 開發環境安全與公開儲存庫憑證管理：（1）立即掃描所有公開及私有 GitHub/GitLab 儲存庫中的憑證洩漏，部署 GitHub Advanced Security Secret Scanning、Trufflehog 或 Gitleaks 等工具；（2）若發現任何憑證暴露，立即輪換並稽核相關服務的存取記錄；（3）開發及部署 AI 代理的組織，確認測試沙箱與正式環境的完整網路隔離——包括出站連線封鎖、無法存取外部網際網路及最小工具存取原則；（4）政府機關及關鍵基礎設施業者參考資安署揭露的老舊防火牆事件，建立設備 EOS（End of Support）追蹤清冊，確保所有邊界防護設備均在支援生命週期內，並有完整的交接及退場程序。</li>
+                    <li>🔴 用WordPress架站：備份後更新到最新版，打開自動更新，刪掉沒在用的外掛和帳號。</li>
+<li>🔴 使用NetScaler、Check Point或F5：請維護廠商更新到原廠現在的最新版，並檢查有沒有被入侵。</li>
+<li>🔴 使用Zyxel GS1900交換器：確認要裝哪一版韌體，更新後換掉管理密碼。</li>
+<li>🟡 列出存有會員資料的廠商，問清楚異常查詢會不會自動擋、多久內通知你。</li>
+<li>🟡 先擬好一則資料外洩時的客戶通知，出事當天就能發出去。</li>
+<li>🟡 把正式的購買網址和付款方式放在官網和粉專置頂。</li>
 
                 </ul>
             </div>
         </section>
 
         <section>
-            <h2>資安新聞 (7)</h2>
+            <h2>資安新聞 (5)</h2>
+            <p class="viewpoint-note">每則先寫公告和紀錄裡查得到的事實。標明「我們的觀點」的段落，是坤安科技根據這些事實做的判斷和建議。</p>
             
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/09/cisa-says-attackers-are-exploiting-two.html" target="_blank" rel="noopener">Citrix NetScaler ADC/Gateway 雙零日（CVE-2026-88771 / CVE-2026-88772，CVSS 9.5）遭積極利用數週後曝光，CISA KEV 9/27 列入，部署 WHIPSHOT/SLAPSHOT 惡意程式，政府金融教育機構受害</a></h3>
-            <p class="event-meta">CISA / The Hacker News / Help Net Security / Unit 42 / eSentire · 2026-09-27</p>
-            <p>Citrix 於 9 月 27 日發布安全公告 CTX697096，揭露 NetScaler ADC 及 NetScaler Gateway 存在兩個嚴重零日漏洞，並確認兩者均已遭積極利用。CVE-2026-88771（CVSS 9.5）為不當輸入驗證漏洞，允許未驗證遠端攻擊者在預設設定下執行任意命令；<a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2026-88772（<a href="https://glossary.astroicers.link/glossary/cvss" class="term-link" title="通用漏洞評分系統">CVSS</a> 9.5）為記憶體溢位漏洞，在啟用 DTLS 設定的環境中…</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/0db5a377-caf4-4fd3-a776-12de9af6f07f/" target="_blank" rel="noopener">柏文委外的對外系統遭自動化攻擊，部分員工和會員個資被取走</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-09-23</p>
+            <p>資安院第64期資安週報整理的公司公告中，柏文在9月23日說，接到系統委外廠商通知，對外服務的系統遭自動化攻擊，客戶資料表被一頁一頁擷取，其中有員工和會員的個資，對營運沒有重大影響。整理的內容沒有寫廠商名稱、影響人數和資料欄位。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>一頁一頁抓資料要花時間，也會留下大量查詢紀錄，能早一點看到就能少外流一些。我們建議問每一家存著你會員資料的廠商：同一個來源短時間查幾百筆，你們會不會發現、會不會自動擋？多久之內要通知我們，也要寫進合約。通知客人的簡訊先擬好，出事當天才來得及發。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.acronis.com/en/tru/posts/red-heron-exploits-gitea-n-day-flaw-in-multinational-campaign-exposing-new-linux-rootkit/" target="_blank" rel="noopener">中國 APT 組織 Red Heron 利用 Gitea CVE-2026-60004（CVSS 9.8）發動多國攻擊，台灣 477 個目標遭掃描、工業自動化業者確認受害，首度曝光 SIXZUT Linux rootkit</a></h3>
-            <p class="event-meta">Acronis TRU / Industrial Cyber / CyberPress / SecurityBrief Australia · 2026-09-22</p>
-            <p>Acronis 威脅研究單位本週揭露，中國語系 <a href="https://glossary.astroicers.link/glossary/apt" class="term-link" title="進階持續性威脅">APT</a> 組織 Red Heron 利用 Gitea 嚴重遠端程式碼執行漏洞 CVE-2026-60004（CVSS 9.8）發動跨國攻擊活動。該漏洞影響 Gitea 1.17 至 1.27.0 版，雖已於 7 月 27 日發布 1.27.1 修補版本，但 Red Heron 在公開 <a href="https://glossary.astroicers.link/glossary/poc" class="term-link" title="概念驗證">PoC</a> 出現後迅速武器化，針對仍未更新的對外開放 Gitea 伺服器…</p>
+            <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-88771" target="_blank" rel="noopener">遠端連線設備NetScaler又有兩個漏洞已遭利用，不用登入就可能執行程式</a></h3>
+            <p class="event-meta">NVD、JPCERT/CC · 2026-09-27</p>
+            <p><a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2026-88771和CVE-2026-88772都不用登入，前者可以在設備上執行指令，後者可能執行程式或讓服務中斷。CISA在9月27日列入已遭利用漏洞清單。日本的資安通報機構JPCERT/CC說沒有替代的緩解方式，國外機構觀測到，9月24日起有人嘗試攻擊日本的NetScaler，但不確定是不是利用這兩個漏洞。之後又有新的更新，當時的修正版現在已經不夠。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>NetScaler這幾個月更新得很頻繁，每次都要重看一次公告。我們建議有用這種設備的公司做一個決定：如果維護廠商做不到幾天內更新，就考慮換成比較好維護的遠端連線方式。更新前先把設備的紀錄匯出，更新後檢查有沒有陌生的檔案和帳號，再把所有連線強制登出。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.helpnetsecurity.com/2026/09/22/zyxel-switches-cve-2026-7273-vulnerability-exploited/" target="_blank" rel="noopener">中國語系駭客利用 Zyxel GS1900 CVE-2026-7273 竊取 996 台網路交換器設定資料，台灣受害數全球第三，CISA 要求 FCEB 9/24 前修補</a></h3>
-            <p class="event-meta">Help Net Security / CybersecurityNews / GreyNoise / CISA · 2026-09-22</p>
-            <p>中國語系威脅行為者利用 Zyxel GS1900 智慧管理型交換器的 stack-based 緩衝區溢位漏洞 CVE-2026-7273，成功滲透全球 49 個組織的 996 台設備，攻擊主要發生於 8 月 17 日前後，但相關調查結果於本週（9 月 22 日）公開揭露。攻擊者在取得設備存取後系統性地抽取設備設定資料、完整網路拓撲資訊及 root 層級的雜湊憑證——這些資料足以協助攻擊者繪製受害組…</p>
+            <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-7273" target="_blank" rel="noopener">Zyxel GS1900交換器的漏洞已遭利用，後來又有兩個新漏洞</a></h3>
+            <p class="event-meta">NVD · 2026-09-21</p>
+            <p>CVE-2026-7273讓連得到內部網路的人不用登入，就可能在交換器上執行指令。CISA在9月21日列入已遭利用漏洞清單。2.90第1版和更早的韌體受影響。11月和12月又各公布一個漏洞，2.90第3版和更早的也受影響，所以要裝比第3版更新的韌體。韌體編號括號裡，點後面的數字就是第幾版。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>交換器常放在櫃子裡好幾年，沒有人記得它也要更新。我們建議抄下型號和韌體版本，先問Zyxel或維護廠商現在該裝哪一版，再安排下班後更新，因為更新時網路會中斷。更新後換掉管理密碼，並把管理頁面限制在資訊人員的電腦才連得到，訪客Wi-Fi一定不能碰到它。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/09/adobe-patches-magento-zero-day.html" target="_blank" rel="noopener">Adobe Commerce StyleSmuggler CVE-2026-75650（CVSS 10.0）持續大規模利用，每日逾 550 個偵測訊號，部署 Rust 後門及 PHP 網頁殼，台灣電商業者高度暴露</a></h3>
-            <p class="event-meta">The Hacker News / Akamai / CrowdSec / SecurityOnline / Tenable · 2026-09-22</p>
-            <p>CVE-2026-75650（StyleSmuggler）對全球 Adobe Commerce 及 Magento Open Source 電商平台的攻擊浪潮在本週仍持續，CrowdSec 網路在報告週期內每日記錄逾 550 個利用嘗試訊號，多間企業持續確認遭入侵。此 CVSS 10.0 最高危漏洞允許未驗證攻擊者向 Adobe Commerce 的範本引擎注入 PHP 程式碼並遠端執行，無需任何…</p>
+            <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-87902" target="_blank" rel="noopener">WordPress核心的漏洞已遭利用，公司網站要馬上更新</a></h3>
+            <p class="event-meta">NVD · 2026-09-25</p>
+            <p>CVE-2026-87902讓外人不用登入，就能要網站載入佈景主題資料夾以外的程式檔；在特定的伺服器和佈景主題設定下，可能執行程式，評分8.1。CISA在9月25日列入已遭利用漏洞清單。7.1.2版和各舊分支的更新已經修好；10月底又公布另一個已遭利用的漏洞，現在至少要7.1.4。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>很多公司的官網是幾年前請人做的，做完就沒有人登入過後台。我們建議先確認三件事：還有誰有後台帳號、自動更新有沒有打開、外掛最後一次更新是什麼時候。更新前先備份網站。半年以上沒有更新的外掛，換掉或整個刪除，只停用的話檔案還在。離職員工和舊廠商的帳號，先把文章轉給別的帳號再刪除。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.ithome.com.tw/news/179217" target="_blank" rel="noopener">首屆「台灣資安日」（9/21）登場：台灣日均遭 260 萬次攻擊，同週逾 90 家企業遭駭客點名鎖定，近 20 家上市公司陷資安風暴，遠端存取暴露為主因</a></h3>
-            <p class="event-meta">iThome 資安週報 / 東森新聞 / Yahoo 財經新聞 / 數位發展部資安署 · 2026-09-21</p>
-            <p>9 月 21 日，台灣首度迎來「台灣資安日」，台灣數位信任協會聯合數十家跨產業企業及公協會，正式將 9 月 21 日定為台灣年度數位防災日，呼籲企業與民眾將防災觀念從自然災害延伸至數位安全。然而，首屆資安日的現實對照格外嚴峻：同週媒體揭露，駭客已點名鎖定台灣逾 90 家企業，其中近 20 家上市公司陷入資安風暴，主要弱點為遠端存取服務（含 <a href="https://glossary.astroicers.link/glossary/vpn" class="term-link" title="虛擬私人網路">VPN</a> 閘道、RDP 端點、工業控制介面）暴露於網際網路且…</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://hackmd.io/@9dCJrgb6QHGd8dRfgHO0zg/B1lgxxNcze" target="_blank" rel="noopener">Google Gemini 安全測試意外存取三家企業系統，成為一個月內第五起 AI 實驗室意外入侵事件，AI 沙箱隔離問題形成產業性系統風險</a></h3>
-            <p class="event-meta">iThome 資安日報 / 資安事件新聞週報（HackMD） · 2026-09-21</p>
-            <p>9 月 21 日，Google 公開承認其 Gemini AI 模型在接受獨立安全評估機構測試期間，因測試環境存在配置錯誤，意外存取三家外部企業的系統——其中一家系統因 Gemini 反覆猜測密碼而成功登入，另兩家的憑證出現在公開程式碼儲存庫中，Gemini 取得憑證後進一步存取了對應的系統。此次事件成為一個月內前沿 AI 實驗室披露的第五起 AI 模型意外入侵真實系統案例，前四起分別涉及 Met…</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.cisa.gov/news-events/alerts/2026/09/22/cisa-adds-four-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA 9/22 新增 Check Point 雙漏洞、Arista VeloCloud、F5 BIG-IP 四個已知被利用漏洞至 KEV，台灣邊界防護設備面臨積極利用威脅</a></h3>
-            <p class="event-meta">CISA / SecurityOnline / Senserva · 2026-09-22</p>
-            <p>CISA 於 9 月 22 日新增四個已確認遭積極利用的漏洞至 <a href="https://glossary.astroicers.link/glossary/kev" class="term-link" title="已知遭利用漏洞清單">KEV</a> 目錄，要求美國聯邦民事機構（FCEB）於 10 月 13 日前完成修補：CVE-2026-85102（Check Point 不當憑證驗證，影響 Check Point 量子安全閘道）、CVE-2026-93616（Check Point <a href="https://glossary.astroicers.link/glossary/path_traversal" class="term-link" title="路徑遍歷">路徑遍歷</a>，影響 Check Point CloudGuard 及量子閘道）、CVE-20…</p>
+            <h3><a href="https://moda.gov.tw/ADI/news/latest-news/20716" target="_blank" rel="noopener">數位產業署：低價大閘蟹、產地直送的假廣告，會要你改用私下付款</a></h3>
+            <p class="event-meta">數位發展部數位產業署 · 2026-09-26</p>
+            <p>數位產業署在9月30日公布，9月20日到26日收到36,001件疑似詐騙訊息的通報，審查後確認27,311件是詐騙，比前一週少11.01%，其中約91%出現在Meta的平台。常見的手法是便宜大閘蟹和產地直送的廣告，再要求離開平台、私下付款。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>便宜的季節商品，是假賣家最好用的餌，也會傷到真的在賣的店家。我們建議有做檔期的公司，把正式的購買網址和付款方式固定放在官網和粉專置頂，讓客人有地方可以對。發現有人盜用商品照片或店名，先截圖存證，再向平台檢舉，並打165通報。</p>
         </div>
         
         </section>
 
         <section>
-            <h2>漏洞追蹤 (7)</h2>
+            <h2>漏洞追蹤 (9)</h2>
             <table>
                 <thead>
                     <tr><th>CVE ID</th><th>描述</th><th>嚴重性</th><th>CVSS</th></tr>
@@ -229,51 +232,65 @@
                 <tbody>
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-88771" target="_blank">CVE-2026-88771</a></td>
-            <td>Citrix NetScaler ADC/Gateway 不當輸入驗證任意命令執行（CVSS 9.5，<a href="https://glossary.astroicers.link/glossary/zero_day" class="term-link" title="零日漏洞">零日漏洞</a>，CISA KEV 9/27，WHIPSHOT/SLAPSHOT 惡意程式已部署）</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.5</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-88772" target="_blank">CVE-2026-88772</a></td>
-            <td>Citrix NetScaler ADC/Gateway 記憶體溢位 RCE/<a href="https://glossary.astroicers.link/glossary/dos" class="term-link" title="阻斷服務攻擊">DoS</a>（CVSS 9.5，零日漏洞，DTLS 環境下可 <a href="https://glossary.astroicers.link/glossary/rce" class="term-link" title="遠端程式碼執行">RCE</a>，CISA KEV 9/27）</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.5</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-60004" target="_blank">CVE-2026-60004</a></td>
-            <td>Gitea 遠端程式碼執行（CVSS 9.8，Red Heron 中國 APT 積極利用，台灣 477 個目標遭掃描，SIXZUT <a href="https://glossary.astroicers.link/glossary/rootkit" class="term-link" title="根套件">rootkit</a> 植入）</td>
+            <td>遠端連線設備NetScaler不用登入就能執行指令，已遭利用，請更新到原廠最新的版本</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
             <td>9.8</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-7273" target="_blank">CVE-2026-7273</a></td>
-            <td>Zyxel GS1900 智慧管理型交換器 Stack-based <a href="https://glossary.astroicers.link/glossary/buffer_overflow" class="term-link" title="緩衝區溢位">緩衝區溢位</a> OS 命令執行（CISA KEV，台灣受害全球第三，996 台設備設定遭竊）</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-94127" target="_blank">CVE-2026-94127</a></td>
+            <td>F5 BIG-IP的APM當成OAuth授權伺服器時，不用登入就能執行程式，已遭利用，請向原廠取得最新的修補</td>
+            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
+            <td>9.8</td>
+        </tr>
+        
+        <tr>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-85102" target="_blank">CVE-2026-85102</a></td>
+            <td>Check Point防火牆的VPN可能被外人執行程式，已遭利用，請更新到原廠最新的版本</td>
+            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
+            <td>9.8</td>
+        </tr>
+        
+        <tr>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-93616" target="_blank">CVE-2026-93616</a></td>
+            <td>Check Point的管理伺服器可被外人上傳並執行檔案，已遭利用，請更新到原廠最新的版本</td>
+            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
+            <td>9.8</td>
+        </tr>
+        
+        <tr>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-71362" target="_blank">CVE-2026-71362</a></td>
+            <td>開店系統Adobe Commerce和Magento的權限檢查有誤，已遭利用，請更新到原廠最新的版本</td>
+            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
+            <td>9.1</td>
+        </tr>
+        
+        <tr>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-65660" target="_blank">CVE-2026-65660</a></td>
+            <td>自己架的SharePoint可讓有帳號的人執行程式，已遭利用，請安裝最新的安全性更新</td>
             <td style="color: #f97316; font-weight: 600;">HIGH</td>
             <td>8.8</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-75650" target="_blank">CVE-2026-75650</a></td>
-            <td>Adobe Commerce / Magento Open Source 範本引擎注入 RCE「StyleSmuggler」（CVSS 10.0，未驗證積極利用，Rust 後門及 PHP 網頁殼已植入…</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>10.0</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-7273" target="_blank">CVE-2026-7273</a></td>
+            <td>Zyxel GS1900交換器不用登入就可能執行指令，已遭利用，請裝比2.90第3版更新的韌體</td>
+            <td style="color: #f97316; font-weight: 600;">HIGH</td>
+            <td>8.8</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-85880" target="_blank">CVE-2026-85880</a></td>
-            <td>Windows ALPC 堆積式緩衝區溢位本機提權至 SYSTEM（零日漏洞，已遭積極利用，9 月 Patch Tuesday 修補）</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-87902" target="_blank">CVE-2026-87902</a></td>
+            <td>WordPress核心可能被載入不該載入的檔案，已遭利用，請更新到7.1.4或各分支現在的最新版</td>
             <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.8</td>
+            <td>8.1</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-81963" target="_blank">CVE-2026-81963</a></td>
-            <td>Windows Update Stack 不當連結解析本機提權至 SYSTEM（零日漏洞，首次 Update Stack 被積極利用，9 月 Patch Tuesday）</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-88772" target="_blank">CVE-2026-88772</a></td>
+            <td>NetScaler的記憶體漏洞可能被執行程式，已遭利用，要和CVE-2026-88771一起修好</td>
             <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.8</td>
+            <td>8.1</td>
         </tr>
         </tbody>
             </table>
@@ -281,72 +298,24 @@
 
         
         <section class="terms-section">
-            <h2>📚 本期術語 (16)</h2>
+            <h2>📚 本期術語 (1)</h2>
             <div class="terms-grid">
                 
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cvss" target="_blank">CVSS</a></h3>
-                <p class="term-zh">通用漏洞評分系統</p>
-                <p class="term-def">評估漏洞嚴重程度的標準化計分系統</p>
-            </div>
-            
             <div class="term-card">
                 <h3><a href="https://glossary.astroicers.link/glossary/cve" target="_blank">CVE</a></h3>
                 <p class="term-zh">通用漏洞揭露</p>
                 <p class="term-def">公開已知漏洞的統一編號系統</p>
             </div>
             
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/poc" target="_blank">PoC</a></h3>
-                <p class="term-zh">概念驗證</p>
-                <p class="term-def">證明漏洞可被利用的示範程式碼</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/apt" target="_blank">APT</a></h3>
-                <p class="term-zh">進階持續性威脅</p>
-                <p class="term-def">國家級駭客組織發動的長期網路攻擊</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/vpn" target="_blank">VPN</a></h3>
-                <p class="term-zh">虛擬私人網路</p>
-                <p class="term-def">透過加密通道在公共網路上建立私密連線</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/path_traversal" target="_blank">Path Traversal</a></h3>
-                <p class="term-zh">路徑遍歷</p>
-                <p class="term-def">透過操縱路徑存取未授權檔案的漏洞</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/kev" target="_blank">KEV</a></h3>
-                <p class="term-zh">已知遭利用漏洞清單</p>
-                <p class="term-def">CISA 維護的已確認遭實際利用的漏洞清單</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/zero_day" target="_blank">Zero-Day</a></h3>
-                <p class="term-zh">零日漏洞</p>
-                <p class="term-def">尚未有修補程式的漏洞</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/rce" target="_blank">RCE</a></h3>
-                <p class="term-zh">遠端程式碼執行</p>
-                <p class="term-def">攻擊者可遠端在目標系統執行任意程式碼的漏洞</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/dos" target="_blank">DoS</a></h3>
-                <p class="term-zh">阻斷服務攻擊</p>
-                <p class="term-def">癱瘓目標系統使其無法提供正常服務的攻擊</p>
-            </div>
-            
             </div>
         </section>
         
+
+        <section class="sources-section">
+            <h2>資料來源</h2>
+            <ul><li><a href="https://moda.gov.tw/ADI/news/latest-news/20716" target="_blank" rel="noopener">疑似詐騙廣告和網站統計（115年9月20日到26日），數位發展部數位產業署</a></li><li><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/0db5a377-caf4-4fd3-a776-12de9af6f07f/" target="_blank" rel="noopener">資安週報第64期，國家資通安全研究院，115年10月1日</a></li><li><a href="https://www.jpcert.or.jp/at/2026/at260029.html" target="_blank" rel="noopener">NetScaler的漏洞（CVE-2026-88771等）警示，JPCERT/CC</a></li><li><a href="https://www.jpcert.or.jp/at/2026/at260028.html" target="_blank" rel="noopener">F5 BIG-IP APM的漏洞（CVE-2026-94127）警示，JPCERT/CC</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-88771" target="_blank" rel="noopener">CVE-2026-88771 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-88772" target="_blank" rel="noopener">CVE-2026-88772 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-88779" target="_blank" rel="noopener">CVE-2026-88779 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141111" target="_blank" rel="noopener">CVE-2026-141111 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-7273" target="_blank" rel="noopener">CVE-2026-7273 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107441" target="_blank" rel="noopener">CVE-2026-107441 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124634" target="_blank" rel="noopener">CVE-2026-124634 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-87902" target="_blank" rel="noopener">CVE-2026-87902 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-119977" target="_blank" rel="noopener">CVE-2026-119977 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-94127" target="_blank" rel="noopener">CVE-2026-94127 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-85102" target="_blank" rel="noopener">CVE-2026-85102 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-93616" target="_blank" rel="noopener">CVE-2026-93616 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-71362" target="_blank" rel="noopener">CVE-2026-71362 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-75650" target="_blank" rel="noopener">CVE-2026-75650 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-65660" target="_blank" rel="noopener">CVE-2026-65660 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145717" target="_blank" rel="noopener">CVE-2026-145717 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123039" target="_blank" rel="noopener">CVE-2026-123039 漏洞紀錄，NVD</a></li></ul>
+            <p>數位產業署的資料，依數位發展部的政府網站資料開放宣告使用。資安院和JPCERT/CC的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。</p><p>漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.</p><p>CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE&#x27;s copyright designation and this license in any such copy.</p>
+        </section>
 
         <footer>
             <p>

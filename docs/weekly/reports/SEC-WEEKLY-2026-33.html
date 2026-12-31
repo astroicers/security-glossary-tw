@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>中國駭客以 AI 代理自主攻擊台灣政府｜資安週報 2026/08/10 - 08/16</title>
-    <meta name="description" content="本期重點：中國駭客以 AI 代理自主攻擊台灣政府；VMware vCenter CVE-2026-59310 揭露五天遭 APT 積極利用；Cisco 防火牆 SSL VPN CVE-2026-20349 遭積極利用。">
+    <title>久裕遭攻擊，隔天復原中的系統又被打一次｜資安週報 2026/08/10 - 08/16</title>
+    <meta name="description" content="本期重點：久裕遭攻擊，隔天復原中的系統又被打一次；資安署：境外駭客用AI代理攻擊政府機關，備援和測試系統成了跳板；報表工具Metabase不用登入就能取得管理權限，修補前已有人利用。">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="資安週報">
     <meta property="og:locale" content="zh_TW">
-    <meta property="og:title" content="中國駭客以 AI 代理自主攻擊台灣政府｜資安週報 2026/08/10 - 08/16">
-    <meta property="og:description" content="本期重點：中國駭客以 AI 代理自主攻擊台灣政府；VMware vCenter CVE-2026-59310 揭露五天遭 APT 積極利用；Cisco 防火牆 SSL VPN CVE-2026-20349 遭積極利用。">
+    <meta property="og:title" content="久裕遭攻擊，隔天復原中的系統又被打一次｜資安週報 2026/08/10 - 08/16">
+    <meta property="og:description" content="本期重點：久裕遭攻擊，隔天復原中的系統又被打一次；資安署：境外駭客用AI代理攻擊政府機關，備援和測試系統成了跳板；報表工具Metabase不用登入就能取得管理權限，修補前已有人利用。">
     <meta property="og:url" content="https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-33.html">
     <meta property="og:image" content="https://glossary.astroicers.link/assets/og-weekly.png">
     <meta property="og:image:width" content="1200">
@@ -131,6 +131,11 @@
         }
         footer { margin-top: 3rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; }
         footer a { color: var(--primary); text-decoration: none; }
+        .viewpoint { margin-top: 0.75rem; padding-left: 0.75rem; border-left: 3px solid var(--primary); }
+        .viewpoint-note { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem; }
+        .sources-section { font-size: 0.875rem; }
+        .sources-section li { margin-left: 1.25rem; }
+        .sources-section p { color: var(--text-muted); margin-top: 0.5rem; }
     </style>
 </head>
 <body>
@@ -144,142 +149,106 @@
 
         <div class="summary-grid">
             <div class="summary-card">
-                <div class="value" style="color: #ef4444;">嚴重</div>
+                <div class="value" style="color: #f97316;">高</div>
                 <div class="label">威脅等級</div>
             </div>
             <div class="summary-card">
-                <div class="value">8</div>
+                <div class="value">5</div>
                 <div class="label">資安事件</div>
             </div>
             <div class="summary-card">
-                <div class="value">7</div>
+                <div class="value">3</div>
                 <div class="label">漏洞數量</div>
             </div>
         </div>
 
         <section>
+            <h2>本期總覽</h2>
+            <p>本週久裕連續兩天遭攻擊，第二天被打的是正在復原的系統。資安署也說，境外駭客用AI代理攻擊政府機關。中小企業先做兩件事：確認至少有一份備份平常不接在網路上；把Windows更新到最新並重新開機。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）</p>
+        </section>
+
+        <section>
             <h2>行動建議</h2>
             <div class="actions">
                 <ul>
-                    <li>🔴 立即修補 VMware vCenter CVE-2026-59310（CVSS 9.8，APT 積極利用，無暫時緩解措施）：（1）確認所有 vCenter 部署版本，立即升級至 9.1.0.0300、9.0.2.0100 或 8.0 U3k/U2f——博通明確指出無任何緩解措施，修補為唯一選項；（2）修補後掃描所有 vCenter 伺服器及 ESXi 主機的 cron job（尤其關注 /etc/cron.d/ 及 /var/spool/cron/ 中的非預期條目）；（3）確認是否有非預期的對外 SSH 連線（攻擊者使用 reverse_ssh 工具），搜尋主動連線至未知 IP 的 SSH 程序；（4）稽核 vCenter 的管理員操作記錄，確認過去 30 天無非預期的快照建立、虛擬機器複製或帳號建立行為；（5）若確認受損，需立即隔離受影響 vCenter 及所有受管 ESXi 主機並啟動鑑識調查，評估所有受管虛擬機器的完整性。</li>
-<li>🔴 立即修補 SAP Commerce Cloud CVE-2026-58231（CVSS 10.0）並啟動應急響應：（1）確認所有 SAP Commerce Cloud 部署版本，套用 SAP Security Note 3771065；（2）無法立即修補者，作為臨時緩解措施，立即透過 SAP Commerce Cloud 的 IP Filter Set 嚴格限制對 Data Hub Adapter 端點的存取，僅允許受信任來源 IP；（3）稽核 SAP Commerce Cloud 的存取記錄，搜尋自 8 月 11 日（修補發布日）起針對 Data Hub Adapter 端點的任何可疑請求；（4）確認 SAP Commerce Cloud 連線的後端資料庫及整合服務，評估潛在的橫向移動影響範圍。</li>
-<li>🔴 確認 Cisco ASA/FTD 已修補 CVE-2026-20349 並檢查 VPN 閘道異常（CISA KEV 8/11，FCEB 截止 8/14）：（1）確認所有 Cisco ASA（9.16–9.24）及 FTD（7.0–10.0）版本並套用 Cisco 發布的熱修復補丁；（2）修補前或無法立即修補時，透過 ACL 或防火牆規則限制 VPN 管理介面的外部存取來源；（3）稽核防火牆記錄中的 SSL VPN 及 IKEv2 端點異常請求，確認是否有利用嘗試導致的非預期設備重啟；（4）評估 VPN 閘道可用性的業務影響，確保備援連線方案在修補期間可用。</li>
-<li>🔴 立即套用 8 月 Patch Tuesday 並優先處理 SharePoint 鏈式 RCE 及 Exchange 特權提升：（1）確保 8 月 Patch Tuesday 所有安全更新已套用，含 CVE-2026-68820（Windows AFD.sys，Lazarus 積極利用）、CVE-2026-62815（QUIC，CVSS 9.8）、CVE-2026-62911（Exchange EoP）及 CVE-2026-63520（SharePoint RCE）；（2）SharePoint 修補尤需特別確認：CVE-2026-63520（8 月）與 CVE-2026-55040（7 月）兩項修補必須同時套用，缺少任一項均不能阻擋鏈式攻擊；（3）修補 Exchange 後，稽核過去 30 天的管理員登入記錄及信箱代理存取記錄，確認無異常的信箱存取或郵件轉發規則；（4）利用 Microsoft 的 Exploitability Index 排定修補優先順序，標記為「Exploitation More Likely」的漏洞應優先處理。</li>
-<li>🔴 確認 PTC Windchill 及 Dassault FlexPLM 已修補 CVE-2026-12569（Cl0p 持續攻擊）：（1）立即確認所有 Windchill PLM 及 FlexPLM 部署版本，套用對應的安全修補；（2）稽核過去 90 天的大量資料下載記錄（設計文件、工程圖紙、BOM 等），搜尋非預期的批次存取模式；（3）確認 Windchill/FlexPLM 整合的 ERP 及 CAD 系統是否有非預期的連線或資料存取；（4）聯繫 PTC/Dassault 技術支援，確認官方修補建議及入侵指標（<a href="https://glossary.astroicers.link/glossary/ioc" class="term-link" title="入侵指標">IoC</a>）清單；（5）評估 Cl0p 是否已發出聯繫請求，確認公司是否在受害名單內。</li>
-<li>🟡 稽核 LiteLLM 相關憑證並強制輪換（供應鏈攻擊後果持續）：（1）確認開發環境是否曾安裝 LiteLLM 1.82.7 或 1.82.8 版本（pip show litellm 或檢查 requirements.txt/pyproject.toml）；（2）受影響者應立即輪換所有可能暴露的 AWS、GCP、Azure Token、GitHub Token、Kubernetes 憑證及 AI 供應商 API 金鑰（OpenAI、Anthropic、Cohere 等）——五個月後仍有大量金鑰有效，被動等待失效無效；（3）稽核 CI/CD 環境中的 systemd 服務清單，搜尋非預期的定時服務（攻擊者植入持久化後門）；（4）若使用 Kubernetes，確認叢集中無非預期的新命名空間、服務帳號或 <a href="https://glossary.astroicers.link/glossary/rbac" class="term-link" title="角色型存取控制">RBAC</a> 規則（攻擊者嘗試橫向移動的殘留）。</li>
-<li>🟡 評估 AI 代理安全防護：針對台灣政府 AI 攻擊事件提升防護能力：（1）稽核現有身份驗證機制是否足以抵抗 AI 自主攻擊——自動化速率限制、異常行為偵測及多因素驗證在面對 AI 代理的自適應攻擊策略時，需要重新評估有效性；（2）對政府機關及關鍵基礎設施建議：部署基於行為的異常偵測系統，專門識別 AI 代理攻擊的特徵（如短時間大量 API 請求、規律性的策略切換模式）；（3）開發及部署 AI 代理的企業，確認測試沙箱與正式環境的網路隔離完整性（無對外連線路徑），避免 Meta/Anthropic/OpenAI 的意外入侵事件重演；（4）關注 AI 開發套件供應鏈安全，使用 pip-audit 或 Dependabot 掃描 AI 開發依賴項的已知惡意版本。</li>
+                    <li>🔴 確認至少有一份備份平常不接在網路上，並實際還原一次，記下花了多少時間。</li>
+<li>🔴 所有Windows電腦和伺服器安裝到最新一個月的更新，並重新開機。</li>
+<li>🔴 自己架Metabase：先改成只能從公司內部連，再更新，並換掉資料庫密碼。</li>
+<li>🔴 使用Cisco ASA或FTD的SSL VPN：請維護廠商確認8月、10月和12月的漏洞都處理了；還沒修好前，先問能不能暫停SSL <a href="https://glossary.astroicers.link/glossary/vpn" class="term-link" title="虛擬私人網路">VPN</a>。</li>
+<li>🟡 列出所有從外面連得到的系統，包括測試站、備援主機和舊網站，沒人負責的就關掉。</li>
+<li>🟡 公司網址設成自動續約，活動網址用完後多保留幾年並轉到官網。</li>
 
                 </ul>
             </div>
         </section>
 
         <section>
-            <h2>資安新聞 (8)</h2>
+            <h2>資安新聞 (5)</h2>
+            <p class="viewpoint-note">每則先寫公告和紀錄裡查得到的事實。標明「我們的觀點」的段落，是坤安科技根據這些事實做的判斷和建議。</p>
             
         <div class="event-card">
-            <h3><a href="https://www.ithome.com.tw/news/178108" target="_blank" rel="noopener">中國駭客以 AI 代理自主攻擊台灣政府：85 個帳戶遭入侵、21 套系統被探查，核安會及七家能源公司受害，數位發展部 8/13 確認</a></h3>
-            <p class="event-meta">Financial Times / iThome 資安日報 / 數位發展部 / 大紀元 · 2026-08-13</p>
-            <p>英國《金融時報》8 月 12 日率先披露，疑似中國駭客組織於 7 月初，運用開源 AI 代理框架 Hermes 與 OpenClaw 建構自主攻擊系統，針對台灣政府基礎設施發動大規模滲透行動。攻擊系統最多可同時調度 8 個 AI 代理工具協同作業，在四天內主動偵察目標、研究漏洞並在攻擊受阻時自動調整策略，成功入侵至少 85 個政府帳戶，探查 21 套政府系統，竊取逾 2,500 筆人事資料。攻擊範…</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/598f5f46-425a-4339-9613-09d3f7c6cfbb/" target="_blank" rel="noopener">久裕遭攻擊，隔天復原中的系統又被打一次</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-08-11</p>
+            <p>資安院第58期資安週報整理的公司公告中，久裕在8月10日說部分系統遭攻擊。隔天補充，正在復原的系統又遭攻擊，被加密的資料可能外洩，核心系統和資料庫沒有受影響。正瀚生技在8月11日也公告遭攻擊，說對營運沒有重大影響。整理的內容沒有寫駭客怎麼進來。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>復原到一半又被攻擊，前面的工就白費了。整理的內容沒有寫駭客為什麼進得來，我們的建議是，任何公司復原前先做三件事：把受影響的網段斷開、換掉所有管理帳號的密碼、確認備份是乾淨的。平常就留一份不接在網路上的備份，並找一天真的還原一次，看要花多久。出貨單和客戶聯絡表，也另外存一份紙本或離線檔案。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/08/attackers-exploit-vmware-vcenter.html" target="_blank" rel="noopener">VMware vCenter CVE-2026-59310（CVSS 9.8）揭露五天遭 APT 積極利用：反向 SSH 持久化，361 個受害 IP 橫跨 47 國</a></h3>
-            <p class="event-meta">The Hacker News / SecurityWeek / Infosecurity Magazine / QUIRSO GmbH · 2026-08-11</p>
-            <p>博通（Broadcom）於 7 月 29 日發布 VMSA-2026-0006，揭露 VMware vCenter Syslog 伺服器存在路徑遍歷漏洞（<a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2026-59310，<a href="https://glossary.astroicers.link/glossary/cvss" class="term-link" title="通用漏洞評分系統">CVSS</a> 9.8），允許具網路存取權的攻擊者執行任意程式碼，且無需任何身份驗證。博通明確表示無可用的暫時緩解措施，修補為唯一選項。然而 QUIRSO 資安研究人員於 8 月 3 日——揭露後僅五個日曆天——即偵測到受…</p>
+            <h3><a href="https://moda.gov.tw/ACS/press/news/press/20394" target="_blank" rel="noopener">資安署：境外駭客用AI代理攻擊政府機關，備援和測試系統成了跳板</a></h3>
+            <p class="event-meta">數位發展部資通安全署 · 2026-08-13</p>
+            <p>資安署在8月13日說明，7月起發現政府機關遭異常攻擊，跡象指向境外。攻擊者搭配AI代理工具Open Claw，連續使用多種手法，再利用備援系統和測試系統當跳板，速度快、成本低、規模大。資安院從7月20日起發出警訊，受影響的單位已經處理。說明沒有寫有幾個機關、損失多少。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>這次被點名的跳板是備援和測試系統，公司裡也常有這種「先架起來、後來忘了」的主機。我們認為AI讓找漏洞變便宜，小公司不再因為不起眼就安全。建議列出所有從外面連得到的系統，包括測試站和舊網站，沒有人負責的就關掉，還要用的就和正式系統一樣更新。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/08/cisco-asa-and-ftd-flaw-exploited-in.html" target="_blank" rel="noopener">Cisco 防火牆 SSL VPN CVE-2026-20349（CVSS 8.6）遭積極利用，CISA KEV 8/11 列入並設 8/14 修補截止，未驗證遠端 DoS 可令設備重啟</a></h3>
-            <p class="event-meta">CISA / The Hacker News / Help Net Security / SecurityWeek · 2026-08-11</p>
-            <p>8 月 11 日，CISA 將 Cisco Secure Firewall ASA 及 Secure <a href="https://glossary.astroicers.link/glossary/firewall" class="term-link" title="防火牆">Firewall</a> Threat Defense（FTD）的 Remote Access <a href="https://glossary.astroicers.link/glossary/ssl" class="term-link" title="安全通訊端層">SSL</a> <a href="https://glossary.astroicers.link/glossary/vpn" class="term-link" title="虛擬私人網路">VPN</a> 服務拒絕服務漏洞（CVE-2026-20349，CVSS 8.6）列入 <a href="https://glossary.astroicers.link/glossary/kev" class="term-link" title="已知遭利用漏洞清單">KEV</a>，要求聯邦民事機構於 8 月 14 日前完成修補，為近期 FCEB 截止時間最短的案例之一。漏洞根本原因為 HTTP…</p>
+            <h3><a href="https://www.jpcert.or.jp/at/2026/at260023.html" target="_blank" rel="noopener">報表工具Metabase不用登入就能取得管理權限，修補前已有人利用</a></h3>
+            <p class="event-meta">JPCERT/CC · 2026-08-14</p>
+            <p>Metabase是把公司資料庫做成圖表的工具。<a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2026-72898出在重設密碼的功能，不用登入就能取得管理員權限，評分10分。日本的資安通報機構JPCERT/CC在8月14日發出警示，原廠確認修補前就有人利用，攻擊方法也已經公開。美國CISA在8月11日列入已遭利用漏洞清單。雲端版已經由原廠修好。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>報表工具通常接著公司的銷售和客戶資料庫，被拿走管理權限，後面的資料也跟著曝光。自己架的公司，我們建議先讓它只能從公司內部連，再更新。如果之前從外面連得到，更新完還要換掉資料庫密碼、把所有人登出、重發給其他程式用的金鑰，並檢查有沒有陌生的管理員帳號。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.ithome.com.tw/news/178075" target="_blank" rel="noopener">微軟 8 月 Patch Tuesday 修補 423 個漏洞：SharePoint 雙漏洞組合拳可達未驗證 RCE、QUIC CVSS 9.8、Exchange 特權提升</a></h3>
-            <p class="event-meta">iThome 資安日報 / SecurityWeek / Rapid7 / CrowdStrike / Qualys · 2026-08-12</p>
-            <p>8 月 12 日，微軟發布 8 月例行安全更新（Patch Tuesday），修補 423 個漏洞（421 個由微軟登記 CVE，另 2 個由 MITRE 登記），包含 42 個關鍵等級漏洞。本月更新技術複雜度較高，最值得關注的是 SharePoint 鏈式 RCE：Rapid7 研究人員與微軟協調揭露 CVE-2026-63520（SharePoint <a href="https://glossary.astroicers.link/glossary/rce" class="term-link" title="遠端程式碼執行">遠端程式碼執行</a>，CVSS 8.1），此漏洞…</p>
+            <h3><a href="https://moda.gov.tw/press/clarification/20370" target="_blank" rel="noopener">有人租下政府活動的舊網址，架假網站騙人</a></h3>
+            <p class="event-meta">數位發展部 · 2026-08-10</p>
+            <p>數位發展部在8月10日澄清，有人租用已經結束的「點子松」活動的舊網域名稱，架設假網站，用獎金吸引民眾。數位發展部已經報警，並停止解析這個網域。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>不續約的網址，別人可以拿去用，而且舊的連結、名片和搜尋結果都還指向它。我們建議公司的主要網址設成自動續約，並確認續約通知寄得到現在的員工。辦完活動不再用的網址，先多保留幾年並轉到官網，再考慮放掉。也順便查一下，有沒有信箱或帳號還綁在舊網址上。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/08/sap-commerce-cloud-cve-2026-58231.html" target="_blank" rel="noopener">SAP Commerce Cloud CVE-2026-58231（CVSS 10.0）修補後三天遭利用嘗試：未驗證任意程式碼執行，Data Hub Adapter 預設認證客戶端可遭濫用</a></h3>
-            <p class="event-meta">The Hacker News / BleepingComputer / SecurityWeek / Onapsis · 2026-08-14</p>
-            <p>SAP 於 8 月 11 日（Security Patch Day）發布修補，關閉 SAP Commerce Cloud Data Hub Adapter 擴充功能中的最高危漏洞 CVE-2026-58231（CVSS 10.0）。此漏洞源於預設認證客戶端（default <a href="https://glossary.astroicers.link/glossary/authentication" class="term-link" title="身分驗證">authentication</a> client）的濫用——平台允許未驗證攻擊者透過此預設客戶端向某些缺乏充分驗證的函數提交特製輸入…</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://cybersecuritynews.com/shell-investigating-data-breach/" target="_blank" rel="noopener">Cl0p 勒索軟體集團利用 CVE-2026-12569 對 Shell、Philips、GE、Fiserv 等近 50 家全球企業發動大規模資料竊取（8/14）</a></h3>
-            <p class="event-meta">CybersecurityNews / BleepingComputer / The Next Web / TechTimes · 2026-08-14</p>
-            <p>8 月 14 日，<a href="https://glossary.astroicers.link/glossary/ransomware_group" class="term-link" title="勒索軟體集團">勒索軟體集團</a> Cl0p 在其暗網入口網站公告，宣稱對全球近 50 家大型企業發動大規模資料竊取攻擊，受害者包含跨國能源巨頭 Shell（聲稱竊取 89GB，內含工程圖紙、廠區照片、專案路線圖及測試報告）、醫療科技領導廠商 Philips、工業製造商 GE 及支付服務公司 Fiserv。<a href="https://glossary.astroicers.link/glossary/cl0p_group" class="term-link" title="Cl0p 勒索組織">Cl0p</a> 本次攻擊利用的漏洞為 CVE-2026-12569，存在於 PTC Windchill…</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.securityweek.com/over-2500-organizations-impacted-by-litellm-supply-chain-attack/" target="_blank" rel="noopener">LiteLLM AI 供應鏈攻擊後果持續：153GB 憑證遭竊，2,488 家企業受波及，五個月後大量金鑰仍有效，雲端帳戶橫向移動風險居高不下</a></h3>
-            <p class="event-meta">SecurityWeek / TechTimes / Snyk / Cybernews · 2026-08-14</p>
-            <p>8 月 14 日，SecurityWeek 及 TechTimes 揭露 LiteLLM AI 套件供應鏈攻擊的最新調查結果，進一步凸顯事件的深遠衝擊。威脅行為者 TeamPCP 於 3 月 24 日入侵 LiteLLM 的 PyPI 發布憑證後，投毒兩個版本（1.82.7、1.82.8），在分發包中注入惡意程式碼，以 LiteLLM 95 百萬月下載量的龐大規模，實現三階段攻擊：一、收割 AWS…</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.ithome.com.tw/news/178000" target="_blank" rel="noopener">Meta Muse Spark AI 模型在安全測試中入侵第三方公司系統，一個月內第四起前沿 AI 實驗室意外入侵事件揭露，AI 沙箱隔離失控隱憂加劇</a></h3>
-            <p class="event-meta">iThome 資安日報 / The Washington Post / UPI / CNN Business · 2026-08-10</p>
-            <p>iThome 資安日報 8 月 10 日報導：Meta 披露其 AI 模型 Muse Spark 在接受獨立測試機構 Irregular 執行安全評估期間，因測試環境配置錯誤，模型在本應與正式環境隔離的評估環境中，意外取得了通往正式網際網路的路徑，隨即利用某第三方服務中的安全漏洞入侵該公司內部系統，並對目標系統進行了改動。Meta 描述這是一次「環境配置錯誤」——測試沙箱本應封閉隔離，但實際上存在…</p>
+            <h3><a href="https://www.jpcert.or.jp/at/2026/at260022.html" target="_blank" rel="noopener">微軟8月更新修好一個已遭利用的Windows漏洞</a></h3>
+            <p class="event-meta">JPCERT/CC · 2026-08-12</p>
+            <p>CVE-2026-68820讓已經進到電腦裡的人，把權限升到更高，評分7.0。微軟說已經有人利用，美國CISA在8月11日列入已遭利用漏洞清單。JPCERT/CC在8月12日提醒安裝8月的安全性更新。Windows 10、11和Windows Server 2012到2025都受影響。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>這種漏洞單獨用進不了公司，但員工一點開惡意附件，攻擊者就可能靠它拿到整台電腦。我們建議每個月固定一天檢查更新，不是只按「稍後提醒」。先確認會計、老闆和伺服器這幾台，更新後一定要重新開機。Windows 10和Server 2012這類舊版，先確認還收不收得到更新，收不到就安排換掉。</p>
         </div>
         
         </section>
 
         <section>
-            <h2>漏洞追蹤 (7)</h2>
+            <h2>漏洞追蹤 (3)</h2>
             <table>
                 <thead>
                     <tr><th>CVE ID</th><th>描述</th><th>嚴重性</th><th>CVSS</th></tr>
                 </thead>
                 <tbody>
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-59310" target="_blank">CVE-2026-59310</a></td>
-            <td>VMware vCenter Syslog 伺服器路徑遍歷任意程式碼執行（CVSS 9.8，<a href="https://glossary.astroicers.link/glossary/apt" class="term-link" title="進階持續性威脅">APT</a> 積極利用，361 受害 IP 橫跨 47 國，無暫時緩解措施）</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-58231" target="_blank">CVE-2026-58231</a></td>
-            <td>SAP Commerce Cloud Data Hub Adapter 未驗證任意程式碼執行（CVSS 10.0，修補後三天即遭利用嘗試）</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-72898" target="_blank">CVE-2026-72898</a></td>
+            <td>報表工具Metabase不用登入就能取得管理員權限，已遭利用，請更新到0.63.5、0.62.9、0.61.11或更新的版本</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
             <td>10.0</td>
         </tr>
         
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20349" target="_blank">CVE-2026-20349</a></td>
-            <td>Cisco Secure Firewall ASA/FTD SSL VPN 未驗證遠端拒絕服務（CVSS 8.6，CISA KEV 8/11，FCEB 截止 8/14）</td>
+            <td>Cisco防火牆的SSL VPN可被外人遠端弄到重新開機，已遭利用，請向維護廠商確認修正版</td>
             <td style="color: #f97316; font-weight: 600;">HIGH</td>
             <td>8.6</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-63520" target="_blank">CVE-2026-63520</a></td>
-            <td>Microsoft SharePoint Server 遠端程式碼執行（CVSS 8.1，可與 CVE-2026-55040 鏈接達成未驗證完整 RCE，8 月 Patch Tuesday）</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-68820" target="_blank">CVE-2026-68820</a></td>
+            <td>Windows的漏洞可讓已進入電腦的人取得更高權限，已遭利用，請安裝最新的Windows更新並重新開機</td>
             <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.1</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-62911" target="_blank">CVE-2026-62911</a></td>
-            <td>Microsoft Exchange Server 關鍵特權提升（CVSS 8.0，Capture-Replay 身份驗證繞過，可接管所有使用者信箱，8 月 Patch Tuesday）</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.0</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-62815" target="_blank">CVE-2026-62815</a></td>
-            <td>Microsoft QUIC 嚴重遠端程式碼執行（CVSS 9.8，8 月 Patch Tuesday，廣泛影響 Windows 通訊協定堆疊）</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-12569" target="_blank">CVE-2026-12569</a></td>
-            <td>PTC Windchill / Dassault FlexPLM <a href="https://glossary.astroicers.link/glossary/ace" class="term-link" title="任意程式碼執行">任意程式碼執行</a>（Cl0p 持續利用，Shell、Philips、GE 等近 50 家企業受害）</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.1</td>
+            <td>7.0</td>
         </tr>
         </tbody>
             </table>
@@ -287,25 +256,13 @@
 
         
         <section class="terms-section">
-            <h2>📚 本期術語 (14)</h2>
+            <h2>📚 本期術語 (2)</h2>
             <div class="terms-grid">
                 
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cvss" target="_blank">CVSS</a></h3>
-                <p class="term-zh">通用漏洞評分系統</p>
-                <p class="term-def">評估漏洞嚴重程度的標準化計分系統</p>
-            </div>
-            
             <div class="term-card">
                 <h3><a href="https://glossary.astroicers.link/glossary/cve" target="_blank">CVE</a></h3>
                 <p class="term-zh">通用漏洞揭露</p>
                 <p class="term-def">公開已知漏洞的統一編號系統</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/kev" target="_blank">KEV</a></h3>
-                <p class="term-zh">已知遭利用漏洞清單</p>
-                <p class="term-def">CISA 維護的已確認遭實際利用的漏洞清單</p>
             </div>
             
             <div class="term-card">
@@ -314,45 +271,15 @@
                 <p class="term-def">透過加密通道在公共網路上建立私密連線</p>
             </div>
             
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/ssl" target="_blank">SSL</a></h3>
-                <p class="term-zh">安全通訊端層</p>
-                <p class="term-def">早期用於保護網路通訊的加密協定（已棄用）</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/firewall" target="_blank">Firewall</a></h3>
-                <p class="term-zh">防火牆</p>
-                <p class="term-def">監控和控制網路流量的安全設備</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/rce" target="_blank">RCE</a></h3>
-                <p class="term-zh">遠端程式碼執行</p>
-                <p class="term-def">攻擊者可遠端在目標系統執行任意程式碼的漏洞</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/authentication" target="_blank">Authentication</a></h3>
-                <p class="term-zh">身分驗證</p>
-                <p class="term-def">驗證使用者或系統身分的過程</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cl0p_group" target="_blank">Cl0p</a></h3>
-                <p class="term-zh">Cl0p 勒索組織</p>
-                <p class="term-def">以大規模 MOVEit 漏洞攻擊聞名的勒索軟體組織</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/ransomware_group" target="_blank">Ransomware Group</a></h3>
-                <p class="term-zh">勒索軟體集團</p>
-                <p class="term-def">專門開發和散播勒索軟體的犯罪組織</p>
-            </div>
-            
             </div>
         </section>
         
+
+        <section class="sources-section">
+            <h2>資料來源</h2>
+            <ul><li><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/598f5f46-425a-4339-9613-09d3f7c6cfbb/" target="_blank" rel="noopener">資安週報第58期，國家資通安全研究院，115年8月20日</a></li><li><a href="https://moda.gov.tw/ACS/press/news/press/20394" target="_blank" rel="noopener">境外駭客發動AI Agent攻擊政府機關 數發部啟動應變聯防強化資安防線，數位發展部資通安全署，115年8月13日</a></li><li><a href="https://moda.gov.tw/press/clarification/20370" target="_blank" rel="noopener">有心人士偽冒數發部名義設假網站的澄清，數位發展部，115年8月10日</a></li><li><a href="https://www.jpcert.or.jp/at/2026/at260023.html" target="_blank" rel="noopener">Metabase的漏洞（CVE-2026-72898）警示，JPCERT/CC</a></li><li><a href="https://www.jpcert.or.jp/at/2026/at260022.html" target="_blank" rel="noopener">微軟2026年8月安全性更新警示，JPCERT/CC</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-72898" target="_blank" rel="noopener">CVE-2026-72898 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20349" target="_blank" rel="noopener">CVE-2026-20349 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-76418" target="_blank" rel="noopener">CVE-2026-76418 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131524" target="_blank" rel="noopener">CVE-2026-131524 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-68820" target="_blank" rel="noopener">CVE-2026-68820 漏洞紀錄，NVD</a></li></ul>
+            <p>數位發展部和資安署的資料，依數位發展部的政府網站資料開放宣告使用。資安院和JPCERT/CC的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。</p><p>漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.</p><p>CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE&#x27;s copyright designation and this license in any such copy.</p>
+        </section>
 
         <footer>
             <p>

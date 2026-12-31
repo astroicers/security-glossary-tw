@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>91APP訂單資料庫遭入侵，最多波及1,329個品牌、約480萬名消費者｜資安週報停刊期間總整理 2026/10/12 - 12/20</title>
-    <meta name="description" content="本期重點：91APP訂單資料庫遭入侵，最多波及1,329個品牌、約480萬名消費者；微軟IIS重大漏洞NemesIIS公開後遭大量利用；網路開店平台Cyberbiz資料庫遭未授權存取。">
+    <title>91APP的資料庫遭攻擊，四家店家公告可能受影響｜資安週報停刊期間總整理 2026/10/12 - 12/20</title>
+    <meta name="description" content="本期重點：91APP的資料庫遭攻擊，四家店家公告可能受影響；微軟IIS的漏洞NemesIIS隔天就遭利用，兩個更新都要裝；開店平台CYBERBIZ的資料庫遭異常存取，多家店家陸續公告。">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="資安週報">
     <meta property="og:locale" content="zh_TW">
-    <meta property="og:title" content="91APP訂單資料庫遭入侵，最多波及1,329個品牌、約480萬名消費者｜資安週報停刊期間總整理 2026/10/12 - 12/20">
-    <meta property="og:description" content="本期重點：91APP訂單資料庫遭入侵，最多波及1,329個品牌、約480萬名消費者；微軟IIS重大漏洞NemesIIS公開後遭大量利用；網路開店平台Cyberbiz資料庫遭未授權存取。">
+    <meta property="og:title" content="91APP的資料庫遭攻擊，四家店家公告可能受影響｜資安週報停刊期間總整理 2026/10/12 - 12/20">
+    <meta property="og:description" content="本期重點：91APP的資料庫遭攻擊，四家店家公告可能受影響；微軟IIS的漏洞NemesIIS隔天就遭利用，兩個更新都要裝；開店平台CYBERBIZ的資料庫遭異常存取，多家店家陸續公告。">
     <meta property="og:url" content="https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-42-51.html">
     <meta property="og:image" content="https://glossary.astroicers.link/assets/og-weekly.png">
     <meta property="og:image:width" content="1200">
@@ -131,6 +131,11 @@
         }
         footer { margin-top: 3rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; }
         footer a { color: var(--primary); text-decoration: none; }
+        .viewpoint { margin-top: 0.75rem; padding-left: 0.75rem; border-left: 3px solid var(--primary); }
+        .viewpoint-note { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem; }
+        .sources-section { font-size: 0.875rem; }
+        .sources-section li { margin-left: 1.25rem; }
+        .sources-section p { color: var(--text-muted); margin-top: 0.5rem; }
     </style>
 </head>
 <body>
@@ -148,7 +153,7 @@
                 <div class="label">威脅等級</div>
             </div>
             <div class="summary-card">
-                <div class="value">12</div>
+                <div class="value">11</div>
                 <div class="label">資安事件</div>
             </div>
             <div class="summary-card">
@@ -159,98 +164,104 @@
 
         <section>
             <h2>本期總覽</h2>
-            <p>停刊十週，台灣的事故有兩個共同點。第一，出事的常是供應商。開店平台、電子發票、訂位、售票和網銀系統各出一次事，就牽連數家到上千家客戶。第二，攻擊變快。攻擊者用AI代理自動找漏洞，NemesIIS在公開後很快遭大量利用，主管機關也把修補與通報時限定為72小時。中小企業的第一步，是知道哪些廠商握有自己的客戶資料，以及哪些對外系統還沒更新。（12月28日更正：Drupal、vCenter、GitLab和PHP在11月底到12月中又有新的更新，本頁12月22日刊出時沒有寫進去。漏洞表已改成現在應更新到的版本。）</p>
+            <p>停刊十週，台灣的事故有兩個明顯的現象。第一，出事的常是供應商：開店平台、電子發票和售票系統都出過事，牽連許多店家和他們的客人。第二，攻擊變快：微軟IIS的漏洞NemesIIS公布隔天就有人利用，資安署也呼籲企業在72小時內完成修補和通知。中小企業的第一步，是知道哪些廠商握有自己的客戶資料，以及哪些對外系統還沒更新。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）</p>
         </section>
 
         <section>
             <h2>行動建議</h2>
             <div class="actions">
                 <ul>
-                    <li>🔴 有對外網站跑在Windows IIS上：確認12月8日的.NET Framework更新和12月10日的緊急更新都已安裝，並重新開機。</li>
-<li>🔴 自己架Exchange：確認緊急緩解已套用。還在用2016或2019的公司，排定移轉時程，這兩版不會再有更新。</li>
-<li>🔴 使用VPN、vCenter、GitLab、PHP或Drupal：依下方漏洞表核對版本。這幾項在10月、11月更新過的，多半還要再更新一次。</li>
-<li>🔴 盤點手上有客戶資料的外部廠商，例如開店平台、電子發票、訂位和售票系統，記下窗口、資料欄位與合約裡的通報時限。</li>
-<li>🟡 先寫好個資外洩通知範本，指定誰能核准發送。數發部的要求是72小時內通報並通知當事人。</li>
-<li>🟡 刪除不需要的個資，例如舊訂單、身分證字號和生日。沒有保存的資料不會外洩。</li>
-<li>🟡 提醒客服與客人：以訂單錯誤、重複扣款或退訂金為由，要求操作ATM或網銀的，都先掛斷再撥165查證。</li>
+                    <li>🔴 有網站跑在Windows IIS上：確認12月8日的.NET更新和12月10日的緊急更新都裝了，並重新開機，再檢查有沒有陌生的檔案和帳號。</li>
+<li>🔴 自己架Exchange：確認緩解措施已套用，並查微軟有沒有推出正式更新。</li>
+<li>🔴 NAS、WordPress、PHP、GitLab、vCenter和Drupal：對照漏洞表的版本。這段時間更新過的，多半還要再更新一次。</li>
+<li>🔴 使用Ivanti Connect Secure（VPN設備）或BeyondTrust Remote Support（遠端支援工具）：10月都有漏洞遭利用，請廠商確認已更新到最新版，並檢查有沒有被入侵。</li>
+<li>🔴 列出手上有客戶資料的廠商，例如開店平台、電子發票、訂位、售票和簡訊系統，記下窗口、資料欄位和通知期限。</li>
+<li>🟡 先寫好個資外洩的通知範本，指定誰能決定停站、誰能核准發送。</li>
+<li>🟡 刪掉不需要的個資，例如舊訂單、舊抽獎名單、身分證字號和生日。</li>
 
                 </ul>
             </div>
         </section>
 
         <section>
-            <h2>資安新聞 (12)</h2>
+            <h2>資安新聞 (11)</h2>
+            <p class="viewpoint-note">每則先寫公告和紀錄裡查得到的事實。標明「我們的觀點」的段落，是坤安科技根據這些事實做的判斷和建議。</p>
             
         <div class="event-card">
-            <h3><a href="https://infosecu.technews.tw/2026/10/29/91app-security-incident-20261029/" target="_blank" rel="noopener">91APP訂單資料庫遭入侵，最多波及1,329個品牌、約480萬名消費者</a></h3>
-            <p class="event-meta">科技新報 / 91APP公告 · 2026-10-29</p>
-            <p>攻擊者用AI自動化工具ARTEX，經第三方工具進入91APP內網，再讀取保存18個月交易的訂單資料庫。外洩欄位是姓名、電話、地址、電子郵件和訂單紀錄，不含密碼與信用卡。1,329個品牌、479.8萬人是公司公布的最大可能範圍，不是確認受害數。補償申請到2027年2月1日。</p>
+            <h3><a href="https://moda.gov.tw/ADI/news/latest-news/21118" target="_blank" rel="noopener">91APP的資料庫遭攻擊，四家店家公告可能受影響</a></h3>
+            <p class="event-meta">數位發展部數位產業署、國家資通安全研究院 · 2026-10-29</p>
+            <p>數位產業署在10月20日說明，91APP的Commerce Cloud資料庫遭自動化攻擊，部分資料未經授權被取走，10月19日已到場檢查。資安院第69期資安週報整理的公告中，全家說部分會員資料被取走；高林說部分會員訂單可能受影響；京站說商店資料疑似被第三方取得；康那香說廠商還不能確定它的資料有沒有受影響。都沒有寫人數。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>用大平台不等於把責任也交出去，店家仍要面對自己的客人。我們建議用開店平台的公司做三件事：定期匯出並刪除平台上的舊訂單、確認平台多久內要通知你、準備好給客人的說明。平台還沒查清楚之前，對客人就寫「還在確認」，不要寫「沒有影響」。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework" target="_blank" rel="noopener">微軟IIS重大漏洞NemesIIS公開後遭大量利用，12月10日再緊急修補第二個漏洞</a></h3>
-            <p class="event-meta">Tenable / iThome · 2026-12-08</p>
-            <p><a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2026-142748（<a href="https://glossary.astroicers.link/glossary/cvss" class="term-link" title="通用漏洞評分系統">CVSS</a> 9.8）讓攻擊者不需帳號就能在IIS網站主機執行程式。Huntress統計到12月15日至少3,722台主機受影響，已有入侵後部署勒索軟體的案例。微軟12月10日又緊急修補已遭利用的CVE-2026-105519。兩個漏洞要分別更新，主機也必須重新開機。</p>
+            <h3><a href="https://www.ncsc.gov.uk/news/active-exploitation-of-vulnerability-affecting-microsoft-net-framework-aspnet" target="_blank" rel="noopener">微軟IIS的漏洞NemesIIS隔天就遭利用，兩個更新都要裝，還要重新開機</a></h3>
+            <p class="event-meta">NCSC、JPCERT/CC · 2026-12-09</p>
+            <p><a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2026-142748在12月8日公布，不用登入就能在使用ASP.NET的IIS主機上執行程式，評分9.8。英國NCSC在12月9日說已有人利用，日本的資安通報機構JPCERT/CC引述資安廠商，有人植入後門、偷金鑰和嘗試勒索。微軟12月10日又修補另一個已遭利用的CVE-2026-105519。兩個更新要分別安裝，只重新啟動IIS不夠，整台主機要重新開機。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>更新只能擋住之後的人，擋不住已經進來的人。我們建議12月8日到更新完成之間能從外面連到的IIS主機，都當成可能被進來過：找有沒有陌生的網頁檔和帳號，換掉web.config裡的machineKey（網站用來保護登入資料的金鑰）和密碼。自己架的Exchange和SharePoint也跑在IIS上，要一起檢查。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.ithome.com.tw/news/180500" target="_blank" rel="noopener">網路開店平台Cyberbiz資料庫遭未授權存取，至少13家上市櫃與興櫃公司發公告</a></h3>
-            <p class="event-meta">iThome · 2026-11-13</p>
-            <p>11月4日葡萄王最早公告，之後臺鹽、台灣櫻花、黑松、漢來美食、和泰車等陸續跟進。和泰車揭露141筆訂單受波及，其中132筆含個資。到11月中，Cyberbiz仍未公布受影響客戶數。出事的是委外平台，但通知客人與處理客訴仍落在品牌身上。</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/94af2b1a-c97a-4c9b-a6b1-248d220caf9d/" target="_blank" rel="noopener">開店平台CYBERBIZ的資料庫遭異常存取，多家店家陸續公告</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-11-12</p>
+            <p>資安院第71期資安週報整理的公司公告中，台灣櫻花、黑松和漢來美食等7家說，接到開店平台順立智慧（CYBERBIZ）通知，資料庫有未經授權的存取，多數涉及網路商店訂單。和泰車的子公司寫出141筆訂單、132人的資料。多家說會向順立求償。另外，第70期整理的公告中，宏碁智新說從媒體得知自己的商店平台出事，就關閉商店，沒有說是哪個平台。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>宏碁智新從媒體得知平台出事，就先關閉商店，這個做法很值得學。我們建議用同一個平台的店家，一看到其他店家公告就主動問三件事：我的店有沒有受影響、哪些欄位、什麼時候會有書面說明。合約裡也要寫清楚，通知客人和客服的費用由誰負擔。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.cna.com.tw/news/afe/202611050282.aspx" target="_blank" rel="noopener">永豐銀行418名客戶遭盜轉4,176萬元，原因出在網銀系統的供應商安全設定</a></h3>
-            <p class="event-meta">中央社 · 2026-11-03</p>
-            <p>11月3日有427筆款項遭異常轉出。銀行調查指出，駭客利用新網銀交易系統的供應商安全設定得手。金管會要求銀行全面清查，並表示會加強委外供應鏈管理。案件已由檢調偵辦，細節沒有對外公開。</p>
+            <h3><a href="https://moda.gov.tw/ACS/press/news/press/21422" target="_blank" rel="noopener">資安署呼籲72小時內修補、通報並通知當事人</a></h3>
+            <p class="event-meta">數位發展部資通安全署 · 2026-11-11</p>
+            <p>資安署在11月11日說，近期台灣有十餘家企業和網路平台受害，累計影響超過百萬份個資；初步調查，近半數攻擊和AI有關。它呼籲重大警訊發布後，72小時內完成更新或其他防護。企業發現個資外洩，要在72小時內通知當事人，並找到原因或先擋住漏洞；數位經濟相關企業還要在72小時內通報主管機關。一個月內提出檢討和改善計畫。新聞稿沒有寫罰則。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>不管你的行業有沒有被這個時限管到，客人都會用它來衡量你。我們建議先把72小時拆開：第一天止血和保留紀錄，第二天弄清楚哪些資料、多少人，第三天通報並發出通知。現在就指定誰能決定停站、誰寫通知、誰接電話。法律上的義務依行業不同，請向主管機關或律師確認。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://news.cts.com.tw/cts/life/202611/202611123100108.html" target="_blank" rel="noopener">外交部領事事務局網站遭駭，72,702個護照大頭照檔案外洩</a></h3>
-            <p class="event-meta">華視新聞 · 2026-11-12</p>
-            <p>領務局11月4日起陸續發現網站遭入侵。外流檔案還有駐紐約辦事處26,072個授權書掃描檔，以及774件商務旅行卡申請資料。領務局表示，大頭照檔案目前未發現連同姓名或護照號碼外流，護照效力不受影響，不必因此換發。</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/a13a5b1c-c54e-45c2-b536-348467f78395/" target="_blank" rel="noopener">宏碁資訊代管的售票系統遭入侵，會員身分證字號可能外洩</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-12-16</p>
+            <p>資安院第76期資安週報整理的公司公告中，宏碁資訊在12月14日和16日說，替客戶維運的售票平台被駭客利用微軟剛公布不久的漏洞攻擊，會員資料外洩，可能包含姓名、身分證字號、信箱、地址和生日，不含信用卡。寬宏藝術在12月17日說，宏碁資訊營運的寬宏售票，可能有人擅自看過會員資料。兩家沒有說是同一件事，也沒有寫人數。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>賣一張票，為什麼要存身分證字號？我們建議每家公司都對自己的表單問一次這種問題：這一欄不填，生意做不做得成？做得成就拿掉，已經存的刪掉。活動實名制真的需要時，活動結束就刪。少存一個欄位，出事時就少一種損失，客人也比較願意填。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.ithome.com.tw/news/180833" target="_blank" rel="noopener">電子發票服務商PayNow遭入侵，約500家商家、281萬張發票資料外洩</a></h3>
-            <p class="event-meta">iThome · 2026-11-20</p>
-            <p>攻擊者先入侵發票主機取得金鑰，再透過大量代理IP批次讀取發票，範圍是2019年到2026年11月。外洩欄位包括買受人姓名、地址、電子郵件、手機、載具和發票明細，不含信用卡與銀行帳戶。使用這類服務的店家，可能要替供應商的事故通知客人。</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/28934568-47c3-4a6b-8b5e-144110e257e4/" target="_blank" rel="noopener">新光人壽和台灣人壽公告，保單和建議書系統遭未經授權存取</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-12-06</p>
+            <p>資安院第74期資安週報整理的公司公告中，新光人壽在11月30日說，有人沒有權限卻進到讓客戶下載保單的系統，公司已通知受影響的客戶。台灣人壽在12月6日說，業務用來做投保建議書的系統被人擅自查詢。兩家都說已通報主管機關，財務和業務沒有重大影響。整理的內容沒有寫影響人數和資料欄位。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>兩家出事的都是產生文件給客人的功能，原因整理的內容沒有寫。我們建議有電子合約、報價單或對帳單下載的公司，測一次：把下載連結複製到另一台沒登入的電腦，看打不打得開。打得開，就請廠商加上登入和有效期限。收到自稱保險公司、說保單有問題的電話，掛掉後自己打客服。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://money.udn.com/money/story/5612/9946999" target="_blank" rel="noopener">台灣人壽54.5萬人個資外洩，新光人壽546人的保單遭下載</a></h3>
-            <p class="event-meta">經濟日報 · 2026-12-15</p>
-            <p>台灣人壽的行動投保PDF產生功能有漏洞，駭客植入惡意程式後連進資料庫，545,329人的身分證字號、姓名、生日、地址和電話外洩。新光人壽的電子保單下載頁沒有再次檢查簡訊驗證碼，驗證步驟可以被跳過。保險局表示攻擊主要來自境外。</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/28934568-47c3-4a6b-8b5e-144110e257e4/" target="_blank" rel="noopener">電子發票廠商PayNow立吉富的系統遭外部異常存取，台灣永生細胞接到通知</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-12-03</p>
+            <p>資安院第74期資安週報整理的公司公告中，永笙在12月3日替子公司台灣永生細胞說，接到電子發票廠商PayNow立吉富通知，廠商的系統遭外部存取，涉及部分消費者的資料。廠商說當天就完成修補，影響範圍還要再確認。整理的內容沒有寫人數和資料欄位。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>電子發票系統裡可能有姓名、信箱和買了什麼，外洩後很適合拿來假冒客服。我們建議公司列出「會碰到客人資料、但平常想不到」的廠商：電子發票、簡訊、物流、問卷和報名系統，每一家記下窗口和通知期限。用PayNow電子發票的公司，主動去問自己有沒有受影響。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.ithome.com.tw/news/181423" target="_blank" rel="noopener">宏碁資訊代管的售票系統遭入侵，中職三隊會員的身分證字號可能外洩</a></h3>
-            <p class="event-meta">iThome / TVBS · 2026-12-16</p>
-            <p>駭客利用微軟最新公布的漏洞入侵，富邦悍將、中信兄弟、味全龍與職籃富邦勇士受影響。可能外洩的欄位有姓名、身分證字號、電子郵件、地址和生日，信用卡資料沒有受波及。宏碁資訊已修補作業系統與IIS並重建系統，但沒有公布漏洞編號。</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/28934568-47c3-4a6b-8b5e-144110e257e4/" target="_blank" rel="noopener">鴻海部分系統遭攻擊，駭客宣稱取得55GB資料</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-12-02</p>
+            <p>資安院第74期資安週報整理的公司公告中，鴻海在12月2日說，集團有一部分系統受到攻擊。自稱White Armor的駭客在暗網放話，說手上有55GB的敏感資料。公司說伺服器已加強防護並修補漏洞，系統運作正常，財務和業務沒有受影響。55GB只是駭客的說法，整理的內容沒有說資料是不是真的外流。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>大公司的資料裡，常有供應商的報價、合約和聯絡人。我們建議供應鏈上的小公司先做最壞的打算：最近收到自稱採購、要求改匯款帳號或重簽文件的信，一律用原本的電話確認。和大客戶共用的帳號密碼也趁機更換，並問對方窗口有沒有你的資料在裡面。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://n.yam.com/Article/20261204250213" target="_blank" rel="noopener">鴻海證實部分資訊系統遭攻擊，駭客組織WhiteArmor勒索1,500萬美元</a></h3>
-            <p class="event-meta">yam蕃新聞 · 2026-12-02</p>
-            <p>鴻海12月2日發布重大訊息，表示已修補受害伺服器，對財務與業務沒有影響。WhiteArmor宣稱握有逾20萬筆求職者紀錄與員工、供應商資料。這是駭客單方面的說法，鴻海沒有證實資料內容、金額或受影響據點。</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/28934568-47c3-4a6b-8b5e-144110e257e4/" target="_blank" rel="noopener">中華電信約4.6萬筆舊抽獎資料，可能被人擅自讀取</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-11-30</p>
+            <p>資安院第74期資安週報整理的公司公告中，中華電信在11月30日說，一個不是關鍵基礎設施的系統遭駭客利用AI攻擊，約4.6萬筆不是今年活動的抽獎和贈獎資料疑似遭存取，可能包含姓名、身分證字號和電話，不含密碼和信用卡。公司會用簡訊通知受影響的客戶。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>活動早就結束，資料還在，這才是問題。我們認為抽獎、問卷和活動報名是最容易忘記刪的個資。建議每次辦活動時就先定好刪除日期，寫在行事曆上：獎品寄出、稅務需要的資料另外保存後，其他全部刪掉。現在就找一次公司的雲端表單，看還留著幾年前的活動名單。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.businesstoday.com.tw/article/category/183030/post/202612020035/" target="_blank" rel="noopener">訂位平台inline遭未授權存取，訂位紀錄與部分信用卡末四碼外流</a></h3>
-            <p class="event-meta">今周刊 · 2026-12-02</p>
-            <p>攻擊從11月25日開始，26日被發現。外流欄位是姓名、電話、電子郵件和訂位紀錄，部分含信用卡末四碼；完整卡號與安全碼不存在inline系統內。inline沒有公布總筆數。常見後續手法是假冒餐廳或銀行，要求操作ATM退訂金。</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/a13a5b1c-c54e-45c2-b536-348467f78395/" target="_blank" rel="noopener">大同子公司的人資系統放在廠商那邊，12名員工的資料遭存取和更動</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-12-17</p>
+            <p>資安院第76期資安週報整理的公司公告中，大同在12月17日替子公司群曜說，外部廠商的人資系統遭第三方進入，部分員工資料未經授權被讀取和更動，影響12人，已修復並通報主管機關。整理的內容沒有寫廠商名稱和資料欄位。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>很多公司的人資、薪資和訓練系統放在雲端。我們建議員工離職時不只停帳號，也清理他在這些系統的資料；法律要求保存的，例如薪資和出勤紀錄，先匯出存好再刪。並問廠商：我們停用後，資料多久會真的刪除？選雲端服務時，把「能不能自己匯出和刪除」當成必要條件。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/" target="_blank" rel="noopener">一套AI攻擊工具鎖定全球約290個組織，任務清單列入台灣半導體與航運業</a></h3>
-            <p class="event-meta">CrowdStrike / Help Net Security · 2026-12-10</p>
-            <p>CrowdStrike指出，與中國有關的VAPOR PANDA用約200則簡短指令驅動AI代理ARTEX，目標遍及近60個國家和地區。入口多半是對外網站的漏洞，之後再用偷來的帳號擴大範圍。報告把台灣半導體與航運業列為目標，沒有說明台灣是否有人得手。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.informationsecurity.com.tw/article/article_detail.aspx?aid=13486" target="_blank" rel="noopener">數發部要求企業72小時內修補、通報並通知當事人，將作為行政檢查依據</a></h3>
-            <p class="event-meta">資安人 / 中央社 · 2026-11-11</p>
-            <p>數發部11月11日提出時限：重大警訊發布後72小時內完成修補或防護；發現個資外洩後72小時內通報主管機關、通知當事人並查明原因；一個月內提出改善計畫。資安署隔日說明，已有10多家業者受害，影響約800萬筆個資。</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/1e89aa00-ef3c-426b-b56f-deff9bdf42c5/" target="_blank" rel="noopener">全國電子提醒：假訂單信裡的姓名和會員卡號，和真實資料相符</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-11-19</p>
+            <p>資安院第72期資安週報整理的公司公告中，全國電子在11月19日說，會員收到冒用公司名義的假訂單信，信裡的姓名、信箱和會員卡號和真實資料相符，疑似被第三方拿來做釣魚詐騙。公司說沒有涉及密碼、信用卡和付款資訊。資料從哪裡流出、有多少筆，還在調查，也請委外廠商協助。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>以前我們教人看信裡的名字對不對，現在這招沒用了，因為名字和會員卡號都可能是真的。我們建議換一條規則：不管信寫得多準，都不從信裡的連結處理訂單，自己打開App或官網查。店家也可以在每封正式信件的開頭告訴客人：我們不會在信裡要求付款或退款。</p>
         </div>
         
         </section>
@@ -264,70 +275,70 @@
                 <tbody>
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748" target="_blank">CVE-2026-142748</a></td>
-            <td>NemesIIS：IIS與ASP.NET免登入執行程式，12/8已有更新，更新後必須重新開機</td>
+            <td>NemesIIS：使用ASP.NET的IIS主機不用登入就能執行程式，已有勒索軟體使用，更新後一定要重新開機</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
             <td>9.8</td>
         </tr>
         
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105519" target="_blank">CVE-2026-105519</a></td>
-            <td>IIS存取限制可被繞過，12/10緊急更新，與NemesIIS要分開安裝</td>
+            <td>IIS的另一個漏洞已遭利用，要另外安裝12月10日的Windows緊急更新，裝完重新開機</td>
             <td style="color: #f97316; font-weight: 600;">HIGH</td>
             <td>8.1</td>
         </tr>
         
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145693" target="_blank">CVE-2026-145693</a></td>
-            <td>Exchange網頁信箱零時差漏洞，截至12/22未見正式更新，只有緩解措施</td>
+            <td>自己架的Exchange郵件伺服器有漏洞，可能讓外人冒充別人，已遭利用，請先套用微軟的緩解措施，並查有沒有正式更新</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
             <td>9.3</td>
         </tr>
         
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123890" target="_blank">CVE-2026-123890</a></td>
-            <td>VMware vCenter免登入繞過驗證，9月起遭利用；11月、12月又再修補，請更新到9.1.2.0100、9.0.2.0400或8.0 U3n</td>
+            <td>VMware vCenter（管理虛擬主機的系統）的登入檢查可被繞過，已遭利用，請更新到9.1.2.0100、9.0.2.0300、8.0 U3n或更新的版本</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
             <td>9.8</td>
         </tr>
         
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97229" target="_blank">CVE-2026-97229</a></td>
-            <td>GitLab自管版免登入執行程式；12月15日又修補重大漏洞，請更新到19.6.4或19.5.11以上</td>
+            <td>自己架的GitLab不用登入就可能被執行程式，已遭利用，請更新到19.4、19.5或19.6分支現在的最新版</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
             <td>10.0</td>
         </tr>
         
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-109618" target="_blank">CVE-2026-109618</a></td>
-            <td>PHP2Shell：PHP免登入執行程式，搭配Apache mod_php風險最高，請更新到8.6.1、8.5.14、8.4.29、8.3.38或8.2.37</td>
+            <td>PHP2Shell：PHP不用登入就可能被執行程式，已遭利用，請更新到8.5.14、8.4.29、8.3.38、8.2.37或更新的版本</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
             <td>9.2</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-102764" target="_blank">CVE-2026-102764</a></td>
-            <td>BeyondTrust遠端支援工具免登入繞過驗證，8月底起遭利用</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-10441" target="_blank">CVE-2024-10441</a></td>
+            <td>群暉NAS的舊漏洞現在被勒索軟體利用，請把DSM更新到原廠最新的版本</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.3</td>
+            <td>9.8</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-104935" target="_blank">CVE-2026-104935</a></td>
-            <td>Ivanti Connect Secure VPN繞過驗證；10月13日的更新不夠，要再升級一次</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-119977" target="_blank">CVE-2026-119977</a></td>
+            <td>WordPress升級核心時可能被外人執行程式，已遭利用，請更新到7.1.4、7.0.8、6.9.11或各分支的最新版</td>
             <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.6</td>
+            <td>8.1</td>
         </tr>
         
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-132165" target="_blank">CVE-2026-132165</a></td>
-            <td>Drupal安裝程式可被用來接管網站；12月16日又修補另一個已遭利用的漏洞，請更新到12.0.1、11.5.1、11.4.15或10.6.24</td>
+            <td>Drupal網站的重要功能沒有檢查登入，已遭利用，請更新到12.0.1、11.5.1、11.4.15或10.6.24</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
             <td>9.8</td>
         </tr>
         
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-19868" target="_blank">CVE-2026-19868</a></td>
-            <td>SonicWall <a href="https://glossary.astroicers.link/glossary/ssl" class="term-link" title="安全通訊端層">SSL</a> VPN啟用SAML時，可用另一種登入方式繞過多因子驗證</td>
+            <td>SonicWall防火牆的SSL VPN可被繞過SAML（用公司帳號統一登入）和多因素驗證，已遭利用，請更新到原廠最新的版本</td>
             <td style="color: #f97316; font-weight: 600;">HIGH</td>
             <td>7.5</td>
         </tr>
@@ -337,30 +348,24 @@
 
         
         <section class="terms-section">
-            <h2>📚 本期術語 (3)</h2>
+            <h2>📚 本期術語 (1)</h2>
             <div class="terms-grid">
                 
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cvss" target="_blank">CVSS</a></h3>
-                <p class="term-zh">通用漏洞評分系統</p>
-                <p class="term-def">評估漏洞嚴重程度的標準化計分系統</p>
-            </div>
-            
             <div class="term-card">
                 <h3><a href="https://glossary.astroicers.link/glossary/cve" target="_blank">CVE</a></h3>
                 <p class="term-zh">通用漏洞揭露</p>
                 <p class="term-def">公開已知漏洞的統一編號系統</p>
             </div>
             
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/ssl" target="_blank">SSL</a></h3>
-                <p class="term-zh">安全通訊端層</p>
-                <p class="term-def">早期用於保護網路通訊的加密協定（已棄用）</p>
-            </div>
-            
             </div>
         </section>
         
+
+        <section class="sources-section">
+            <h2>資料來源</h2>
+            <ul><li><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/1e89aa00-ef3c-426b-b56f-deff9bdf42c5/" target="_blank" rel="noopener">資安週報第72期，國家資通安全研究院，115年11月26日</a></li><li><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/a13a5b1c-c54e-45c2-b536-348467f78395/" target="_blank" rel="noopener">資安週報第76期，國家資通安全研究院，115年12月24日</a></li><li><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/05612981-a4fc-4873-9668-8f440df5853a/" target="_blank" rel="noopener">資安週報第70期，國家資通安全研究院，115年11月12日</a></li><li><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/16c240ee-c335-4f50-93a1-14c630021147/" target="_blank" rel="noopener">資安週報第69期，國家資通安全研究院，115年11月5日</a></li><li><a href="https://moda.gov.tw/ADI/news/latest-news/21118" target="_blank" rel="noopener">91APP電商平台資料庫遭未授權存取 數發部啟動行政檢查，釐清個資影響範圍，數位發展部數位產業署，115年10月20日</a></li><li><a href="https://moda.gov.tw/ACS/press/news/press/21422" target="_blank" rel="noopener">因應國際AI網攻威脅 資安署籲企業「補漏洞、快通知、個資最小化」，數位發展部資通安全署，115年11月11日</a></li><li><a href="https://moda.gov.tw/ACS/press/news/press/21130" target="_blank" rel="noopener">新型態AI攻擊來襲！資安署提出企業防護策略與行動，數位發展部資通安全署，115年10月21日</a></li><li><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/94af2b1a-c97a-4c9b-a6b1-248d220caf9d/" target="_blank" rel="noopener">資安週報第71期，國家資通安全研究院，115年11月19日</a></li><li><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/28934568-47c3-4a6b-8b5e-144110e257e4/" target="_blank" rel="noopener">資安週報第74期，國家資通安全研究院，115年12月10日</a></li><li><a href="https://www.ncsc.gov.uk/news/active-exploitation-of-vulnerability-affecting-microsoft-net-framework-aspnet" target="_blank" rel="noopener">微軟.NET Framework（ASP.NET）漏洞遭利用的提醒，NCSC，2026年12月9日</a></li><li><a href="https://www.jpcert.or.jp/at/2026/at260039.html" target="_blank" rel="noopener">微軟ASP.NET和IIS的漏洞警示，JPCERT/CC</a></li><li><a href="https://www.jpcert.or.jp/at/2026/at260037.html" target="_blank" rel="noopener">Exchange Server的漏洞警示，JPCERT/CC</a></li><li><a href="https://www.jpcert.or.jp/at/2026/at260033.html" target="_blank" rel="noopener">PHP的漏洞警示，JPCERT/CC</a></li><li><a href="https://www.ic3.gov/PSA/2026/PSA261205" target="_blank" rel="noopener">自動化攻擊工具的提醒（I-120526-PSA），FBI網路犯罪申訴中心（IC3），2026年12月5日</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748" target="_blank" rel="noopener">CVE-2026-142748 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105519" target="_blank" rel="noopener">CVE-2026-105519 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145693" target="_blank" rel="noopener">CVE-2026-145693 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123890" target="_blank" rel="noopener">CVE-2026-123890 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123903" target="_blank" rel="noopener">CVE-2026-123903 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149565" target="_blank" rel="noopener">CVE-2026-149565 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97229" target="_blank" rel="noopener">CVE-2026-97229 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-109618" target="_blank" rel="noopener">CVE-2026-109618 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-109619" target="_blank" rel="noopener">CVE-2026-109619 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-10441" target="_blank" rel="noopener">CVE-2024-10441 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120382" target="_blank" rel="noopener">CVE-2026-120382 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-119977" target="_blank" rel="noopener">CVE-2026-119977 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-132165" target="_blank" rel="noopener">CVE-2026-132165 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136716" target="_blank" rel="noopener">CVE-2026-136716 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154269" target="_blank" rel="noopener">CVE-2026-154269 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-19868" target="_blank" rel="noopener">CVE-2026-19868 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-102764" target="_blank" rel="noopener">CVE-2026-102764 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-104935" target="_blank" rel="noopener">CVE-2026-104935 漏洞紀錄，NVD</a></li></ul>
+            <p>數位產業署和資安署的資料，依數位發展部的政府網站資料開放宣告使用。資安院和JPCERT/CC的資料為引用，文件名和網址列在上面。FBI和IC3的資料可以散布和複製，不代表FBI為本刊背書。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。</p><p>Contains public sector information licensed under the Open Government Licence v3.0.（英國NCSC）</p><p>漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.</p><p>CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE&#x27;s copyright designation and this license in any such copy.</p>
+        </section>
 
         <footer>
             <p>

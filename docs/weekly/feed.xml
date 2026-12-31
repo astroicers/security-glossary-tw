@@ -6,7 +6,7 @@
     <description>台灣資安週報，每週更新最新資安威脅、漏洞與新聞</description>
     <language>zh-TW</language>
     <atom:link href="https://glossary.astroicers.link/weekly/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 31 Dec 2026 11:44:22 +0800</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 11:45:50 +0800</lastBuildDate>
     <generator>security-weekly-mcp RSS Generator</generator>
     <item>
       <title>資安週報 2026/12/21 - 2026/12/27</title>
@@ -29,44 +29,42 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-42-51</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：嚴重
-本期收錄 12 則事件、10 個漏洞
+本期收錄 11 則事件、10 個漏洞
 
 重點新聞：
-• 91APP訂單資料庫遭入侵，最多波及1,329個品牌、約480萬名消費者
-• 微軟IIS重大漏洞NemesIIS公開後遭大量利用，12月10日再緊急修補第二個漏洞
-• 網路開店平台Cyberbiz資料庫遭未授權存取，至少13家上市櫃與興櫃公司發公告
+• 91APP的資料庫遭攻擊，四家店家公告可能受影響
+• 微軟IIS的漏洞NemesIIS隔天就遭利用，兩個更新都要裝，還要重新開機
+• 開店平台CYBERBIZ的資料庫遭異常存取，多家店家陸續公告
 
-相關術語：CVSS, CVE, SSL</description>
+相關術語：CVE</description>
     </item>
     <item>
       <title>資安週報 2026/10/05 - 2026/10/11</title>
       <link>https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-41.html</link>
       <guid isPermaLink="false">SEC-WEEKLY-2026-41</guid>
       <pubDate>Mon, 12 Oct 2026 00:00:00 +0800</pubDate>
-      <description>威脅等級：嚴重
-本期收錄 7 則事件、3 個漏洞
+      <description>威脅等級：高
+本期收錄 5 則事件、2 個漏洞
 
 重點新聞：
-• 104人力銀行約12萬筆履歷遭未授權讀取，勞動部依個資法啟動行政監督（10/6）
-• 美FBI查封中國永信至誠駭客工具FishHub與MicroScan，台灣20所大學確認遭Flax Typhoon滲...
-• IDCF Cloud日本勒索軟體攻擊，495家企業及地方政府服務中斷，部分資料恐難復原（10/7）
-
-相關術語：IoC, KEV, Integrity, CVSS, Beacon</description>
+• 104人力銀行約12萬筆履歷資料，遭未經授權讀取
+• 杏一接到客人反映疑似個資外洩，平台由委外廠商管理
+• JPCERT/CC：日本多家機構個資外洩，App背後的資料介面是入口之一</description>
     </item>
     <item>
       <title>資安週報 2026/09/28 - 2026/10/04</title>
       <link>https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-40.html</link>
       <guid isPermaLink="false">SEC-WEEKLY-2026-40</guid>
       <pubDate>Mon, 05 Oct 2026 00:00:00 +0800</pubDate>
-      <description>威脅等級：高
-本期收錄 7 則事件、5 個漏洞
+      <description>威脅等級：嚴重
+本期收錄 5 則事件、6 個漏洞
 
 重點新聞：
-• Fortinet FortiMail CVE-2026-104286（CVSS 9.8）零時差漏洞積極利用：未驗證...
-• Red Heron 疑似中國 APT 組織利用 Gitea CVE-2026-60004（CVSS 9.8）入侵台...
-• Citrix NetScaler ADC/Gateway CVE-2026-88779（CVSS 8.7）SAML...
+• 神腦的伺服器遭自動化攻擊，部分訂單資料被取走
+• 鈊象遭入侵，一週後說部分玩家的姓名、電話和信箱外洩
+• 安心食品：消費者收到第三方來信，對方似乎有他們的資料
 
-相關術語：IoC, HTTPS, CWE, Path Traversal, KEV</description>
+相關術語：CVE</description>
     </item>
     <item>
       <title>資安週報 2026/09/21 - 2026/09/27</title>
@@ -74,29 +72,27 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-39</guid>
       <pubDate>Mon, 28 Sep 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：嚴重
-本期收錄 7 則事件、7 個漏洞
+本期收錄 5 則事件、9 個漏洞
 
 重點新聞：
-• Citrix NetScaler ADC/Gateway 雙零日（CVE-2026-88771 / CVE-202...
-• 中國 APT 組織 Red Heron 利用 Gitea CVE-2026-60004（CVSS 9.8）發動多國...
-• 中國語系駭客利用 Zyxel GS1900 CVE-2026-7273 竊取 996 台網路交換器設定資料，台灣受...
+• 柏文委外的對外系統遭自動化攻擊，部分員工和會員個資被取走
+• 遠端連線設備NetScaler又有兩個漏洞已遭利用，不用登入就可能執行程式
+• Zyxel GS1900交換器的漏洞已遭利用，後來又有兩個新漏洞
 
-相關術語：KEV, Malware, CVSS, CVE, Rootkit</description>
+相關術語：CVE</description>
     </item>
     <item>
       <title>資安週報 2026/09/14 - 2026/09/20</title>
       <link>https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-38.html</link>
       <guid isPermaLink="false">SEC-WEEKLY-2026-38</guid>
       <pubDate>Mon, 21 Sep 2026 00:00:00 +0800</pubDate>
-      <description>威脅等級：嚴重
-本期收錄 6 則事件、7 個漏洞
+      <description>威脅等級：高
+本期收錄 5 則事件、3 個漏洞
 
 重點新聞：
-• FortiBleed 後續：96 家台灣企業網域存取權流入地下市場，含 33 家上市公司，駭客開放「賣門票」，資安...
-• 中國 APT UAT-7237 入侵台灣虛擬主機業者：長期潛伏竊取 VPN 憑證，部署 SoundBill 後門關...
-• Cisco Secure Email Gateway CVE-2026-76461（CVSS 9.8）：惡意郵件觸...
-
-相關術語：Cybersecurity, VPN, APT, Cobalt Strike, Loader</description>
+• 崴寶系統遭加密，處理費用約100萬元，工廠生產沒有受影響
+• 假冒老闆用LINE要求匯款，一家基金會的員工匯出350萬元
+• 友訊網站被人用很多組密碼大量嘗試登入</description>
     </item>
     <item>
       <title>資安週報 2026/09/07 - 2026/09/13</title>
@@ -104,14 +100,14 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-37</guid>
       <pubDate>Mon, 14 Sep 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：嚴重
-本期收錄 8 則事件、8 個漏洞
+本期收錄 5 則事件、9 個漏洞
 
 重點新聞：
-• Microsoft 9 月 Patch Tuesday 史上最大規模（973 CVE，2 個零時差）：Window...
-• Cisco Secure Firewall Management Center CVE-2026-20079（CV...
-• 中科院採購網遭境外 IP 破解：委外廠商植入隱蔽排程介面，觸發大量過期採購通知，國防部長顧立雄要求徹底究責
+• 富爾特的子公司格帝遭勒索軟體攻擊
+• 台灣大車隊的子公司遭攻擊，客戶資料有沒有外流還在查
+• 路由器MikroTik有兩個漏洞已遭利用，不用登入就可能取得權限
 
-相關術語：KEV, CVSS, Privilege Escalation, CVE, Webshell</description>
+相關術語：CVE</description>
     </item>
     <item>
       <title>資安週報 2026/08/31 - 2026/09/06</title>
@@ -119,14 +115,14 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-36</guid>
       <pubDate>Mon, 07 Sep 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：高
-本期收錄 7 則事件、6 個漏洞
+本期收錄 5 則事件、6 個漏洞
 
 重點新聞：
-• 台灣 AI 雲端平台 Zeabur 環境變數外洩：OpenAI、Anthropic、AWS 等多類 API 金鑰恐...
-• 中國駭客 APT24 持續對台灣廣告供應鏈發動攻擊：新聞與小說網站植入 BadAudio 惡意程式碼，8 萬次點擊...
-• PaperCut NG/MF 零日漏洞鏈 CVE-2026-82078 + CVE-2026-81578 積極利用...
+• 創新服務遭勒索軟體攻擊，ERP等系統無法運作
+• FBI：在正牌登入頁按下「允許」，也可能把信箱交給駭客
+• 遠端連線設備SonicWall SMA1000有兩個漏洞，已遭利用
 
-相關術語：SSL, Malware, KEV, CVE, RCE</description>
+相關術語：CVE</description>
     </item>
     <item>
       <title>資安週報 2026/08/24 - 2026/08/30</title>
@@ -134,14 +130,14 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-35</guid>
       <pubDate>Mon, 31 Aug 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：高
-本期收錄 7 則事件、6 個漏洞
+本期收錄 5 則事件、4 個漏洞
 
 重點新聞：
-• APT24 再度入侵台灣廣告供應鏈，新聞網站太報與小說狂人遭植入 BadAudio，約 8 萬次點擊中 76% 受...
-• 貿聯-KY 8/21 偵測系統遭網路入侵、8/24 公告後股價跌停，延遲揭露引發市場透明度質疑
-• 中國 UNC5174 以 SNOWLIGHT 下載器利用 Oracle CVE-2026-21962（CVSS 1...
+• 貿聯偵測到資安事件，隔離系統並請外部專家調查
+• 偉訓和富驊同一天公告資安事件，都說目前評估沒有資料外洩
+• 列印管理系統PaperCut有兩個漏洞，外人可能改設定、執行程式，已遭利用
 
-相關術語：Beacon, Cobalt Strike, CVE, PoC, KEV</description>
+相關術語：CVE</description>
     </item>
     <item>
       <title>資安週報 2026/08/17 - 2026/08/23</title>
@@ -149,29 +145,29 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-34</guid>
       <pubDate>Mon, 24 Aug 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：嚴重
-本期收錄 8 則事件、5 個漏洞
+本期收錄 5 則事件、7 個漏洞
 
 重點新聞：
-• 中國APT以 VMware vCenter CVE-2026-59310 部署 Babuk 衍生勒索軟體於 ESX...
-• CISA KEV 8/18 一次新增 4 個高危漏洞（CVE-2026-33824、CVE-2026-55040、...
-• Azure 憑證竊取大規模波及麥當勞（170 萬筆）、沃達豐、TCS 等逾 9 家 Fortune 500 企業：...
+• 591網站的登入機制有弱點，外人繞過檢查登入
+• 兩家電商沒保護好個資，公司和代表人各被罰75萬元、100萬元
+• VMware vCenter的漏洞不用登入就能執行程式，已有勒索軟體使用
 
-相關術語：CVE, APT, Hacker, KEV, CVSS</description>
+相關術語：CVE</description>
     </item>
     <item>
       <title>資安週報 2026/08/10 - 2026/08/16</title>
       <link>https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-33.html</link>
       <guid isPermaLink="false">SEC-WEEKLY-2026-33</guid>
       <pubDate>Mon, 17 Aug 2026 00:00:00 +0800</pubDate>
-      <description>威脅等級：嚴重
-本期收錄 8 則事件、7 個漏洞
+      <description>威脅等級：高
+本期收錄 5 則事件、3 個漏洞
 
 重點新聞：
-• 中國駭客以 AI 代理自主攻擊台灣政府：85 個帳戶遭入侵、21 套系統被探查，核安會及七家能源公司受害，數位發展...
-• VMware vCenter CVE-2026-59310（CVSS 9.8）揭露五天遭 APT 積極利用：反向 ...
-• Cisco 防火牆 SSL VPN CVE-2026-20349（CVSS 8.6）遭積極利用，CISA KEV ...
+• 久裕遭攻擊，隔天復原中的系統又被打一次
+• 資安署：境外駭客用AI代理攻擊政府機關，備援和測試系統成了跳板
+• 報表工具Metabase不用登入就能取得管理權限，修補前已有人利用
 
-相關術語：APT, C2, CVSS, CVE, VPN</description>
+相關術語：CVE</description>
     </item>
     <item>
       <title>資安週報 2026/08/03 - 2026/08/09</title>
