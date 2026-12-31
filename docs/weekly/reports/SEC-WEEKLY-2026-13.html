@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Citrix NetScaler CVE-2026-3055：CVSS 9.3 記憶體洩漏漏洞遭…｜資安週報 2026/03/23 - 03/29</title>
-    <meta name="description" content="本期重點：Citrix NetScaler CVE-2026-3055：CVSS 9.3 記憶體洩漏漏洞遭…；Checkmarx 供應鏈攻擊：GitHub 儲存庫遭入侵，資料現身暗網。">
+    <title>融程電放在第三方雲端平台的資料被取走，並收到威脅訊息｜資安週報 2026/03/23 - 03/29</title>
+    <meta name="description" content="本期重點：融程電放在第三方雲端平台的資料被取走，並收到威脅訊息；甜點加盟「全部幫你準備好」，16人損失超過1,000萬元；資安署：公司要用AI代理OpenClaw，先做五件事。">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="資安週報">
     <meta property="og:locale" content="zh_TW">
-    <meta property="og:title" content="Citrix NetScaler CVE-2026-3055：CVSS 9.3 記憶體洩漏漏洞遭…｜資安週報 2026/03/23 - 03/29">
-    <meta property="og:description" content="本期重點：Citrix NetScaler CVE-2026-3055：CVSS 9.3 記憶體洩漏漏洞遭…；Checkmarx 供應鏈攻擊：GitHub 儲存庫遭入侵，資料現身暗網。">
+    <meta property="og:title" content="融程電放在第三方雲端平台的資料被取走，並收到威脅訊息｜資安週報 2026/03/23 - 03/29">
+    <meta property="og:description" content="本期重點：融程電放在第三方雲端平台的資料被取走，並收到威脅訊息；甜點加盟「全部幫你準備好」，16人損失超過1,000萬元；資安署：公司要用AI代理OpenClaw，先做五件事。">
     <meta property="og:url" content="https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-13.html">
     <meta property="og:image" content="https://glossary.astroicers.link/assets/og-weekly.png">
     <meta property="og:image:width" content="1200">
@@ -131,6 +131,11 @@
         }
         footer { margin-top: 3rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; }
         footer a { color: var(--primary); text-decoration: none; }
+        .viewpoint { margin-top: 0.75rem; padding-left: 0.75rem; border-left: 3px solid var(--primary); }
+        .viewpoint-note { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem; }
+        .sources-section { font-size: 0.875rem; }
+        .sources-section li { margin-left: 1.25rem; }
+        .sources-section p { color: var(--text-muted); margin-top: 0.5rem; }
     </style>
 </head>
 <body>
@@ -139,7 +144,7 @@
 
         <header>
             <h1>資安週報 2026/03/23 - 2026/03/29</h1>
-            <p class="meta">報告編號：SEC-WEEKLY-2026-13 · 發布日期：2026-03-29</p>
+            <p class="meta">報告編號：SEC-WEEKLY-2026-13 · 發布日期：2026-03-30</p>
         </header>
 
         <div class="summary-grid">
@@ -148,201 +153,113 @@
                 <div class="label">威脅等級</div>
             </div>
             <div class="summary-card">
-                <div class="value">10</div>
+                <div class="value">5</div>
                 <div class="label">資安事件</div>
             </div>
             <div class="summary-card">
-                <div class="value">4</div>
+                <div class="value">3</div>
                 <div class="label">漏洞數量</div>
             </div>
         </div>
 
         <section>
+            <h2>本期總覽</h2>
+            <p>本週南六公告遭勒索軟體攻擊，融程電則是放在第三方雲端平台的資料被拿走。刑事局偵辦一起甜點加盟詐騙，16人損失超過1,000萬元。中小企業先做兩件事：列出公司資料放在哪些雲端平台、誰有帳號；想加盟的人，匯款前先查公司登記和收款帳戶。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）</p>
+        </section>
+
+        <section>
             <h2>行動建議</h2>
             <div class="actions">
                 <ul>
-                    <li>🔴 立即修補 Citrix NetScaler CVE-2026-3055，受影響版本升級至 14.1-66.59+ 或 13.1-62.23+</li>
-<li>🔴 iOS 設備立即更新至最新版本，修補 DarkSword 等 APT 利用的無文件攻擊漏洞</li>
-<li>🔴 台灣企業強化電子郵件過濾，防範 Swan Vector 偽造履歷/財務文件的魚叉式釣魚</li>
-<li>🔴 稽核所有使用 Checkmarx 或 Trivy 的 CI/CD 流水線，驗證套件完整性</li>
-<li>🟡 審查遠端工作者身份驗證，特別是自由工作者合約，防範北韓 IT 工作者滲透</li>
-<li>🟡 雲端環境稽核時區與語言設定，避免成為 CanisterWorm 資料清除攻擊目標</li>
+                    <li>🔴 列出公司用的雲端平台、內容和管理員，全部打開兩步驟驗證。</li>
+<li>🔴 請網站和App的開發廠商確認，3月19日到20日有沒有用過Trivy，有的話更換金鑰。</li>
+<li>🔴 自己架Langflow：更新並擋掉外部連線。使用F5 BIG-IP的，請維護廠商確認版本。</li>
+<li>🟡 請維護廠商把能控制所有電腦的帳號拆開。</li>
+<li>🟡 加盟或投資前，先查商工登記，加盟金不匯到個人帳戶。</li>
 
                 </ul>
             </div>
         </section>
 
         <section>
-            <h2>資安新聞 (10)</h2>
+            <h2>資安新聞 (5)</h2>
+            <p class="viewpoint-note">每則先寫公告和紀錄裡查得到的事實。標明「我們的觀點」的段落，是坤安科技根據這些事實做的判斷和建議。</p>
             
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/03/citrix-netscaler-under-active-recon-for.html" target="_blank" rel="noopener">Citrix NetScaler CVE-2026-3055（CitrixBleed 3）：CVSS 9.3 記憶體洩漏漏洞遭積極偵察</a></h3>
-            <p class="event-meta">The Hacker News · 2026-03-27</p>
-            <p>Citrix NetScaler ADC/Gateway <a href="https://glossary.astroicers.link/glossary/saml" class="term-link" title="SAML 身分驗證協定">SAML</a> IdP 路徑存在越界讀取漏洞（<a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2026-3055，<a href="https://glossary.astroicers.link/glossary/cvss" class="term-link" title="通用漏洞評分系統">CVSS</a> 9.3），攻擊者自 3 月 27 日起從已知威脅行為者 IP 發動偵察，探測 /cgi/GetAuthMethods 端點列舉驗證流程。CISA 於 3 月 30 日列入 <a href="https://glossary.astroicers.link/glossary/kev" class="term-link" title="已知遭利用漏洞清單">KEV</a>，聯邦機構須於 4 月 2 日前修補。</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/e1a1b03e-6b5a-4bca-8388-4051e36724ab/" target="_blank" rel="noopener">融程電放在第三方雲端平台的資料被取走，並收到威脅訊息</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-03-25</p>
+            <p>資安院第38期資安週報整理的公司公告中，融程電在3月25日說，第三方雲端平台上的資料遭取走，公司收到威脅訊息，部分資料外流，但不是核心系統，也不影響客戶隱私。南六在3月29日說遭勒索軟體攻擊，系統正在恢復；特力在3月23日說一家海外子公司遭攻擊，已經隔離。整理的內容沒有寫資料怎麼被取走。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>資料放在雲端，安全是兩邊一起負責：平台顧機房，帳號和分享設定要自己顧。我們建議列一張表：用了哪些雲端平台、裡面放什麼、誰有管理權限、有沒有開兩步驟驗證。用不到的舊專案匯出後刪掉。收到威脅訊息時不要回覆，先截圖，找資安公司和警方。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.cm-alliance.com/cybersecurity-blog/biggest-cyber-attacks-data-breaches-ransomware-attacks-of-march-2026" target="_blank" rel="noopener">Checkmarx 供應鏈攻擊：GitHub 儲存庫遭入侵，資料現身暗網</a></h3>
-            <p class="event-meta">CM Alliance · 2026-03-23</p>
-            <p>3 月 23 日 Checkmarx（代碼安全掃描工具商）GitHub 儲存庫遭入侵，攻擊者將公司相關資料發布至暗網。Checkmarx 表示客戶生產環境與 GitHub 儲存庫分離，無客戶資料儲存於該儲存庫。</p>
+            <h3><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1885&amp;serno=cae847ba-347e-45ee-9450-38ca41006823" target="_blank" rel="noopener">甜點加盟「全部幫你準備好」，16人損失超過1,000萬元</a></h3>
+            <p class="event-meta">內政部警政署刑事警察局 · 2026-03-27</p>
+            <p>刑事局在3月27日說明，有人刊登芋圓甜點的加盟廣告，標榜全程協助，16人付了加盟金或入股，有人還去貸款，損失超過1,000萬元。刑事局列出四個警訊：保證穩定獲利或很快回本、公司規模和說法不符、看不到中央廚房和供應商、加盟金匯到個人帳戶。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>加盟詐騙看起來像一般生意，不容易察覺。我們建議匯款前做三件事：到經濟部商工登記查公司成立多久、資本額多少；自己找三家現有的加盟店，不要去總部安排的那幾家；加盟金只匯到公司名義的帳戶。對方說「今天簽才有優惠」，就當成不簽的理由。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://strobes.co/blog/worst-data-breaches-of-march-2026/" target="_blank" rel="noopener">CanisterWorm 資料清除蠕蟲：針對伊朗時區系統發動攻擊</a></h3>
-            <p class="event-meta">Strobes · 2026-03-23</p>
-            <p>具財務動機的威脅組織在 3 月 23 日釋出蠕蟲病毒，透過設定不當的雲端服務傳播，並針對使用伊朗時區或以波斯語為預設語言的系統執行資料清除。此為 Trivy 供應鏈攻擊中植入的 CanisterWorm 擴散行動。</p>
+            <h3><a href="https://moda.gov.tw/ACS/press/news/press/19294" target="_blank" rel="noopener">資安署：公司要用AI代理OpenClaw，先做五件事</a></h3>
+            <p class="event-meta">數位發展部資通安全署 · 2026-03-25</p>
+            <p>資安署在3月25日提醒，導入OpenClaw這類AI代理（會自己操作電腦和帳號的AI程式）有三種風險：網頁裡藏著惡意指令、外掛技能含惡意程式、用久了忘記安全規則。建議五件事：和其他系統隔離、外部帳號給最小權限、重要動作由人核准、自己讀過外掛內容、把安全規則寫進長期記憶。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>AI代理做的事，會用你的帳號、以你的名義發生。我們建議第一次試用時，給它一個新的信箱和一台沒有客戶資料的電腦，付款、刪除和寄信都設成要人按確認。先用一個月，看它做了哪些事，再決定要不要給更多權限。不要用老闆自己的帳號去試。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.cm-alliance.com/cybersecurity-blog/biggest-cyber-attacks-data-breaches-ransomware-attacks-of-march-2026" target="_blank" rel="noopener">University of Hawaii 研究系統遭勒索軟體攻擊，個人資料外洩</a></h3>
-            <p class="event-meta">CM Alliance · 2026-03-24</p>
-            <p>夏威夷大學確認研究系統遭勒索軟體攻擊，造成個人資訊外洩。夏威夷大學癌症中心資料外洩事件波及超過 120 萬人。</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/e1a1b03e-6b5a-4bca-8388-4051e36724ab/" target="_blank" rel="noopener">資安院：廠商的工具用一組帳號，就能控制很多系統</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-03-29</p>
+            <p>資安院第38期資安週報（涵蓋3月23日到29日）提到，監控系統對一支程式發出警示，查出來是維護廠商自己的工具，用一組帳號就能同時控制很多系統。這次不是攻擊，但這組密碼外流的話，全部系統都會被打開。資安院建議縮小每組帳號的權限，遠端連線事先核准。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>一把鑰匙開所有的門，對廠商方便，對小偷更方便。我們建議問廠商：你們有沒有一組帳號可以進到我們所有的電腦？有的話，請他拆開，至少把會計和備份主機分出來用另一組。這組帳號的登入紀錄，也請廠商每個月寄給你看一次。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://blog.trendmicro.com.tw/?p=88603" target="_blank" rel="noopener">Swan Vector APT 持續針對台灣：假冒履歷與財務文件植入 HoldingHands RAT</a></h3>
-            <p class="event-meta">Trend Micro Blog · 2026-03-25</p>
-            <p><a href="https://glossary.astroicers.link/glossary/apt" class="term-link" title="進階持續性威脅">APT</a> 行動「Swan Vector」持續針對台灣目標，透過偽造履歷表與財務文件實施魚叉式釣魚，植入 HoldingHands <a href="https://glossary.astroicers.link/glossary/rat" class="term-link" title="遠端存取木馬">RAT</a> 與 GhOstCringe <a href="https://glossary.astroicers.link/glossary/malware" class="term-link" title="惡意程式">惡意程式</a>，針對企業與政府機構。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://blog.trendmicro.com.tw/?p=88603" target="_blank" rel="noopener">中國 Silver Fox 以稅務名義在台灣散布 Winos 4.0 惡意程式</a></h3>
-            <p class="event-meta">Trend Micro Blog · 2026-03-25</p>
-            <p>中國駭客組織 Silver Fox 偽裝成稅務機關與電子發票服務，在台灣散布 Winos 4.0 惡意程式，針對中小企業與個人用戶。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.twcert.org.tw/tw/lp-104-1.html" target="_blank" rel="noopener">Apple 修補 DarkSword iOS APT 漏洞：無文件攻擊工具遭封堵</a></h3>
-            <p class="event-meta">TWCERT/CC · 2026-03-25</p>
-            <p>Apple 釋出安全更新修補 Coruna 與 DarkSword <a href="https://glossary.astroicers.link/glossary/vulnerability" class="term-link" title="漏洞">漏洞</a>（涵蓋 iOS 15-18），DarkSword 為針對 iOS 的瀏覽器端無文件 APT 攻擊工具，可在未越獄設備上實現遠端程式碼執行、核心權限提升與敏感資料批量提取。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.cm-alliance.com/cybersecurity-blog/biggest-cyber-attacks-data-breaches-ransomware-attacks-of-march-2026" target="_blank" rel="noopener">Catalyst RCM 醫療計費平台遭攻擊，醫療供應鏈資料安全告急</a></h3>
-            <p class="event-meta">CM Alliance · 2026-03-26</p>
-            <p>醫療計費與收入週期管理平台 Catalyst RCM 遭入侵，由於服務數十家醫療機構，單一事件引發供應鏈效應，多家醫院與診所客戶資料面臨外洩風險。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://blog.trendmicro.com.tw/?p=88603" target="_blank" rel="noopener">北韓遠端 IT 工作者滲透全球企業，FBI 追繳 90 萬美元加密貨幣</a></h3>
-            <p class="event-meta">Trend Micro Blog · 2026-03-24</p>
-            <p>FBI 確認北韓遠端 IT 工作者持續滲透全球企業，偽裝成合法自由工作者並將薪資匯往北韓政府，FBI 追繳 90 萬美元相關加密貨幣。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.cm-alliance.com/cybersecurity-blog/biggest-cyber-attacks-data-breaches-ransomware-attacks-of-march-2026" target="_blank" rel="noopener">Michelin 遭網路攻擊，製造商面臨供應鏈中斷風險</a></h3>
-            <p class="event-meta">CM Alliance · 2026-03-27</p>
-            <p>全球輪胎製造商 Michelin 確認遭網路攻擊，攻擊者針對製造業關鍵供應鏈系統，顯示製造業持續成為勒索與資料竊取高價值目標。</p>
+            <h3><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1887&amp;serno=089307ed-62d0-4368-997c-d8bb55862e62" target="_blank" rel="noopener">「杜拜巧克力」假賣家，用假賣場連結騙轉帳</a></h3>
+            <p class="event-meta">內政部警政署刑事警察局 · 2026-03-24</p>
+            <p>刑事局在3月24日提醒，有人在Threads假裝賣熱門甜點，再傳假的賣貨便或好賣家連結，要求「帳戶驗證」。三週內有9人受害，一人原本只要買260元的商品，另一人損失超過60萬元。刑事局提醒，轉帳時要看清楚收款人的名稱。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>熱門商品缺貨時，客人什麼連結都願意點。我們建議真的有賣這類商品的店家，在貼文裡直接寫：只在哪個賣場賣、不會私訊給連結、不需要驗證帳戶。發現有人盜用你的照片賣，截圖後到平台檢舉，並發一則貼文提醒客人，可以少很多客訴。</p>
         </div>
         
         </section>
 
         <section>
-            <h2>漏洞追蹤 (4)</h2>
+            <h2>漏洞追蹤 (3)</h2>
             <table>
                 <thead>
                     <tr><th>CVE ID</th><th>描述</th><th>嚴重性</th><th>CVSS</th></tr>
                 </thead>
                 <tbody>
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-3055" target="_blank">CVE-2026-3055</a></td>
-            <td>Citrix NetScaler ADC/Gateway SAML IdP <a href="https://glossary.astroicers.link/glossary/out_of_bounds_read" class="term-link" title="越界讀取">越界讀取</a>（CitrixBleed 3）</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-33017" target="_blank">CVE-2026-33017</a></td>
+            <td>AI流程工具Langflow不用登入就能被執行程式，已遭利用，請更新到1.13.2或更新的版本</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
             <td>9.3</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20963" target="_blank">CVE-2026-20963</a></td>
-            <td>Microsoft SharePoint 反序列化 <a href="https://glossary.astroicers.link/glossary/rce" class="term-link" title="遠端程式碼執行">RCE</a>（持續被利用）</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.8</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-53521" target="_blank">CVE-2025-53521</a></td>
+            <td>遠端連線設備F5 BIG-IP的APM功能可被外人執行程式，已遭利用，請向原廠確認現在的修正版</td>
+            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
+            <td>9.3</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-3909" target="_blank">CVE-2026-3909</a></td>
-            <td>Google Chrome Skia <a href="https://glossary.astroicers.link/glossary/out_of_bounds_write" class="term-link" title="越界寫入">越界寫入</a>（持續利用）</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-22719" target="_blank">CVE-2026-22719</a></td>
-            <td>VMware Aria Operations <a href="https://glossary.astroicers.link/glossary/command_injection" class="term-link" title="命令注入">命令注入</a>（修補截止日週末）</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.1</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-33634" target="_blank">CVE-2026-33634</a></td>
+            <td>開發工具Trivy的官方版本曾被放進偷密碼的程式，用過的請把相關金鑰全部換掉</td>
+            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
+            <td>9.4</td>
         </tr>
         </tbody>
             </table>
         </section>
 
         
-        <section class="terms-section">
-            <h2>📚 本期術語 (12)</h2>
-            <div class="terms-grid">
-                
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/kev" target="_blank">KEV</a></h3>
-                <p class="term-zh">已知遭利用漏洞清單</p>
-                <p class="term-def">CISA 維護的已確認遭實際利用的漏洞清單</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cvss" target="_blank">CVSS</a></h3>
-                <p class="term-zh">通用漏洞評分系統</p>
-                <p class="term-def">評估漏洞嚴重程度的標準化計分系統</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cve" target="_blank">CVE</a></h3>
-                <p class="term-zh">通用漏洞揭露</p>
-                <p class="term-def">公開已知漏洞的統一編號系統</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/saml" target="_blank">SAML</a></h3>
-                <p class="term-zh">SAML 身分驗證協定</p>
-                <p class="term-def">企業單一登入的身分驗證標準</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/malware" target="_blank">Malware</a></h3>
-                <p class="term-zh">惡意程式</p>
-                <p class="term-def">設計用來損害系統或竊取資料的軟體總稱</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/rat" target="_blank">RAT</a></h3>
-                <p class="term-zh">遠端存取木馬</p>
-                <p class="term-def">允許攻擊者遠端控制受感染系統的惡意程式</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/apt" target="_blank">APT</a></h3>
-                <p class="term-zh">進階持續性威脅</p>
-                <p class="term-def">國家級駭客組織發動的長期網路攻擊</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/vulnerability" target="_blank">Vulnerability</a></h3>
-                <p class="term-zh">漏洞</p>
-                <p class="term-def">系統或軟體中可被利用的安全弱點</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/out_of_bounds_read" target="_blank">Out-of-Bounds Read</a></h3>
-                <p class="term-zh">越界讀取</p>
-                <p class="term-def">程式讀取超出緩衝區邊界的記憶體資料</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/rce" target="_blank">RCE</a></h3>
-                <p class="term-zh">遠端程式碼執行</p>
-                <p class="term-def">攻擊者可遠端在目標系統執行任意程式碼的漏洞</p>
-            </div>
-            
-            </div>
+
+        <section class="sources-section">
+            <h2>資料來源</h2>
+            <ul><li><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/e1a1b03e-6b5a-4bca-8388-4051e36724ab/" target="_blank" rel="noopener">資安週報第38期，國家資通安全研究院，115年4月2日</a></li><li><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1885&amp;serno=cae847ba-347e-45ee-9450-38ca41006823" target="_blank" rel="noopener">偵辦加盟投資詐欺案，內政部警政署刑事警察局，115年3月27日</a></li><li><a href="https://moda.gov.tw/ACS/press/news/press/19294" target="_blank" rel="noopener">導入OpenClaw應落實五項資安防護，數位發展部資通安全署，115年3月25日</a></li><li><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1887&amp;serno=089307ed-62d0-4368-997c-d8bb55862e62" target="_blank" rel="noopener">「杜拜巧克力」成詐騙陷阱，內政部警政署刑事警察局，115年3月24日</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-33017" target="_blank" rel="noopener">CVE-2026-33017 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-9198" target="_blank" rel="noopener">CVE-2026-9198 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-53521" target="_blank" rel="noopener">CVE-2025-53521 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-94127" target="_blank" rel="noopener">CVE-2026-94127 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145717" target="_blank" rel="noopener">CVE-2026-145717 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-33634" target="_blank" rel="noopener">CVE-2026-33634 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-41225" target="_blank" rel="noopener">CVE-2026-41225 漏洞紀錄，NVD</a></li></ul>
+            <p>數位發展部、資安署和數位產業署的資料，依數位發展部的政府網站資料開放宣告使用。刑事警察局的資料，依該局的政府網站資料開放宣告使用。資安院的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。</p><p>漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.</p><p>CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE&#x27;s copyright designation and this license in any such copy.</p>
         </section>
-        
 
         <footer>
             <p>

@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cisco SD-WAN零日漏洞遭威脅行為者長期利用｜資安週報 2026/02/24 - 03/02</title>
-    <meta name="description" content="本期重點：Cisco SD-WAN零日漏洞遭威脅行為者長期利用；Google Chrome零日漏洞遭野外利用；RoundCube郵件系統多個漏洞遭活躍利用。">
+    <title>酷澎20萬名台灣用戶個資外洩，離職員工用了沒換的備援金鑰｜資安週報 2026/02/23 - 03/01</title>
+    <meta name="description" content="本期重點：酷澎20萬名台灣用戶個資外洩，離職員工用了沒換的備援金鑰；自來水和ETC的假繳費簡訊，警方查獲24人；假銀行信說「帳戶在多個裝置登入」，年假期間18人被騙近80萬元。">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="資安週報">
     <meta property="og:locale" content="zh_TW">
-    <meta property="og:title" content="Cisco SD-WAN零日漏洞遭威脅行為者長期利用｜資安週報 2026/02/24 - 03/02">
-    <meta property="og:description" content="本期重點：Cisco SD-WAN零日漏洞遭威脅行為者長期利用；Google Chrome零日漏洞遭野外利用；RoundCube郵件系統多個漏洞遭活躍利用。">
+    <meta property="og:title" content="酷澎20萬名台灣用戶個資外洩，離職員工用了沒換的備援金鑰｜資安週報 2026/02/23 - 03/01">
+    <meta property="og:description" content="本期重點：酷澎20萬名台灣用戶個資外洩，離職員工用了沒換的備援金鑰；自來水和ETC的假繳費簡訊，警方查獲24人；假銀行信說「帳戶在多個裝置登入」，年假期間18人被騙近80萬元。">
     <meta property="og:url" content="https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-09.html">
     <meta property="og:image" content="https://glossary.astroicers.link/assets/og-weekly.png">
     <meta property="og:image:width" content="1200">
@@ -131,6 +131,11 @@
         }
         footer { margin-top: 3rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; }
         footer a { color: var(--primary); text-decoration: none; }
+        .viewpoint { margin-top: 0.75rem; padding-left: 0.75rem; border-left: 3px solid var(--primary); }
+        .viewpoint-note { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem; }
+        .sources-section { font-size: 0.875rem; }
+        .sources-section li { margin-left: 1.25rem; }
+        .sources-section p { color: var(--text-muted); margin-top: 0.5rem; }
     </style>
 </head>
 <body>
@@ -138,7 +143,7 @@
         <a href="../" class="back-link">&larr; 返回週報列表</a>
 
         <header>
-            <h1>資安週報 2026-02-24 - 2026-03-02</h1>
+            <h1>資安週報 2026/02/23 - 2026/03/01</h1>
             <p class="meta">報告編號：SEC-WEEKLY-2026-09 · 發布日期：2026-03-02</p>
         </header>
 
@@ -148,109 +153,69 @@
                 <div class="label">威脅等級</div>
             </div>
             <div class="summary-card">
-                <div class="value">12</div>
+                <div class="value">4</div>
                 <div class="label">資安事件</div>
             </div>
             <div class="summary-card">
-                <div class="value">8</div>
+                <div class="value">2</div>
                 <div class="label">漏洞數量</div>
             </div>
         </div>
 
         <section>
+            <h2>本期總覽</h2>
+            <p>本週數位產業署說明，酷澎有204,552名台灣用戶的個資外洩，初步查出是離職員工用沒有換掉的備援金鑰。中小企業先做兩件事：員工離職當天停用帳號，並換掉他知道的共用密碼；提醒客人和員工，收到「解除分期付款」的電話一律掛掉。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）</p>
+        </section>
+
+        <section>
             <h2>行動建議</h2>
             <div class="actions">
                 <ul>
-                    <li>🔴 立即修補Cisco SD-WAN系統的CVE-2026-20127漏洞</li>
-<li>🔴 更新Google Chrome瀏覽器至最新版本</li>
-<li>🔴 檢視並修補RoundCube郵件系統</li>
-<li>🟡 加強對TGR-STA-1030/UNC6619 APT組織的監控</li>
-<li>🟡 審查Oracle E-Business Suite安全配置</li>
-<li>🟢 提升員工對詐騙勒索軟體組織的認知</li>
+                    <li>🔴 做一張離職清單，當天停用帳號，並換掉他知道的共用密碼和金鑰。</li>
+<li>🔴 用Cisco SD-WAN的多據點公司：請電信或維護廠商確認版本。</li>
+<li>🟡 水電、電信和ETC改成自動扣繳，公告公司不會用簡訊連結繳費。</li>
+<li>🟡 會計和網銀用的電腦不要給別人用，也不要裝遊戲。</li>
 
                 </ul>
             </div>
         </section>
 
         <section>
-            <h2>資安新聞 (12)</h2>
+            <h2>資安新聞 (4)</h2>
+            <p class="viewpoint-note">每則先寫公告和紀錄裡查得到的事實。標明「我們的觀點」的段落，是坤安科技根據這些事實做的判斷和建議。</p>
             
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/02/cisco-sd-wan-zero-day-cve-2026-20127.html" target="_blank" rel="noopener">Cisco SD-WAN零日漏洞遭威脅行為者長期利用</a></h3>
-            <p class="event-meta">The Hacker News · 2026-02-25</p>
-            <p><a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2026-20127影響Cisco Catalyst SD-WAN控制器，CVSS評分達滿分10.0，威脅行為者UAT-8616自2023年起持續利用此漏洞獲取管理員權限。CISA發布緊急指令26-03要求聯邦機構立即修補。</p>
+            <h3><a href="https://moda.gov.tw/ADI/news/latest-news/19026" target="_blank" rel="noopener">酷澎20萬名台灣用戶個資外洩，離職員工用了沒換的備援金鑰</a></h3>
+            <p class="event-meta">數位發展部數位產業署 · 2026-02-26</p>
+            <p>數位產業署在2月24日和26日說明，酷澎有204,552名台灣用戶受影響，包括姓名、信箱、電話、地址和部分訂單。初步調查，一名韓國的前員工用備援金鑰偽造登入；台灣和韓國共用同一把金鑰，離職後權限沒有收回，金鑰也沒有定期更換。公司先前三次說，沒有明確證據顯示台灣用戶受影響。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>大公司會漏的事，小公司更容易漏。我們建議做一張離職清單，當天逐項打勾：信箱、雲端硬碟、粉專管理員、網站後台、收款工具、共用的Wi-Fi和保險箱密碼。知道共用密碼的人離職，密碼就要換。對外說明時，還沒查完就寫「還在確認」，不要先說沒有影響。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">Google Chrome零日漏洞遭野外利用</a></h3>
-            <p class="event-meta">CISA KEV Catalog · 2026-02-28</p>
-            <p>CVE-2026-2441為Chrome瀏覽器use-after-free漏洞，CVSS評分8.8，Google確認存在野外利用。攻擊者可透過精心製作的HTML頁面觸發堆積損壞。</p>
+            <h3><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1885&amp;serno=31bf36cd-44bd-402e-8ceb-e4ce985e94dd" target="_blank" rel="noopener">自來水和ETC的假繳費簡訊，警方查獲24人</a></h3>
+            <p class="event-meta">內政部警政署刑事警察局 · 2026-02-25</p>
+            <p>刑事局在2月25日說明，一個集團假冒自來水公司和遠通電收發送簡訊，連到仿冒網站騙取信用卡資料和驗證碼，再把卡片綁到商場的支付App消費。共查獲24人，107人受害，搜索是2024年8月到2025年6月的事。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>公司車的ETC和店面的水費，常常由不同的人繳，誰也不確定繳了沒有，看到「逾期」就會緊張。我們建議把水電、電信和ETC改成自動扣繳，並公告：公司的帳單不會用簡訊連結繳。真的收到催繳，就自己打開官網或App查。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/02/cisa-adds-two-actively-exploited.html" target="_blank" rel="noopener">RoundCube郵件系統多個漏洞遭活躍利用</a></h3>
-            <p class="event-meta">The Hacker News · 2026-02-26</p>
-            <p>CVE-2025-49113（CVSS 9.9）為反序列化漏洞可導致遠端代碼執行，CVE-2025-68461（<a href="https://glossary.astroicers.link/glossary/cvss" class="term-link" title="通用漏洞評分系統">CVSS</a> 7.2）為XSS漏洞。兩漏洞已被CISA加入KEV目錄。</p>
+            <h3><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1887&amp;serno=15e6c171-c382-4965-9811-c2b59184952c" target="_blank" rel="noopener">假銀行信說「帳戶在多個裝置登入」，年假期間18人被騙近80萬元</a></h3>
+            <p class="event-meta">內政部警政署刑事警察局 · 2026-02-28</p>
+            <p>刑事局在2月28日提醒，有人用銀行名義寄信，說你的帳戶在多個裝置登入，再用假網站騙取卡號、安全碼和簡訊驗證碼。農曆年假期間有18件，損失近80萬元，最高的一件約17萬元。刑事局建議看清楚驗證碼簡訊寫的用途。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>驗證碼簡訊會寫「這筆消費多少錢」，只是大家都直接看數字。我們建議養成一個習慣：先讀完整則簡訊，再決定要不要輸入。用途寫的是消費、綁定或轉帳，而你不是正在做這件事，就停下來，打信用卡背面的電話問。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">FileZen命令注入漏洞遭利用</a></h3>
-            <p class="event-meta">CISA KEV Catalog · 2026-03-01</p>
-            <p>CVE-2026-25108（CVSS v4評分8.7）為FileZen的OS命令注入漏洞，經認證用戶可透過特製HTTP請求執行任意命令。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">BeyondTrust遠端支援工具RCE漏洞用於勒索軟體攻擊</a></h3>
-            <p class="event-meta">CISA KEV Catalog · 2026-02-27</p>
-            <p>CVE-2026-1731為BeyondTrust Remote Support的關鍵未經認證遠端代碼執行漏洞，CISA更新KEV條目警告該漏洞在勒索軟體攻擊中被利用。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.csoonline.com/article/4128378/new-apt-group-breached-gov-and-critical-infrastructure-orgs-in-37-countries.html" target="_blank" rel="noopener">新APT組織TGR-STA-1030攻擊37國關鍵基礎設施</a></h3>
-            <p class="event-meta">CSO Online · 2026-02-29</p>
-            <p>亞洲新興APT組織（又稱UNC6619）在過去一年內入侵37國的70個政府與關鍵基礎設施組織，使用複雜的工具集進行網路間諜活動，並對155國政府基礎設施進行主動偵察。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.bankinfosecurity.com/fake-out-0apt-data-leak-ransomware-group-branded-scam-a-30726" target="_blank" rel="noopener">0APT勒索軟體組織被識破為詐騙行為</a></h3>
-            <p class="event-meta">Bank Info Security · 2026-03-01</p>
-            <p>自稱擁有190名受害者的勒索軟體組織0APT被威脅情報公司Kela識破為詐騙行為，其目標並非勒索而是欺詐其他網路犯罪者，要求加盟者支付1比特幣評估費用。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.securityweek.com/apt-grade-pdfsider-malware-used-by-ransomware-groups/" target="_blank" rel="noopener">PDFSider惡意軟體針對大型企業發動精密攻擊</a></h3>
-            <p class="event-meta">SecurityWeek · 2026-02-28</p>
-            <p>APT級別的PDFSider惡意軟體透過合法PDF24 Creator應用程式進行DLL側載攻擊，具備加密的命令控制能力，曾用於攻擊財富100強企業。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.brightdefense.com/resources/recent-data-breaches/" target="_blank" rel="noopener">密西西比大學醫學中心遭勒索軟體攻擊</a></h3>
-            <p class="event-meta">Recent Data Breaches · 2026-02-26</p>
-            <p>勒索軟體攻擊迫使密西西比大學醫學中心關閉約36家州內診所，並取消多日的選擇性手術，嚴重影響醫療服務。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.brightdefense.com/resources/recent-data-breaches/" target="_blank" rel="noopener">Allianz UK確認Clop勒索軟體攻擊事件</a></h3>
-            <p class="event-meta">Recent Data Breaches · 2026-02-27</p>
-            <p>Allianz UK確認遭受與Clop勒索軟體組織相關的網路攻擊，攻擊者利用Oracle E-Business Suite漏洞CVE-2025-61882（CVSS 9.8），影響住宅、汽車、寵物和旅遊保險政策管理系統。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.brightdefense.com/resources/recent-data-breaches/" target="_blank" rel="noopener">DHS內部洩露曝光4500名執法人員資訊</a></h3>
-            <p class="event-meta">Recent Data Breaches · 2026-03-01</p>
-            <p>美國國土安全部內部人員洩露事件，曝光約4500名ICE和邊境巡邏隊工作人員的相關詳細資訊。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.scworld.com/news/published-cves-could-hit-record-breaking-50000-plus-in-2026" target="_blank" rel="noopener">2026年CVE漏洞預計首度突破5萬個</a></h3>
-            <p class="event-meta">SC Media · 2026-03-02</p>
-            <p>FIRST預測2026年將發布約59,000個CVE漏洞，首度突破50,000個單年紀錄。VulnCheck報告顯示雖然僅不到1%的軟體漏洞在野外被利用，但威脅行為者將漏洞武器化的速度比以往更快。</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/66d09dac-ce26-48e0-bb10-f04db27966df/" target="_blank" rel="noopener">資安院：假軟體現在也假冒遊戲平台和模擬器</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-03-01</p>
+            <p>資安院第34期資安週報（涵蓋2月23日到3月1日）提到，假軟體除了假冒通訊軟體，現在也假冒遊戲平台和官方模擬器，安裝後會讓人遠端控制電腦。資安院建議工作電腦只裝工作需要的軟體，列出准許的清單，並留意新安裝的程式。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>小公司的電腦常常白天工作、晚上被小孩拿去玩遊戲，帳務檔案就在同一台裡。我們建議至少把會計和網銀用的那台分開，其他人不能用。另外把員工平常用的帳號改成一般使用者，要裝軟體時才輸入管理員密碼，光是這樣就能擋掉很多。</p>
         </div>
         
         </section>
 
         <section>
-            <h2>漏洞追蹤 (8)</h2>
+            <h2>漏洞追蹤 (2)</h2>
             <table>
                 <thead>
                     <tr><th>CVE ID</th><th>描述</th><th>嚴重性</th><th>CVSS</th></tr>
@@ -258,89 +223,28 @@
                 <tbody>
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20127" target="_blank">CVE-2026-20127</a></td>
-            <td>Cisco Catalyst SD-WAN Manager 認證繞過漏洞</td>
+            <td>Cisco SD-WAN可讓外人改掉整個網路的設定，已遭利用，請更新到20.9.10.1、20.12.8.2、20.15.6.1、20.18.4.1或26.1.2.1以上</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
             <td>10.0</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-2441" target="_blank">CVE-2026-2441</a></td>
-            <td>Google Chrome Use-After-Free漏洞</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-49113" target="_blank">CVE-2025-49113</a></td>
-            <td>RoundCube 反序列化漏洞</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.9</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-68461" target="_blank">CVE-2025-68461</a></td>
-            <td>RoundCube XSS漏洞</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.2</td>
-        </tr>
-        
-        <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-25108" target="_blank">CVE-2026-25108</a></td>
-            <td>FileZen OS命令注入漏洞</td>
+            <td>日本的檔案傳輸設備FileZen可讓登入的人執行指令，已遭利用，請更新到5.0.11或更新的版本</td>
             <td style="color: #f97316; font-weight: 600;">HIGH</td>
             <td>8.7</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-1731" target="_blank">CVE-2026-1731</a></td>
-            <td>BeyondTrust Remote Support RCE漏洞</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.1</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-61882" target="_blank">CVE-2025-61882</a></td>
-            <td>Oracle E-Business Suite 關鍵漏洞</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2022-20775" target="_blank">CVE-2022-20775</a></td>
-            <td>Cisco Catalyst SD-WAN Manager <a href="https://glossary.astroicers.link/glossary/vulnerability" class="term-link" title="漏洞">漏洞</a></td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.2</td>
         </tr>
         </tbody>
             </table>
         </section>
 
         
-        <section class="terms-section">
-            <h2>📚 本期術語 (3)</h2>
-            <div class="terms-grid">
-                
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cve" target="_blank">CVE</a></h3>
-                <p class="term-zh">通用漏洞揭露</p>
-                <p class="term-def">公開已知漏洞的統一編號系統</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cvss" target="_blank">CVSS</a></h3>
-                <p class="term-zh">通用漏洞評分系統</p>
-                <p class="term-def">評估漏洞嚴重程度的標準化計分系統</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/vulnerability" target="_blank">Vulnerability</a></h3>
-                <p class="term-zh">漏洞</p>
-                <p class="term-def">系統或軟體中可被利用的安全弱點</p>
-            </div>
-            
-            </div>
+
+        <section class="sources-section">
+            <h2>資料來源</h2>
+            <ul><li><a href="https://moda.gov.tw/ADI/news/latest-news/19026" target="_blank" rel="noopener">酷澎臺灣個資管理存有缺失 將依法進行裁處，數位發展部數位產業署，115年2月26日</a></li><li><a href="https://moda.gov.tw/ADI/news/latest-news/19012" target="_blank" rel="noopener">酷澎個資外洩影響臺灣用戶的說明，數位發展部數位產業署，115年2月24日</a></li><li><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1885&amp;serno=31bf36cd-44bd-402e-8ceb-e4ce985e94dd" target="_blank" rel="noopener">偵破釣魚簡訊集團，內政部警政署刑事警察局，115年2月25日</a></li><li><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1887&amp;serno=15e6c171-c382-4965-9811-c2b59184952c" target="_blank" rel="noopener">假銀行電郵夾帶假網站，內政部警政署刑事警察局，115年2月28日</a></li><li><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/66d09dac-ce26-48e0-bb10-f04db27966df/" target="_blank" rel="noopener">資安週報第34期，國家資通安全研究院，115年3月5日</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20127" target="_blank" rel="noopener">CVE-2026-20127 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-76504" target="_blank" rel="noopener">CVE-2026-76504 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-25108" target="_blank" rel="noopener">CVE-2026-25108 漏洞紀錄，NVD</a></li></ul>
+            <p>數位發展部、資安署和數位產業署的資料，依數位發展部的政府網站資料開放宣告使用。刑事警察局的資料，依該局的政府網站資料開放宣告使用。資安院的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。</p><p>漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.</p><p>CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE&#x27;s copyright designation and this license in any such copy.</p>
         </section>
-        
 
         <footer>
             <p>

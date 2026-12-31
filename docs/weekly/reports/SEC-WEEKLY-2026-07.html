@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Google Chrome 零時差漏洞 CVE-2026-2441 遭利用｜資安週報 2026/02/10 - 02/16</title>
-    <meta name="description" content="本期重點：Google Chrome 零時差漏洞 CVE-2026-2441 遭利用；Ivanti EPMM 零時差漏洞攻擊荷蘭政府機構；中國駭客發動 Notepad++ 供應鏈攻擊。">
+    <title>微軟2月更新修好6個已遭利用的漏洞｜資安週報 2026/02/09 - 02/15</title>
+    <meta name="description" content="本期重點：微軟2月更新修好6個已遭利用的漏洞；資安院統計：知道原因的入侵，約七成和使用者的行為有關；資安署：放假出門三要、在家三要。">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="資安週報">
     <meta property="og:locale" content="zh_TW">
-    <meta property="og:title" content="Google Chrome 零時差漏洞 CVE-2026-2441 遭利用｜資安週報 2026/02/10 - 02/16">
-    <meta property="og:description" content="本期重點：Google Chrome 零時差漏洞 CVE-2026-2441 遭利用；Ivanti EPMM 零時差漏洞攻擊荷蘭政府機構；中國駭客發動 Notepad++ 供應鏈攻擊。">
+    <meta property="og:title" content="微軟2月更新修好6個已遭利用的漏洞｜資安週報 2026/02/09 - 02/15">
+    <meta property="og:description" content="本期重點：微軟2月更新修好6個已遭利用的漏洞；資安院統計：知道原因的入侵，約七成和使用者的行為有關；資安署：放假出門三要、在家三要。">
     <meta property="og:url" content="https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-07.html">
     <meta property="og:image" content="https://glossary.astroicers.link/assets/og-weekly.png">
     <meta property="og:image:width" content="1200">
@@ -131,6 +131,11 @@
         }
         footer { margin-top: 3rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; }
         footer a { color: var(--primary); text-decoration: none; }
+        .viewpoint { margin-top: 0.75rem; padding-left: 0.75rem; border-left: 3px solid var(--primary); }
+        .viewpoint-note { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem; }
+        .sources-section { font-size: 0.875rem; }
+        .sources-section li { margin-left: 1.25rem; }
+        .sources-section p { color: var(--text-muted); margin-top: 0.5rem; }
     </style>
 </head>
 <body>
@@ -138,195 +143,137 @@
         <a href="../" class="back-link">&larr; 返回週報列表</a>
 
         <header>
-            <h1>資安週報 2026/02/10 - 2026/02/16</h1>
-            <p class="meta">報告編號：SEC-WEEKLY-2026-07 · 發布日期：2026-02-17</p>
+            <h1>資安週報 2026/02/09 - 2026/02/15</h1>
+            <p class="meta">報告編號：SEC-WEEKLY-2026-07 · 發布日期：2026-02-16</p>
         </header>
 
         <div class="summary-grid">
             <div class="summary-card">
-                <div class="value" style="color: #eab308;">升高</div>
+                <div class="value" style="color: #f97316;">高</div>
                 <div class="label">威脅等級</div>
             </div>
             <div class="summary-card">
-                <div class="value">7</div>
+                <div class="value">4</div>
                 <div class="label">資安事件</div>
             </div>
             <div class="summary-card">
-                <div class="value">7</div>
+                <div class="value">6</div>
                 <div class="label">漏洞數量</div>
             </div>
         </div>
 
         <section>
+            <h2>本期總覽</h2>
+            <p>本週微軟的更新修好6個已遭利用的漏洞，剛好在農曆年假前。遠端支援工具BeyondTrust也有漏洞遭利用。中小企業先做兩件事：放假前把每台電腦更新並重新開機；提醒員工，網拍遇到「實名驗證」一定是詐騙。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）</p>
+        </section>
+
+        <section>
             <h2>行動建議</h2>
             <div class="actions">
                 <ul>
-                    <li>🔴 更新 Google Chrome 至 145.0.7632.75 以上版本</li>
-<li>🔴 立即修補 Ivanti EPMM 零時差漏洞 CVE-2026-1281 和 CVE-2026-1340</li>
-<li>🔴 更新 BeyondTrust Remote Support/PRA 產品修補 CVE-2026-1731</li>
-<li>🔴 檢視軟體自動更新機制，評估供應鏈攻擊風險</li>
-<li>🟡 評估 AI 代理和自動化工具的設定檔保護措施</li>
+                    <li>🔴 放假前更新每台Windows電腦和Office，並重新開機。</li>
+<li>🔴 用BeyondTrust遠端支援的，請維護廠商確認版本並檢查有沒有被入侵。</li>
+<li>🔴 電腦中毒過的，換掉在上面登入過的所有密碼，並登出所有裝置。</li>
+<li>🟡 用Notepad++的電腦，從官網更新到最新版。</li>
+<li>🟡 確認收公司信的手機有螢幕鎖和尋找裝置。</li>
 
                 </ul>
             </div>
         </section>
 
         <section>
-            <h2>資安新聞 (7)</h2>
+            <h2>資安新聞 (4)</h2>
+            <p class="viewpoint-note">每則先寫公告和紀錄裡查得到的事實。標明「我們的觀點」的段落，是坤安科技根據這些事實做的判斷和建議。</p>
             
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/" target="_blank" rel="noopener">Google Chrome 零時差漏洞 CVE-2026-2441 遭利用</a></h3>
-            <p class="event-meta">The Hacker News · 2026-02-11</p>
-            <p>Google 發布 Chrome 安全更新修補零時差漏洞 <a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2026-2441（<a href="https://glossary.astroicers.link/glossary/cvss" class="term-link" title="通用漏洞評分系統">CVSS</a> 8.8），該漏洞為 CSS 處理中的 <a href="https://glossary.astroicers.link/glossary/use_after_free" class="term-link" title="釋放後使用">use-after-free</a> 問題，已被發現遭野外利用。攻擊者可透過特製 HTML 頁面在沙箱內執行任意程式碼。</p>
+            <h3><a href="https://www.jpcert.or.jp/at/2026/at260003.html" target="_blank" rel="noopener">微軟2月更新修好6個已遭利用的漏洞</a></h3>
+            <p class="event-meta">JPCERT/CC · 2026-02-12</p>
+            <p>JPCERT/CC在2月12日提醒，微軟2月的更新修好6個已經有人利用的漏洞，影響Windows外殼、舊的IE元件、Word、桌面視窗、遠端連線和遠端桌面服務。其中3個要使用者操作才會觸發，2個讓已經進到電腦的人取得更高權限，1個會讓遠端連線的服務停擺。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>我們建議把更新訂成放假前的固定工作：最後一個上班日下午，每台電腦按更新、重新開機、確認開得起來才下班。留一台沒更新的電腦，就等於留一扇窗沒關。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.globalsecuritymag.fr/cve-2026-1281-a-critical-threat-to-enterprise-mobile-management.html" target="_blank" rel="noopener">Ivanti EPMM 零時差漏洞攻擊荷蘭政府機構</a></h3>
-            <p class="event-meta">Global Security Mag · 2026-02-12</p>
-            <p>荷蘭資料保護局及司法委員會證實遭受資料外洩攻擊，攻擊者利用 Ivanti EPMM 零時差漏洞 CVE-2026-1281 及 CVE-2026-1340 實現未授權遠端程式碼執行，員工姓名、電子郵件及電話號碼外洩。此為針對歐洲政府機構的更大規模攻擊活動。</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/f456568c-2414-4c29-aa98-96e338bac9b9/" target="_blank" rel="noopener">資安院統計：知道原因的入侵，約七成和使用者的行為有關</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-02-15</p>
+            <p>資安院第32期資安週報（涵蓋2月13日到19日）回顧半年的通報：知道原因的入侵事件中，約70.5%和使用者的行為有關，例如下載來路不明的軟體、密碼太弱或被猜中、點了釣魚信。很多單位事後只重裝電腦，忘了處理帳號。數字是政府機關和受規範的單位。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>重裝電腦只換掉房子，鑰匙還在別人手上。我們建議把「換密碼」寫進結案條件：那台電腦登入過的信箱、雲端、網銀和後台，全部改密碼並登出所有裝置，沒做完不算結案。平常也先決定員工要裝軟體時去哪裡下載、要問誰。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.ithome.com.tw/security" target="_blank" rel="noopener">中國駭客發動 Notepad++ 供應鏈攻擊</a></h3>
-            <p class="event-meta">iThome · 2026-02-13</p>
-            <p>中國國家級駭客針對開源文字編輯器 Notepad++ 發動軟體供應鏈攻擊，劫持特定自動更新流量，攻擊主機商底層設施。菲律賓、越南、台灣等東亞多國均有特定目標遭鎖定。</p>
+            <h3><a href="https://moda.gov.tw/ACS/press/news/press/18894" target="_blank" rel="noopener">資安署：放假出門三要、在家三要</a></h3>
+            <p class="event-meta">數位發展部資通安全署 · 2026-02-12</p>
+            <p>資安署在2月12日提醒，出門要小心公共Wi-Fi、小心使用公共的USB充電，並打開尋找手機和螢幕鎖；在家要小心網頁和簡訊的連結、看清楚附件的副檔名、只從官方商店下載。另外建議更新系統和App、檢查App權限，並常常重新啟動手機。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>員工帶著收公司信的手機出國，掉了就是公司的事。我們建議出發前確認三件事：手機有螢幕鎖、「尋找我的裝置」已經打開、公司知道怎麼把那支手機從信箱登出。假期中掉手機，先登出信箱再找手機，不要等上班才說。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">BeyondTrust 重大 RCE 漏洞 CVE-2026-1731</a></h3>
-            <p class="event-meta">CISA · 2026-02-14</p>
-            <p>BeyondTrust 修補 Remote Support 和 Privileged Remote Access 產品中的重大 <a href="https://glossary.astroicers.link/glossary/rce" class="term-link" title="遠端程式碼執行">RCE</a> <a href="https://glossary.astroicers.link/glossary/vulnerability" class="term-link" title="漏洞">漏洞</a>（CVSS 9.9）。該漏洞允許未授權遠端攻擊者執行任意作業系統命令，CISA 要求聯邦機構於 2 月 16 日前完成修補。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.blackfog.com/the-state-of-ransomware-2026/" target="_blank" rel="noopener">新型勒索軟體 Reynolds 使用 BYOVD 繞過 EDR</a></h3>
-            <p class="event-meta">BlackFog · 2026-02-12</p>
-            <p>新型勒索軟體 Reynolds 被發現內建 BYOVD（Bring Your Own Vulnerable Driver）功能，可利用已知存在漏洞的驅動程式來停用端點偵測和回應（<a href="https://glossary.astroicers.link/glossary/edr" class="term-link" title="端點偵測與回應">EDR</a>）安全工具，提升攻擊成功率。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://cyberrecaps.com/news/cybersecurity-news-february-10-2026/" target="_blank" rel="noopener">ZeroDayRAT 間諜軟體竊取 AI 代理設定</a></h3>
-            <p class="event-meta">Cyber Recaps · 2026-02-10</p>
-            <p>資安研究人員發現新型間諜軟體 ZeroDayRAT 不僅執行傳統資料竊取，更首度竊取受害者的 AI <a href="https://glossary.astroicers.link/glossary/proxy" class="term-link" title="代理伺服器">代理</a>（如 OpenClaw）設定檔。Hudson Rock 表示此為資訊竊取程式演進的重要里程碑，標誌從竊取瀏覽器憑證轉向竊取 AI 代理的「靈魂」和身份。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.brightdefense.com/resources/recent-data-breaches/" target="_blank" rel="noopener">Eurail 資料外洩暴露護照與健康資料</a></h3>
-            <p class="event-meta">Bright Defense · 2026-02-11</p>
-            <p>歐洲鐵路旅遊公司 Eurail B.V. 證實資料外洩事件，未授權存取客戶資料庫導致敏感資料外洩，包含姓名、聯絡資訊、住址、出生日期，部分旅客的護照資料、銀行帳戶參考及健康資料亦遭外洩。</p>
+            <h3><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1887&amp;serno=2ada7b37-da8a-44cf-851e-f0e8efa8240e" target="_blank" rel="noopener">網拍遇到「實名驗證」或「開通金流」，一定有問題</a></h3>
+            <p class="event-meta">內政部警政署刑事警察局 · 2026-02-15</p>
+            <p>刑事局在2月15日提醒，假網拍是2025年第四季到2026年1月最多的詐騙類型，並轉向Threads。假的7-11、全家、嘉里和順豐頁面會說系統錯誤，或要求開通金流服務，再由LINE上的假客服接手。2025年警方通報後下架的詐騙廣告超過8萬則。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>我們建議新手賣家開賣前，先從官方App的說明頁看一次開通、出貨和收款的流程。之後有人傳連結說要驗證或開通，不要點，自己打開官方App查。對方要你加LINE、去轉帳或唸出驗證碼，就停下來打165。</p>
         </div>
         
         </section>
 
         <section>
-            <h2>漏洞追蹤 (7)</h2>
+            <h2>漏洞追蹤 (6)</h2>
             <table>
                 <thead>
                     <tr><th>CVE ID</th><th>描述</th><th>嚴重性</th><th>CVSS</th></tr>
                 </thead>
                 <tbody>
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-2441" target="_blank">CVE-2026-2441</a></td>
-            <td>Google Chrome CSS Use-After-Free 漏洞（已被利用）</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>8.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-1281" target="_blank">CVE-2026-1281</a></td>
-            <td>Ivanti EPMM RCE 漏洞（已被利用）</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.8</td>
-        </tr>
-        
-        <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-1731" target="_blank">CVE-2026-1731</a></td>
-            <td>BeyondTrust Remote Support/PRA OS 命令注入漏洞</td>
+            <td>遠端支援工具BeyondTrust不用登入就能被執行指令，已有勒索軟體使用，Remote Support請更新到比26.2.3更新的版本</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
             <td>9.9</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-21643" target="_blank">CVE-2026-21643</a></td>
-            <td>Fortinet FortiClientEMS 任意程式碼執行漏洞</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.1</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-24423" target="_blank">CVE-2026-24423</a></td>
-            <td>SmarterTools SmarterMail 認證缺失漏洞（勒索軟體利用）</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-21510" target="_blank">CVE-2026-21510</a></td>
+            <td>Windows的安全檢查可被繞過，已遭利用，要使用者操作才會觸發，請安裝最新的Windows更新</td>
             <td style="color: #f97316; font-weight: 600;">HIGH</td>
             <td>8.8</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-1340" target="_blank">CVE-2026-1340</a></td>
-            <td>Ivanti EPMM 第二個 RCE 漏洞（已被利用）</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.1</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-21513" target="_blank">CVE-2026-21513</a></td>
+            <td>Windows裡舊的IE元件可被繞過保護，已遭利用，請安裝最新的Windows更新</td>
+            <td style="color: #f97316; font-weight: 600;">HIGH</td>
+            <td>8.8</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-40551" target="_blank">CVE-2025-40551</a></td>
-            <td>SolarWinds Web Help Desk 反序列化漏洞</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.8</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-21514" target="_blank">CVE-2026-21514</a></td>
+            <td>Word打開惡意檔案時保護可被繞過，已遭利用，請更新Office到最新的版本</td>
+            <td style="color: #f97316; font-weight: 600;">HIGH</td>
+            <td>7.8</td>
+        </tr>
+        
+        <tr>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20700" target="_blank">CVE-2026-20700</a></td>
+            <td>iPhone、iPad和Mac的漏洞據報可能被用在針對特定人士的攻擊，請更新到最新版</td>
+            <td style="color: #f97316; font-weight: 600;">HIGH</td>
+            <td>7.8</td>
+        </tr>
+        
+        <tr>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-15556" target="_blank">CVE-2025-15556</a></td>
+            <td>文字編輯器Notepad++的更新程式沒有檢查檔案真假，已遭利用，請更新到8.9.8或更新的版本</td>
+            <td style="color: #f97316; font-weight: 600;">HIGH</td>
+            <td>7.7</td>
         </tr>
         </tbody>
             </table>
         </section>
 
         
-        <section class="terms-section">
-            <h2>📚 本期術語 (7)</h2>
-            <div class="terms-grid">
-                
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/use_after_free" target="_blank">Use-After-Free</a></h3>
-                <p class="term-zh">釋放後使用</p>
-                <p class="term-def">程式使用已釋放記憶體區域的漏洞</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cvss" target="_blank">CVSS</a></h3>
-                <p class="term-zh">通用漏洞評分系統</p>
-                <p class="term-def">評估漏洞嚴重程度的標準化計分系統</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cve" target="_blank">CVE</a></h3>
-                <p class="term-zh">通用漏洞揭露</p>
-                <p class="term-def">公開已知漏洞的統一編號系統</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/vulnerability" target="_blank">Vulnerability</a></h3>
-                <p class="term-zh">漏洞</p>
-                <p class="term-def">系統或軟體中可被利用的安全弱點</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/rce" target="_blank">RCE</a></h3>
-                <p class="term-zh">遠端程式碼執行</p>
-                <p class="term-def">攻擊者可遠端在目標系統執行任意程式碼的漏洞</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/edr" target="_blank">EDR</a></h3>
-                <p class="term-zh">端點偵測與回應</p>
-                <p class="term-def">監控端點設備以偵測和回應威脅的安全解決方案</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/proxy" target="_blank">Proxy</a></h3>
-                <p class="term-zh">代理伺服器</p>
-                <p class="term-def">作為中介轉發網路請求的伺服器</p>
-            </div>
-            
-            </div>
+
+        <section class="sources-section">
+            <h2>資料來源</h2>
+            <ul><li><a href="https://www.jpcert.or.jp/at/2026/at260003.html" target="_blank" rel="noopener">微軟2026年2月安全性更新警示，JPCERT/CC</a></li><li><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/f456568c-2414-4c29-aa98-96e338bac9b9/" target="_blank" rel="noopener">資安週報第32期，國家資通安全研究院，115年2月19日</a></li><li><a href="https://moda.gov.tw/ACS/press/news/press/18894" target="_blank" rel="noopener">春節連網「旅遊3要、居家3要」，數位發展部資通安全署，115年2月12日</a></li><li><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1887&amp;serno=2ada7b37-da8a-44cf-851e-f0e8efa8240e" target="_blank" rel="noopener">網購遇「實名驗證」、「開通金流服務」必有詐，內政部警政署刑事警察局，115年2月15日</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-1731" target="_blank" rel="noopener">CVE-2026-1731 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-102764" target="_blank" rel="noopener">CVE-2026-102764 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-21510" target="_blank" rel="noopener">CVE-2026-21510 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-21513" target="_blank" rel="noopener">CVE-2026-21513 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-21514" target="_blank" rel="noopener">CVE-2026-21514 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124194" target="_blank" rel="noopener">CVE-2026-124194 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20700" target="_blank" rel="noopener">CVE-2026-20700 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145459" target="_blank" rel="noopener">CVE-2026-145459 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-15556" target="_blank" rel="noopener">CVE-2025-15556 漏洞紀錄，NVD</a></li></ul>
+            <p>數位發展部、資安署和數位產業署的資料，依數位發展部的政府網站資料開放宣告使用。刑事警察局的資料，依該局的政府網站資料開放宣告使用。資安院的資料為引用，文件名和網址列在上面。JPCERT/CC的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。</p><p>漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.</p><p>CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE&#x27;s copyright designation and this license in any such copy.</p>
         </section>
-        
 
         <footer>
             <p>

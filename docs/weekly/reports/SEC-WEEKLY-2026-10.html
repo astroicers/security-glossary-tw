@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>資安週報 2026/03/03 - 03/09</title>
-    <meta name="description" content="資安週報 2026/03/03 - 03/09，收錄 15 則資安事件、13 個漏洞和行動建議。">
+    <title>浩泰和母公司廣泰的伺服器遭加密，系統陸續恢復｜資安週報 2026/03/02 - 03/08</title>
+    <meta name="description" content="本期重點：浩泰和母公司廣泰的伺服器遭加密，系統陸續恢復；「雲端發票中獎」的假信，五分鐘後被刷走36,977元；資安院：Wi-Fi沒有留紀錄，查不出異常流量來自哪一台。">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="資安週報">
     <meta property="og:locale" content="zh_TW">
-    <meta property="og:title" content="資安週報 2026/03/03 - 03/09">
-    <meta property="og:description" content="資安週報 2026/03/03 - 03/09，收錄 15 則資安事件、13 個漏洞和行動建議。">
+    <meta property="og:title" content="浩泰和母公司廣泰的伺服器遭加密，系統陸續恢復｜資安週報 2026/03/02 - 03/08">
+    <meta property="og:description" content="本期重點：浩泰和母公司廣泰的伺服器遭加密，系統陸續恢復；「雲端發票中獎」的假信，五分鐘後被刷走36,977元；資安院：Wi-Fi沒有留紀錄，查不出異常流量來自哪一台。">
     <meta property="og:url" content="https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-10.html">
     <meta property="og:image" content="https://glossary.astroicers.link/assets/og-weekly.png">
     <meta property="og:image:width" content="1200">
@@ -131,6 +131,11 @@
         }
         footer { margin-top: 3rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; }
         footer a { color: var(--primary); text-decoration: none; }
+        .viewpoint { margin-top: 0.75rem; padding-left: 0.75rem; border-left: 3px solid var(--primary); }
+        .viewpoint-note { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem; }
+        .sources-section { font-size: 0.875rem; }
+        .sources-section li { margin-left: 1.25rem; }
+        .sources-section p { color: var(--text-muted); margin-top: 0.5rem; }
     </style>
 </head>
 <body>
@@ -138,269 +143,115 @@
         <a href="../" class="back-link">&larr; 返回週報列表</a>
 
         <header>
-            <h1>資安週報 2026-03-03 - 2026-03-09</h1>
+            <h1>資安週報 2026/03/02 - 2026/03/08</h1>
             <p class="meta">報告編號：SEC-WEEKLY-2026-10 · 發布日期：2026-03-09</p>
         </header>
 
         <div class="summary-grid">
             <div class="summary-card">
-                <div class="value" style="color: #ef4444;">嚴重</div>
+                <div class="value" style="color: #eab308;">升高</div>
                 <div class="label">威脅等級</div>
             </div>
             <div class="summary-card">
-                <div class="value">15</div>
+                <div class="value">3</div>
                 <div class="label">資安事件</div>
             </div>
             <div class="summary-card">
-                <div class="value">13</div>
+                <div class="value">4</div>
                 <div class="label">漏洞數量</div>
             </div>
         </div>
 
         <section>
+            <h2>本期總覽</h2>
+            <p>本週浩泰公告伺服器遭加密。2017年就公布的海康威視攝影機漏洞，也被列入已遭利用清單。中小企業先做兩件事：查監視器是哪一牌、從外面連不連得到；提醒員工，發票中獎不會要你輸入信用卡號。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）</p>
+        </section>
+
+        <section>
             <h2>行動建議</h2>
             <div class="actions">
                 <ul>
-                    <li>🔴 立即修補所有 CVSS 10.0 關鍵漏洞，特別是 n8n 和 Cisco 防火牆漏洞</li>
-<li>🔴 根據 CISA KEV 清單要求，在指定期限前修補所有 KEV <a href="https://glossary.astroicers.link/glossary/vulnerability" class="term-link" title="漏洞">漏洞</a></li>
-<li>🔴 檢查並更新所有 VMware Aria Operations 實例</li>
-<li>🔴 強化電信和製造業關鍵基礎設施的勒索軟體防護</li>
-<li>🟡 部署額外監控以偵測伊朗相關威脅活動</li>
-<li>🟡 更新 Android 設備安全補丁至最新版本</li>
-<li>🟡 檢查 Chrome 瀏覽器擴展權限並更新至最新版本</li>
-<li>🟡 加強憑證管理和多因子認證部署</li>
-<li>🟡 建立或更新勒索軟體事件應變程序</li>
-<li>🟢 針對 DDoS 攻擊加強網路基礎設施防護</li>
+                    <li>🔴 查監視器的廠牌、型號和韌體，從外面連得到的先擋掉，太舊的換掉。</li>
+<li>🔴 寫好出事時最先要救回的三個系統，和能決定的人。</li>
+<li>🟡 客人的Wi-Fi和店裡的分開，並打開連線紀錄。</li>
+<li>🟡 公司手機更新到最新，收不到更新的不要再收公司信。</li>
 
                 </ul>
             </div>
         </section>
 
         <section>
-            <h2>資安新聞 (15)</h2>
+            <h2>資安新聞 (3)</h2>
+            <p class="viewpoint-note">每則先寫公告和紀錄裡查得到的事實。標明「我們的觀點」的段落，是坤安科技根據這些事實做的判斷和建議。</p>
             
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/01/critical-n8n-vulnerability-cvss-100.html" target="_blank" rel="noopener"></a></h3>
-            <p class="event-meta">The Hacker News · 2026-03-05</p>
-            <p>n8n &quot;Ni8mare&quot; 漏洞允許未認證遠端代碼執行，影響全球約 10 萬台伺服器</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/c5f218c6-1bef-46f1-8807-c4e834f439e0/" target="_blank" rel="noopener">浩泰和母公司廣泰的伺服器遭加密，系統陸續恢復</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-03-06</p>
+            <p>資安院第35期資安週報整理的公司公告中，浩泰在3月6日說，公司和母公司廣泰的伺服器遭加密，部分系統無法使用，正在陸續恢復，準備向調查局報案，初步評估對營運沒有重大影響。榮創在3月3日也公告遭攻擊，說沒有資料外洩。整理的內容沒有寫駭客怎麼進來。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>母公司和子公司一起出事，復原時就要排順序。我們建議先寫好一張表：哪三個系統要最先救回來、各自最多能停幾小時、由誰決定。多數小公司的答案是收款、出貨和信箱。順序沒有先講好，出事那天每個部門都會說自己最急。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.abstract.security/blog/critical-cisco-vulnerabilities-cve-2026-20079-and-cve-2026-20131" target="_blank" rel="noopener"></a></h3>
-            <p class="event-meta">Abstract Security · 2026-03-04</p>
-            <p>Cisco 發布防火牆管理中心兩個 <a href="https://glossary.astroicers.link/glossary/cvss" class="term-link" title="通用漏洞評分系統">CVSS</a> 10.0 關鍵漏洞，可導致任意代碼執行</p>
+            <h3><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1887&amp;serno=d9e2449a-a9fa-40e6-a51a-7c23020d37ec" target="_blank" rel="noopener">「雲端發票中獎」的假信，五分鐘後被刷走36,977元</a></h3>
+            <p class="event-meta">內政部警政署刑事警察局 · 2026-03-08</p>
+            <p>刑事局在3月8日提醒，有人假冒購物網站寄信，說雲端發票中了1,200元，再用仿冒財政部電子發票的網站，要人輸入身分證字號、載具和信用卡，並用「驗證身分」騙取簡訊驗證碼。一名被害人輸入後五分鐘，在國外被刷走36,977元。領獎不需要信用卡號。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>公司買東西拿到的發票，依規定不能領獎。所以公司信箱收到中獎通知，可以直接當成詐騙刪掉。員工自己的發票，只從財政部的統一發票兌獎App查，不要點信裡的連結。用自己店名開發票的商家，也可以在店裡貼一句：我們不會寄中獎通知給你。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/03/cisa-adds-actively-exploited-vmware.html" target="_blank" rel="noopener"></a></h3>
-            <p class="event-meta">The Hacker News · 2026-03-03</p>
-            <p>CISA 將 VMware Aria Operations 遠端代碼執行漏洞加入 <a href="https://glossary.astroicers.link/glossary/kev" class="term-link" title="已知遭利用漏洞清單">KEV</a> 清單</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/03/hikvision-and-rockwell-automation-cvss.html" target="_blank" rel="noopener"></a></h3>
-            <p class="event-meta">The Hacker News · 2026-03-05</p>
-            <p>Hikvision 和 Rockwell Automation CVSS 9.8 漏洞被加入 CISA KEV 清單</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.securityweek.com/" target="_blank" rel="noopener"></a></h3>
-            <p class="event-meta">Security Week · 2026-03-06</p>
-            <p>Android 發布重大安全更新，修復 129 個漏洞，包括 10 個關鍵漏洞</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://thehackernews.com/" target="_blank" rel="noopener"></a></h3>
-            <p class="event-meta">The Hacker News · 2026-03-07</p>
-            <p>Chrome Gemini 面板發現高危漏洞，允許低權限擴展注入代碼</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.securityweek.com/" target="_blank" rel="noopener"></a></h3>
-            <p class="event-meta">Security Week · 2026-03-08</p>
-            <p>AI 發現 Firefox 22 個新漏洞，其中 14 個被歸類為高危</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://members.asicentral.com/news/industry-news/march-2026/cybersecurity-experts-warn-of-increased-risk-of-attacks-from-iran-linked-hackers/" target="_blank" rel="noopener"></a></h3>
-            <p class="event-meta">ASI Central · 2026-03-03</p>
-            <p>網路安全專家警告伊朗相關駭客攻擊風險增加</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://bostoninstituteofanalytics.org/blog/weekly-global-cybersecurity-threat-update-major-incidents-and-security-trends-28-feb-6-march-2026/" target="_blank" rel="noopener"></a></h3>
-            <p class="event-meta">Boston Institute of Analytics · 2026-03-04</p>
-            <p>美國聯邦通信委員會敦促電信業者加強網路安全，勒索軟體攻擊增長四倍</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.blackfog.com/the-state-of-ransomware-2026/" target="_blank" rel="noopener"></a></h3>
-            <p class="event-meta">BlackFog · 2026-03-05</p>
-            <p>製造業成為勒索軟體主要目標，佔 2025 年攻擊目標超過 50%</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://purplesec.us/breach-report/" target="_blank" rel="noopener"></a></h3>
-            <p class="event-meta">Purple Security · 2026-03-06</p>
-            <p>多家組織遭受勒索軟體攻擊，包括 <a href="https://glossary.astroicers.link/glossary/qilin" class="term-link" title="Qilin 勒索軟體組織">Qilin</a>、<a href="https://glossary.astroicers.link/glossary/akira" class="term-link" title="Akira 勒索軟體">Akira</a> 等威脅組織活動</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://bostoninstituteofanalytics.org/blog/weekly-global-cybersecurity-threat-update-major-incidents-and-security-trends-28-feb-6-march-2026/" target="_blank" rel="noopener"></a></h3>
-            <p class="event-meta">Boston Institute of Analytics · 2026-03-07</p>
-            <p>政治動機網路攻擊頻率增加，<a href="https://glossary.astroicers.link/glossary/ddos" class="term-link" title="分散式阻斷服務攻擊">DDoS</a> 攻擊目標政府和關鍵基礎設施</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.helpnetsecurity.com/2026/03/03/cloudflare-cyber-threat-report-2026/" target="_blank" rel="noopener"></a></h3>
-            <p class="event-meta">Help Net Security · 2026-03-03</p>
-            <p>Cloudflare 追蹤每日 2300 億次威脅，機器人佔登入嘗試的 94%</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://dev.to/tiamatenity/cve-2026-28446-cvss-98-openclaw-voice-extension-rce-what-you-need-to-know-n2i" target="_blank" rel="noopener"></a></h3>
-            <p class="event-meta">TheHackerWire · 2026-03-08</p>
-            <p>OpenClaw 語音擴展發現遠端代碼執行漏洞 <a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2026-28446</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.thehackerwire.com/cve-2026-0006-critical-rce-via-heap-buffer-overflow/" target="_blank" rel="noopener"></a></h3>
-            <p class="event-meta">TheHackerWire · 2026-03-02</p>
-            <p>堆緩衝區溢出漏洞 CVE-2026-0006 允許遠端代碼執行，無需用戶交互</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/c5f218c6-1bef-46f1-8807-c4e834f439e0/" target="_blank" rel="noopener">資安院：Wi-Fi沒有留紀錄，查不出異常流量來自哪一台</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-03-08</p>
+            <p>資安院第35期資安週報（涵蓋3月2日到8日）舉出一個例子：辦公室的Wi-Fi送出像是Vo1d殭屍網路（被駭客遙控的一大群設備）的流量。因為基地台沒有留紀錄，沒辦法知道是哪一台設備。資安院建議保留Wi-Fi、防火牆和VPN的連線紀錄。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>提供客人Wi-Fi的店家，最容易遇到這種「不知道是誰」。我們建議客人用的和店裡用的分成兩個名稱，互相連不到，收銀機和監視器都放在店裡那一邊。再請廠商打開連線紀錄，至少留三個月，哪天電信業者通知你有異常流量，才有東西可以查。</p>
         </div>
         
         </section>
 
         <section>
-            <h2>漏洞追蹤 (13)</h2>
+            <h2>漏洞追蹤 (4)</h2>
             <table>
                 <thead>
                     <tr><th>CVE ID</th><th>描述</th><th>嚴重性</th><th>CVSS</th></tr>
                 </thead>
                 <tbody>
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-21858" target="_blank">CVE-2026-21858</a></td>
-            <td>n8n 未認證遠端代碼執行漏洞</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-7921" target="_blank">CVE-2017-7921</a></td>
+            <td>海康威視的舊款攝影機可被外人取得權限，2017年的漏洞又遭利用，請更新韌體，並讓外面連不到攝影機</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>10.0</td>
+            <td>9.8</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20079" target="_blank">CVE-2026-20079</a></td>
-            <td>Cisco 安全防火牆管理中心漏洞</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>10.0</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20131" target="_blank">CVE-2026-20131</a></td>
-            <td>Cisco 安全防火牆管理中心漏洞</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>10.0</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-43000" target="_blank">CVE-2023-43000</a></td>
+            <td>iPhone、iPad和Mac打開惡意網頁就可能中招，已遭利用，請更新到最新版</td>
+            <td style="color: #f97316; font-weight: 600;">HIGH</td>
+            <td>8.8</td>
         </tr>
         
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-22719" target="_blank">CVE-2026-22719</a></td>
-            <td>VMware Aria Operations 命令注入漏洞</td>
+            <td>虛擬主機監控工具VMware Aria Operations在搬移產品時可被執行指令，已遭利用，請更新到8.18.6或更新的版本</td>
             <td style="color: #f97316; font-weight: 600;">HIGH</td>
             <td>8.1</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-7921" target="_blank">CVE-2017-7921</a></td>
-            <td>Hikvision 產品認證繞過漏洞</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-22681" target="_blank">CVE-2021-22681</a></td>
-            <td>Rockwell Automation 憑證保護不足漏洞</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-0006" target="_blank">CVE-2026-0006</a></td>
-            <td>堆緩衝區溢出漏洞</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-28446" target="_blank">CVE-2026-28446</a></td>
-            <td>OpenClaw 語音擴展遠端代碼執行漏洞</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-30860" target="_blank">CVE-2026-30860</a></td>
-            <td>關鍵漏洞</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.9</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20122" target="_blank">CVE-2026-20122</a></td>
-            <td>Cisco SD-WAN 管理器任意檔案覆寫漏洞</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-21385" target="_blank">CVE-2026-21385</a></td>
+            <td>使用高通晶片的手機有漏洞已遭利用，請安裝手機廠牌最新的安全性更新</td>
             <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.1</td>
+            <td>7.8</td>
         </tr>
         </tbody>
             </table>
         </section>
 
         
-        <section class="terms-section">
-            <h2>📚 本期術語 (7)</h2>
-            <div class="terms-grid">
-                
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cvss" target="_blank">CVSS</a></h3>
-                <p class="term-zh">通用漏洞評分系統</p>
-                <p class="term-def">評估漏洞嚴重程度的標準化計分系統</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/kev" target="_blank">KEV</a></h3>
-                <p class="term-zh">已知遭利用漏洞清單</p>
-                <p class="term-def">CISA 維護的已確認遭實際利用的漏洞清單</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/akira" target="_blank">Akira</a></h3>
-                <p class="term-zh">Akira 勒索軟體</p>
-                <p class="term-def">2023 年出現的快速成長勒索軟體組織</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/qilin" target="_blank">Qilin</a></h3>
-                <p class="term-zh">Qilin 勒索軟體組織</p>
-                <p class="term-def">採用 RaaS 模式的勒索軟體犯罪組織</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/ddos" target="_blank">DDoS</a></h3>
-                <p class="term-zh">分散式阻斷服務攻擊</p>
-                <p class="term-def">利用大量流量癱瘓目標服務的攻擊</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cve" target="_blank">CVE</a></h3>
-                <p class="term-zh">通用漏洞揭露</p>
-                <p class="term-def">公開已知漏洞的統一編號系統</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/vulnerability" target="_blank">Vulnerability</a></h3>
-                <p class="term-zh">漏洞</p>
-                <p class="term-def">系統或軟體中可被利用的安全弱點</p>
-            </div>
-            
-            </div>
+
+        <section class="sources-section">
+            <h2>資料來源</h2>
+            <ul><li><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/c5f218c6-1bef-46f1-8807-c4e834f439e0/" target="_blank" rel="noopener">資安週報第35期，國家資通安全研究院，115年3月12日</a></li><li><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1887&amp;serno=d9e2449a-a9fa-40e6-a51a-7c23020d37ec" target="_blank" rel="noopener">電子郵件收到發票中獎，千萬別點假連結，內政部警政署刑事警察局，115年3月8日</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-7921" target="_blank" rel="noopener">CVE-2017-7921 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-43000" target="_blank" rel="noopener">CVE-2023-43000 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145459" target="_blank" rel="noopener">CVE-2026-145459 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-22719" target="_blank" rel="noopener">CVE-2026-22719 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-21385" target="_blank" rel="noopener">CVE-2026-21385 漏洞紀錄，NVD</a></li></ul>
+            <p>刑事警察局的資料，依該局的政府網站資料開放宣告使用。資安院的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。</p><p>漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.</p><p>CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE&#x27;s copyright designation and this license in any such copy.</p>
         </section>
-        
 
         <footer>
             <p>

@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2026 年資安威脅趨勢展望：AI 驅動攻擊成主流｜資安週報 2026/01/01 - 01/05</title>
-    <meta name="description" content="本期重點：2026 年資安威脅趨勢展望：AI 驅動攻擊成主流；台灣每天遭受 263 萬次網路攻擊；CISA 新增兩個已知被利用漏洞至 KEV 清單。">
+    <title>榮成公告發現遭勒索軟體攻擊｜資安週報 2025/12/29 - 2026/01/04</title>
+    <meta name="description" content="本期重點：榮成公告發現遭勒索軟體攻擊；專找缺錢的公司借帳戶，企業主變成洗錢集團的一員；資安院：同一家廠商管的兩個網站異常登入。">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="資安週報">
     <meta property="og:locale" content="zh_TW">
-    <meta property="og:title" content="2026 年資安威脅趨勢展望：AI 驅動攻擊成主流｜資安週報 2026/01/01 - 01/05">
-    <meta property="og:description" content="本期重點：2026 年資安威脅趨勢展望：AI 驅動攻擊成主流；台灣每天遭受 263 萬次網路攻擊；CISA 新增兩個已知被利用漏洞至 KEV 清單。">
+    <meta property="og:title" content="榮成公告發現遭勒索軟體攻擊｜資安週報 2025/12/29 - 2026/01/04">
+    <meta property="og:description" content="本期重點：榮成公告發現遭勒索軟體攻擊；專找缺錢的公司借帳戶，企業主變成洗錢集團的一員；資安院：同一家廠商管的兩個網站異常登入。">
     <meta property="og:url" content="https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-01.html">
     <meta property="og:image" content="https://glossary.astroicers.link/assets/og-weekly.png">
     <meta property="og:image:width" content="1200">
@@ -131,6 +131,11 @@
         }
         footer { margin-top: 3rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; }
         footer a { color: var(--primary); text-decoration: none; }
+        .viewpoint { margin-top: 0.75rem; padding-left: 0.75rem; border-left: 3px solid var(--primary); }
+        .viewpoint-note { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem; }
+        .sources-section { font-size: 0.875rem; }
+        .sources-section li { margin-left: 1.25rem; }
+        .sources-section p { color: var(--text-muted); margin-top: 0.5rem; }
     </style>
 </head>
 <body>
@@ -138,131 +143,101 @@
         <a href="../" class="back-link">&larr; 返回週報列表</a>
 
         <header>
-            <h1>資安週報 2026/01/01 - 2026/01/05</h1>
-            <p class="meta">報告編號：SEC-WEEKLY-2026-01 · 發布日期：2026-01-06</p>
+            <h1>資安週報 2025/12/29 - 2026/01/04</h1>
+            <p class="meta">報告編號：SEC-WEEKLY-2026-01 · 發布日期：2026-01-05</p>
         </header>
 
         <div class="summary-grid">
             <div class="summary-card">
-                <div class="value" style="color: #22c55e;">一般</div>
+                <div class="value" style="color: #eab308;">升高</div>
                 <div class="label">威脅等級</div>
             </div>
             <div class="summary-card">
-                <div class="value">5</div>
+                <div class="value">4</div>
                 <div class="label">資安事件</div>
             </div>
             <div class="summary-card">
-                <div class="value">4</div>
+                <div class="value">1</div>
                 <div class="label">漏洞數量</div>
             </div>
         </div>
 
         <section>
+            <h2>本期總覽</h2>
+            <p>新年第一週，榮成公告遭勒索軟體攻擊。刑事局也公布一起案件，一個集團專找缺錢的公司借帳戶洗錢。中小企業先做兩件事：檢查幫你管網站的廠商，有沒有在每個客戶都用同一組密碼；不管多缺錢，都不要把公司帳戶和金流服務交給別人。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）</p>
+        </section>
+
+        <section>
             <h2>行動建議</h2>
             <div class="actions">
                 <ul>
-                    <li>🔴 檢視並更新 AI 相關應用的安全控管措施</li>
-<li>🔴 確認所有系統已套用 CISA <a href="https://glossary.astroicers.link/glossary/kev" class="term-link" title="已知遭利用漏洞清單">KEV</a> 清單中的漏洞修補</li>
-<li>🟡 評估第三方供應商的資安風險管理機制</li>
-<li>🟡 加強員工對 AI 驅動釣魚攻擊的警覺性訓練</li>
+                    <li>🔴 問網站廠商：管理密碼是不是每個客戶都不同，有沒有開兩步驟驗證。</li>
+<li>🔴 用MongoDB的系統：請廠商更新，並確認資料庫從外面連不到。</li>
+<li>🟡 排好農曆年假期間看警示的人，並把維護廠商的緊急電話存在手機裡。</li>
+<li>🟡 用自己的店名搜尋一次，看有沒有假的廣告和網站。</li>
 
                 </ul>
             </div>
         </section>
 
         <section>
-            <h2>資安新聞 (5)</h2>
+            <h2>資安新聞 (4)</h2>
+            <p class="viewpoint-note">每則先寫公告和紀錄裡查得到的事實。標明「我們的觀點」的段落，是坤安科技根據這些事實做的判斷和建議。</p>
             
         <div class="event-card">
-            <h3><a href="https://www.darkreading.com/threat-intelligence/cybersecurity-predictions-for-2026-navigating-the-future-of-digital-threats" target="_blank" rel="noopener">2026 年資安威脅趨勢展望：AI 驅動攻擊成主流</a></h3>
-            <p class="event-meta">Dark Reading · 2026-01-02</p>
-            <p>資安專家預測 2026 年 AI 自動化釣魚郵件點擊率高達 54%，比傳統釣魚攻擊的 12% 高出 4.5 倍。企業需加強 AI 相關風險管控。</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/699c0a48-e89f-40b5-8b28-63a0e1f82cca/" target="_blank" rel="noopener">榮成公告發現遭勒索軟體攻擊</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-01-02</p>
+            <p>資安院第26期資安週報整理的公司公告中，榮成在1月2日說發現遭勒索軟體攻擊，初步評估對營運沒有重大影響。飛宏在12月31日也公告，代管它網站的廠商遭大量連線攻擊，沒有影響營運。整理的內容沒有寫榮成哪些系統受影響，也沒有提到資料有沒有外洩。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>整理的內容沒有寫攻擊是哪一天開始的。不過農曆年快到了，假期沒有人看著電腦，出事比較晚才會發現。我們建議放假前做三件事：確認備份有一份不接在網路上；關掉用不到的遠端連線；排好一個假期中會看警示的人，並把維護廠商的緊急電話存在手機裡。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://infosecu.technews.tw/2026/01/19/cyberattack-tw/" target="_blank" rel="noopener">台灣每天遭受 263 萬次網路攻擊</a></h3>
-            <p class="event-meta">TechNews · 2026-01-03</p>
-            <p>根據統計，台灣平均每週遭受 3,993 次攻擊，位居亞太地區之首。受攻擊次數最多的產業為硬體供應商、政府與軍事機構、製造業。</p>
+            <h3><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1885&amp;serno=a48f5933-8905-475e-8ceb-9915d879bb89" target="_blank" rel="noopener">專找缺錢的公司借帳戶，企業主變成洗錢集團的一員</a></h3>
+            <p class="event-meta">內政部警政署刑事警察局 · 2026-01-02</p>
+            <p>刑事局在1月2日說明，一個集團假冒貸款業者，主動聯絡資金週轉困難的中小企業，要企業主交出公司帳戶，並和第三方支付業者簽約，再把收款代碼拿給假投資和賭博網站用。2025年4月到11月經手的金額超過25億元，共查獲23人，搜索是2025年10月和11月的事。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>帳戶是用公司名義開的，出事時第一個被找的就是老闆。我們建議記一條規則：正常的貸款不需要你交出存摺、網銀密碼、公司大小章，或替別人申請收款服務。已經交出去的，馬上聯絡銀行和支付業者停用，並打165。週轉有困難，先問往來銀行或政府的中小企業貸款窗口。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.cisa.gov/news-events/alerts/2026/01/07/cisa-adds-two-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA 新增兩個已知被利用漏洞至 KEV 清單</a></h3>
-            <p class="event-meta">CISA · 2026-01-05</p>
-            <p>CISA 於 1 月 7 日新增兩個已被駭客積極利用的漏洞至已知被利用漏洞目錄，要求聯邦機構限期修補。</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/699c0a48-e89f-40b5-8b28-63a0e1f82cca/" target="_blank" rel="noopener">資安院：同一家廠商管的兩個網站異常登入，帳號疑似用了相似的密碼</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-01-04</p>
+            <p>資安院第26期資安週報（涵蓋12月29日到1月4日）舉出一個例子：一個機關有兩個網站在很短的時間內出現異常登入，兩個都由同一家廠商維護，帳號疑似用了相同或相似的密碼。資安院建議廠商每個系統用不同的帳號，加上多因素驗證，並限制可以登入的來源。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>廠商管理很多客戶，為了好記，密碼常有規則。我們建議直接寫信問廠商：我們網站的管理密碼，和你們其他客戶一樣嗎？有沒有開兩步驟驗證？請對方回覆日期。一個客戶出事時，也要請廠商主動檢查它管的其他網站，這一條可以寫進合約。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.privacyguides.org/news/2026/01/09/data-breach-roundup-jan-2-jan-8-2026/" target="_blank" rel="noopener">2026 年首週資料外洩事件彙整</a></h3>
-            <p class="event-meta">Privacy Guides · 2026-01-05</p>
-            <p>新年首週全球發生多起資料外洩事件，涵蓋醫療、金融、科技等產業。HealthBridge Chiropractic 遭 <a href="https://glossary.astroicers.link/glossary/qilin" class="term-link" title="Qilin 勒索軟體組織">Qilin</a> 勒索軟體攻擊。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.informationsecurity.com.tw/article/article_detail.aspx?aid=11783" target="_blank" rel="noopener">第三方資安事件激增：供應鏈攻擊風險升高</a></h3>
-            <p class="event-meta">資安人 · 2026-01-04</p>
-            <p>2025 年全球供應鏈資安事故攀升，第三方風險管理成為企業資安重點議題，預計 2026 年此趨勢將持續。</p>
+            <h3><a href="https://moda.gov.tw/ADI/news/latest-news/18592" target="_blank" rel="noopener">一週確認6,426則詐騙訊息，常用「搶購、免運」吸引人</a></h3>
+            <p class="event-meta">數位發展部數位產業署 · 2025-12-31</p>
+            <p>數位產業署在12月31日公布，12月21日到27日民眾通報的可疑訊息有12,385則，確認是詐騙的有6,426則，近九成出現在Meta的平台。常見的字眼是搶購、免運、年終和團購，也有假網站冒用台灣美津濃的名稱。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>有做檔期的店家，客人可能先看到假的你。我們建議檔期開始前，用自己的店名和商品名搜尋一次，看有沒有陌生的廣告或網站；看到就截圖，並向平台和165檢舉。官網和粉專也要置頂寫清楚：只有哪一個網址、哪幾種付款方式是真的。</p>
         </div>
         
         </section>
 
         <section>
-            <h2>漏洞追蹤 (4)</h2>
+            <h2>漏洞追蹤 (1)</h2>
             <table>
                 <thead>
                     <tr><th>CVE ID</th><th>描述</th><th>嚴重性</th><th>CVSS</th></tr>
                 </thead>
                 <tbody>
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-24061" target="_blank">CVE-2026-24061</a></td>
-            <td>GNU InetUtils 參數注入漏洞</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-14847" target="_blank">CVE-2025-14847</a></td>
+            <td>資料庫MongoDB可被外人讀到記憶體裡的資料，已遭利用，請更新到9.0.9、8.3.18、8.0.40、7.0.50或更新的版本</td>
             <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.1</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20700" target="_blank">CVE-2026-20700</a></td>
-            <td>Apple 多重緩衝區溢位漏洞</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-21513" target="_blank">CVE-2026-21513</a></td>
-            <td>SmarterTools SmarterMail 驗證繞過漏洞</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.1</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-1731" target="_blank">CVE-2026-1731</a></td>
-            <td>BeyondTrust 安全控制繞過漏洞</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.5</td>
+            <td>8.7</td>
         </tr>
         </tbody>
             </table>
         </section>
 
         
-        <section class="terms-section">
-            <h2>📚 本期術語 (2)</h2>
-            <div class="terms-grid">
-                
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/qilin" target="_blank">Qilin</a></h3>
-                <p class="term-zh">Qilin 勒索軟體組織</p>
-                <p class="term-def">採用 RaaS 模式的勒索軟體犯罪組織</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/kev" target="_blank">KEV</a></h3>
-                <p class="term-zh">已知遭利用漏洞清單</p>
-                <p class="term-def">CISA 維護的已確認遭實際利用的漏洞清單</p>
-            </div>
-            
-            </div>
+
+        <section class="sources-section">
+            <h2>資料來源</h2>
+            <ul><li><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/699c0a48-e89f-40b5-8b28-63a0e1f82cca/" target="_blank" rel="noopener">資安週報第26期，國家資通安全研究院，115年1月8日</a></li><li><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1885&amp;serno=a48f5933-8905-475e-8ceb-9915d879bb89" target="_blank" rel="noopener">鎖定缺錢公司借殼運作的洗錢集團，內政部警政署刑事警察局，115年1月2日</a></li><li><a href="https://moda.gov.tw/ADI/news/latest-news/18592" target="_blank" rel="noopener">網路詐騙通報資料（12月21日到27日），數位發展部數位產業署，114年12月31日</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-14847" target="_blank" rel="noopener">CVE-2025-14847 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141618" target="_blank" rel="noopener">CVE-2026-141618 漏洞紀錄，NVD</a></li></ul>
+            <p>數位發展部、資安署和數位產業署的資料，依數位發展部的政府網站資料開放宣告使用。刑事警察局的資料，依該局的政府網站資料開放宣告使用。資安院的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。</p><p>漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.</p><p>CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE&#x27;s copyright designation and this license in any such copy.</p>
         </section>
-        
 
         <footer>
             <p>

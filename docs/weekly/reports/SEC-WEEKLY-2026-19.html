@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PAN-OS 零時漏洞遭中國國家級 APT 組織主動利用｜資安週報 2026/05/05 - 05/11</title>
-    <meta name="description" content="本期重點：PAN-OS 零時漏洞遭中國國家級 APT 組織主動利用；Ivanti EPMM CVE-2026-6973 零時漏洞遭主動利用；ShinyHunters 兩度入侵 Canvas LMS，影響全美 9,000 所學校。">
+    <title>保全公司員工涉嫌虛增借支金額，拿走8,400萬元｜資安週報 2026/05/04 - 05/10</title>
+    <meta name="description" content="本期重點：保全公司員工涉嫌虛增借支金額，拿走8,400萬元；三名記帳士協助空殼公司變更登記，涉及洗錢；照著輸入「**21*」，銀行的確認電話全部轉給詐騙集團。">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="資安週報">
     <meta property="og:locale" content="zh_TW">
-    <meta property="og:title" content="PAN-OS 零時漏洞遭中國國家級 APT 組織主動利用｜資安週報 2026/05/05 - 05/11">
-    <meta property="og:description" content="本期重點：PAN-OS 零時漏洞遭中國國家級 APT 組織主動利用；Ivanti EPMM CVE-2026-6973 零時漏洞遭主動利用；ShinyHunters 兩度入侵 Canvas LMS，影響全美 9,000 所學校。">
+    <meta property="og:title" content="保全公司員工涉嫌虛增借支金額，拿走8,400萬元｜資安週報 2026/05/04 - 05/10">
+    <meta property="og:description" content="本期重點：保全公司員工涉嫌虛增借支金額，拿走8,400萬元；三名記帳士協助空殼公司變更登記，涉及洗錢；照著輸入「**21*」，銀行的確認電話全部轉給詐騙集團。">
     <meta property="og:url" content="https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-19.html">
     <meta property="og:image" content="https://glossary.astroicers.link/assets/og-weekly.png">
     <meta property="og:image:width" content="1200">
@@ -131,6 +131,11 @@
         }
         footer { margin-top: 3rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; }
         footer a { color: var(--primary); text-decoration: none; }
+        .viewpoint { margin-top: 0.75rem; padding-left: 0.75rem; border-left: 3px solid var(--primary); }
+        .viewpoint-note { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem; }
+        .sources-section { font-size: 0.875rem; }
+        .sources-section li { margin-left: 1.25rem; }
+        .sources-section p { color: var(--text-muted); margin-top: 0.5rem; }
     </style>
 </head>
 <body>
@@ -138,7 +143,7 @@
         <a href="../" class="back-link">&larr; 返回週報列表</a>
 
         <header>
-            <h1>資安週報 2026/05/05 - 2026/05/11</h1>
+            <h1>資安週報 2026/05/04 - 2026/05/10</h1>
             <p class="meta">報告編號：SEC-WEEKLY-2026-19 · 發布日期：2026-05-11</p>
         </header>
 
@@ -148,247 +153,106 @@
                 <div class="label">威脅等級</div>
             </div>
             <div class="summary-card">
-                <div class="value">12</div>
+                <div class="value">4</div>
                 <div class="label">資安事件</div>
             </div>
             <div class="summary-card">
-                <div class="value">10</div>
+                <div class="value">3</div>
                 <div class="label">漏洞數量</div>
             </div>
         </div>
 
         <section>
+            <h2>本期總覽</h2>
+            <p>本週最值得老闆看的案件和駭客無關：一家保全公司的員工涉嫌虛增借支金額，拿走8,400萬元。Palo Alto防火牆也有漏洞遭利用。中小企業先做兩件事：請款和放款由不同的人做；檢查監視器主機，管理頁面不要讓外面連得到。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）</p>
+        </section>
+
+        <section>
             <h2>行動建議</h2>
             <div class="actions">
                 <ul>
-                    <li>🔴 立即修補 Palo Alto PAN-OS 零時漏洞，防範中國 APT 組織間諜攻擊（期限：2026-05-12）</li>
-<li>🔴 更新 Ivanti EPMM 修補 CVE-2026-6973 遠端程式碼執行零時漏洞（期限：2026-05-12）</li>
-<li>🔴 更新 Linux 系統核心修補 Dirty Frag 本機提權漏洞，防止後入侵提權（期限：2026-05-15）</li>
-<li>🔴 更換所有 D-Link DIR-605L/600L EOL 路由器，消除 <a href="https://glossary.astroicers.link/glossary/cvss" class="term-link" title="通用漏洞評分系統">CVSS</a> 9.8 硬編碼後門風險（期限：2026-05-31）</li>
-<li>🟡 稽核並修補 GeoVision IP 攝影機（CVE-2026-42364，CVSS 9.9 OS 命令注入漏洞）（期限：2026-05-19）</li>
-<li>🟡 審查所有 WordPress 外掛，立即停用含後門的轉址外掛並全站掃描（期限：2026-05-19）</li>
-<li>🟡 更新 NetBox 至 4.5.5+ 修補 Jinja2 沙盒繞過 <a href="https://glossary.astroicers.link/glossary/rce" class="term-link" title="遠端程式碼執行">RCE</a> <a href="https://glossary.astroicers.link/glossary/vulnerability" class="term-link" title="漏洞">漏洞</a> CVE-2026-29514（期限：2026-05-19）</li>
-<li>🟡 審查雲端環境所有 API 金鑰與存取憑證，防範 PCPJack 類型蠕蟲橫向擴散（期限：2026-05-19）</li>
-<li>🟢 強化員工對 ClickFix 社交工程攻擊的識別訓練，建立禁止手動執行不明終端機指令的政策（期限：2026-05-31）</li>
-<li>🟢 評估 OT/<a href="https://glossary.astroicers.link/glossary/ics" class="term-link" title="工業控制系統">ICS</a> 環境的網路隔離狀態，建立離線備援操作程序因應關鍵基礎設施攻擊情境（期限：2026-05-31）</li>
+                    <li>🔴 請款、核准和付款分開，老闆每個月自己抽查三筆。</li>
+<li>🔴 使用Palo Alto防火牆：請維護廠商更新到原廠最新的版本，入口頁不要對外開放。</li>
+<li>🟡 查一次公司的商工登記資料有沒有被改。</li>
+<li>🟡 用另一支電話打公司手機，確認沒有被設定來電轉接。</li>
+<li>🟡 更新監視器主機的韌體，管理頁面不要讓外面連得到。</li>
 
                 </ul>
             </div>
         </section>
 
         <section>
-            <h2>資安新聞 (12)</h2>
+            <h2>資安新聞 (4)</h2>
+            <p class="viewpoint-note">每則先寫公告和紀錄裡查得到的事實。標明「我們的觀點」的段落，是坤安科技根據這些事實做的判斷和建議。</p>
             
         <div class="event-card">
-            <h3><a href="https://unit42.paloaltonetworks.com/threat-brief-pan-os-captive-portal-zero-day/" target="_blank" rel="noopener">PAN-OS 零時漏洞遭中國國家級 APT 組織主動利用</a></h3>
-            <p class="event-meta">Unit 42 / SecurityWeek / CyberScoop · 2026-05-07</p>
-            <p>Palo Alto Networks PAN-OS Captive Portal 發現未授權遠端程式碼執行零時漏洞，攻擊者可取得 root 存取權限。Unit 42 與多家資安廠商確認此漏洞已遭具中國國家級駭客特徵的 <a href="https://glossary.astroicers.link/glossary/apt" class="term-link" title="進階持續性威脅">APT</a> 組織主動利用，進行間諜活動。CISA 與 CIS 已發出緊急修補警示。</p>
+            <h3><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1885&amp;serno=43df4353-4a5d-45b9-9337-1b932b5c9810" target="_blank" rel="noopener">保全公司員工涉嫌虛增借支金額，拿走8,400萬元</a></h3>
+            <p class="event-meta">內政部警政署刑事警察局 · 2026-05-06</p>
+            <p>刑事局在5月6日說明，一家保全公司整鈔中心的副管理師，涉嫌在借支明細上虛增金額送審，公司因此付出現金，每兩三天數十萬元，總共8,400萬元。公司主動報案，嫌犯在4月22日聲請羈押獲准。警方建議加強內部控制和稽核，並互相核對。這不是電腦入侵。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>單據送審了，錢還是付出去，所以審核時要拿別的資料來對。我們建議小公司就算只有三個人，也要分開三件事：誰提出請款、誰核准、誰付錢，至少後兩個不能是同一人。老闆每個月自己抽三筆，從銀行明細往回找單據和收貨紀錄。常管錢的人每年也要休一次假，由別人代班。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/05/ivanti-epmm-cve-2026-6973-rce-under.html" target="_blank" rel="noopener">Ivanti EPMM CVE-2026-6973 零時漏洞遭主動利用</a></h3>
-            <p class="event-meta">The Hacker News / SecurityWeek / CyberScoop · 2026-05-07</p>
-            <p>Ivanti Endpoint Manager Mobile（EPMM）存在 <a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2026-6973 遠端程式碼執行漏洞，攻擊者可取得管理員層級存取權限。此漏洞已遭主動利用，Ivanti 已緊急釋出修補程式。企業 MDM 平台遭攻擊可能導致大規模裝置管理權限外洩。</p>
+            <h3><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1885&amp;serno=e24c0eea-49bc-4417-9661-22fabeb07329" target="_blank" rel="noopener">三名記帳士協助空殼公司變更登記，涉及洗錢</a></h3>
+            <p class="event-meta">內政部警政署刑事警察局 · 2026-05-08</p>
+            <p>刑事局在5月8日說明，一個集團用空殼公司洗錢，三名記帳士協助變更負責人、地址和營業項目，沒有保留風險評估紀錄，也沒有確認實際的負責人。共查獲25人，超過20人受害，損失超過6,600萬元，洗錢超過2億元。記帳士另移送主管機關處分。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>你請的記帳士手上，可能也有你的公司章和登記資料。我們建議每半年到經濟部商工登記查一次自己的公司，看負責人、地址和營業項目有沒有變。委託辦變更登記時，要求對方把送出去的文件影本給你。收掉不用的公司要正式解散，不要放著讓別人借用。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.securityweek.com/cyberattack-hits-canvas-system-used-by-thousands-of-schools-as-finals-loom/" target="_blank" rel="noopener">ShinyHunters 兩度入侵 Canvas LMS，影響全美 9,000 所學校</a></h3>
-            <p class="event-meta">Dark Reading / SecurityWeek / Krebs on Security · 2026-05-08</p>
-            <p>ShinyHunters 駭客組織於期末考試前夕對 Instructure Canvas 學習管理系統發動兩波攻擊，造成約 9,000 所學校的師生資料外洩。此事件凸顯教育機構對第三方雲端服務商的高度依賴風險，並引發關於供應商安全標準的廣泛討論。</p>
+            <h3><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1887&amp;serno=0d321a53-757f-4cd9-ac54-0d3e1dd55b08" target="_blank" rel="noopener">照著輸入「**21*」，銀行的確認電話全部轉給詐騙集團</a></h3>
+            <p class="event-meta">內政部警政署刑事警察局 · 2026-05-09</p>
+            <p>刑事局在5月9日提醒，假醫院接假警察的電話，要被害人在手機輸入「**21*」加一組號碼，結果所有來電都轉給詐騙集團，連銀行的確認電話也接不到。兩天內信用卡被刷19筆，加上賣掉股票，損失超過366萬元。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>公司的手機如果被設定轉接，客戶打來的電話也會被別人接走。我們建議用另一支電話打自己的公司手機，看會不會響；不會響卻有人接，就請電信業者查來電轉接。告訴員工：陌生來電要你撥「**21*」這類代碼，就掛掉，不管他說自己是誰。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.darkreading.com/cyberattacks-data-breaches/trellix-source-code-breach-highlights-growing-supply-chain-threats" target="_blank" rel="noopener">Trellix 原始碼儲存庫遭勒索軟體組織入侵</a></h3>
-            <p class="event-meta">SecurityWeek / Dark Reading · 2026-05-08</p>
-            <p>勒索軟體組織聲稱成功入侵資安廠商 Trellix 的原始碼儲存庫，此事件引發資安社群對資安廠商自身安全性的高度關注。若原始碼外洩屬實，攻擊者可能利用其分析 Trellix 產品弱點，進而策劃更精準的後續攻擊。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.elastic.co/security-labs/copy-fail-and-dirtyfrag" target="_blank" rel="noopener">Linux Dirty Frag（Copy Fail）本機提權漏洞影響主流發行版</a></h3>
-            <p class="event-meta">iThome / Elastic Security Labs / Microsoft Security Blog / CERT/CC · 2026-05-08</p>
-            <p>Linux 核心頁面快取中發現 Dirty Frag（又稱 Copy Fail）本機提權漏洞，影響自 2017 年起的核心版本，包含 Ubuntu、Debian、Fedora、RHEL 等主流發行版。微軟與 Elastic Security 均確認此漏洞可有效提升後入侵（post-compromise）風險，且概念驗證程式碼已在修補程式釋出前公開流出。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.elastic.co/security-labs/tclbanker-brazilian-banking-trojan" target="_blank" rel="noopener">TCLBANKER 銀行木馬程式透過 WhatsApp 與 Outlook 蠕蟲機制散播</a></h3>
-            <p class="event-meta">The Hacker News / Elastic Security Labs · 2026-05-07</p>
-            <p>Elastic Security Labs 揭露 TCLBANKER 巴西銀行木馬程式，透過 WhatsApp 和 Outlook 的蠕蟲傳播機制擴散，專門針對金融平台使用者竊取銀行登入憑證。此惡意程式具備螢幕覆蓋、鍵盤側錄及遠端控制能力，對金融機構員工與客戶構成嚴重威脅。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/05/pcpjack-credential-stealer-exploits-5.html" target="_blank" rel="noopener">PCPJack 蠕蟲型憑證竊取程式橫向擴散至雲端系統</a></h3>
-            <p class="event-meta">The Hacker News / SecurityWeek / Dark Reading / Infosecurity Magazine · 2026-05-07</p>
-            <p>PCPJack 是一個利用 5 個 CVE 漏洞進行橫向擴散的蠕蟲型憑證竊取惡意程式，可在受感染系統中取代既有的 TeamPCP 惡意程式後竊取雲端 API 金鑰、存取憑證等機密。此攻擊活動顯示雲端環境中的橫向移動威脅持續升高。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.infosecurity-magazine.com/news/openai-anthropic-llms-critical/" target="_blank" rel="noopener">Dragos 示警：LLM 已被用於規劃關鍵基礎設施網路攻擊</a></h3>
-            <p class="event-meta">Infosecurity Magazine · 2026-05-07</p>
-            <p>工控資安廠商 Dragos 發出警告，攻擊者已開始利用 OpenAI 和 Anthropic 的大型語言模型輔助對關鍵基礎設施發動網路攻擊，但目前尚未能突破 <a href="https://glossary.astroicers.link/glossary/ot" class="term-link" title="營運技術">OT</a>（操作技術）系統防線。此趨勢顯示 AI 輔助攻擊正從實驗階段走向實戰應用。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.securityweek.com/polish-security-agency-reports-ics-breaches-at-five-water-treatment-plants/" target="_blank" rel="noopener">波蘭五個水處理廠工業控制系統遭網路入侵</a></h3>
-            <p class="event-meta">SecurityWeek · 2026-05-08</p>
-            <p>波蘭安全機構（ABW）通報五個水處理廠的工業控制系統遭到網路入侵，此事件發生於 CISA 呼籲關鍵基礎設施運營商建立離線作業能力的背景下，再次凸顯水資源設施的網路安全脆弱性。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.ithome.com.tw/news/security" target="_blank" rel="noopener">WordPress 轉址外掛潛藏多年後門，逾 7 萬網站面臨惡意程式風險</a></h3>
-            <p class="event-meta">iThome · 2026-05-08</p>
-            <p>WordPress 熱門轉址外掛被發現藏有多年潛伏的後門程式，逾 7 萬個安裝此外掛的網站面臨被植入惡意程式的風險。攻擊者可透過該後門遠端執行指令、散播惡意程式或進行流量劫持。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.darkreading.com/endpoint-security/microsoft-edge-stores-passwords-in-process-memory-posing-enterprise-risk" target="_blank" rel="noopener">Microsoft Edge 密碼以明文形式暴露於進程記憶體</a></h3>
-            <p class="event-meta">Dark Reading / TechNews 資安 · 2026-05-05</p>
-            <p>資安研究人員發現 Microsoft Edge 瀏覽器在執行期間將用戶密碼以明文形式存放於進程記憶體中，攻擊者若能讀取 Edge 進程記憶體即可取得所有儲存的密碼。微軟表示此為設計決策而非漏洞，但企業資安團隊對此高度關注。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.ithome.com.tw/news/security" target="_blank" rel="noopener">加拿大查獲利用簡訊廣播器發動大規模釣魚攻擊的犯罪活動</a></h3>
-            <p class="event-meta">iThome · 2026-05-08</p>
-            <p>加拿大執法機構查獲一起利用簡訊廣播器（SMS Blaster）發動大規模釣魚攻擊的犯罪活動。攻擊者透過偽裝合法行動基地臺，利用 2G 網路安全弱點，在人口密集區域對大量手機發送假冒銀行與政府機構的釣魚簡訊。</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/26db3d74-e62e-4626-9bad-75c840d8c274/" target="_blank" rel="noopener">資安院：監視器主機被下指令，自己去下載惡意程式</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-05-10</p>
+            <p>資安院第44期資安週報（涵蓋5月4日到10日）提到，多台監視器或錄影主機遭入侵，可能是有人對設備的某個網頁下指令，讓它自己下載惡意程式，而且不是第一次發生。資安院建議更新韌體、管理頁面不要對外開放，並留意不明的下載和檔案。碩天在5月7日也公告部分伺服器遭加密。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>監視器被入侵後，畫面可能還是正常，所以不容易發現，也可能被拿去攻擊別人。我們建議請弱電廠商每年來一次時加做兩件事：更新韌體、把主機重新啟動。再請電信業者或網路廠商看一下流量，店裡沒人的半夜還有大量上傳，就要查。</p>
         </div>
         
         </section>
 
         <section>
-            <h2>漏洞追蹤 (10)</h2>
+            <h2>漏洞追蹤 (3)</h2>
             <table>
                 <thead>
                     <tr><th>CVE ID</th><th>描述</th><th>嚴重性</th><th>CVSS</th></tr>
                 </thead>
                 <tbody>
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-42364" target="_blank">CVE-2026-42364</a></td>
-            <td>GeoVision IP 攝影機 DDNS 設定 OS 命令注入漏洞</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-0300" target="_blank">CVE-2026-0300</a></td>
+            <td>Palo Alto防火牆的登入入口頁可被外人取得最高權限，已遭利用，請更新到原廠最新的版本</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.9</td>
+            <td>9.3</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-42373" target="_blank">CVE-2026-42373</a></td>
-            <td>D-Link DIR-605L 硬編碼 Telnet 後門憑證</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-42208" target="_blank">CVE-2026-42208</a></td>
+            <td>AI閘道LiteLLM可被外人讀取資料庫，包括存在裡面的AI服務金鑰，已遭利用，請更新到1.110.2或更新的版本</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.8</td>
+            <td>9.3</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-42374" target="_blank">CVE-2026-42374</a></td>
-            <td>D-Link DIR-600L B1 硬編碼 Telnet 後門憑證</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-42375" target="_blank">CVE-2026-42375</a></td>
-            <td>D-Link DIR-600L A1 硬編碼 Telnet 後門憑證</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-29514" target="_blank">CVE-2026-29514</a></td>
-            <td>NetBox 遠端程式碼執行漏洞（Jinja2 沙盒繞過）</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-6973" target="_blank">CVE-2026-6973</a></td>
+            <td>手機管理系統Ivanti EPMM可讓管理員執行程式，已遭利用，請更新到12.11.0.0、12.10.0.1、12.9.0.3或更新的版本</td>
             <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-7748" target="_blank">CVE-2026-7748</a></td>
-            <td>Totolink N300RH 遠端緩衝區溢位漏洞</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-7717" target="_blank">CVE-2026-7717</a></td>
-            <td>Totolink WA300 遠端緩衝區溢位漏洞</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-42365" target="_blank">CVE-2026-42365</a></td>
-            <td>GeoVision IP 攝影機 Session Cookie 可猜測驗證繞過</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.6</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-42226" target="_blank">CVE-2026-42226</a></td>
-            <td>n8n 工作流程平台憑證未授權存取漏洞</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.5</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-32834" target="_blank">CVE-2026-32834</a></td>
-            <td>WordPress Easy PayPal Events &amp; Tickets QR Code <a href="https://glossary.astroicers.link/glossary/authentication_bypass" class="term-link" title="驗證繞過">驗證繞過</a></td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.5</td>
+            <td>7.2</td>
         </tr>
         </tbody>
             </table>
         </section>
 
         
-        <section class="terms-section">
-            <h2>📚 本期術語 (8)</h2>
-            <div class="terms-grid">
-                
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/apt" target="_blank">APT</a></h3>
-                <p class="term-zh">進階持續性威脅</p>
-                <p class="term-def">國家級駭客組織發動的長期網路攻擊</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cve" target="_blank">CVE</a></h3>
-                <p class="term-zh">通用漏洞揭露</p>
-                <p class="term-def">公開已知漏洞的統一編號系統</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/ot" target="_blank">OT</a></h3>
-                <p class="term-zh">營運技術</p>
-                <p class="term-def">用於監控和控制實體設備的硬體和軟體</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/authentication_bypass" target="_blank">Authentication Bypass</a></h3>
-                <p class="term-zh">驗證繞過</p>
-                <p class="term-def">繞過身分驗證機制取得未授權存取的漏洞</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cvss" target="_blank">CVSS</a></h3>
-                <p class="term-zh">通用漏洞評分系統</p>
-                <p class="term-def">評估漏洞嚴重程度的標準化計分系統</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/vulnerability" target="_blank">Vulnerability</a></h3>
-                <p class="term-zh">漏洞</p>
-                <p class="term-def">系統或軟體中可被利用的安全弱點</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/rce" target="_blank">RCE</a></h3>
-                <p class="term-zh">遠端程式碼執行</p>
-                <p class="term-def">攻擊者可遠端在目標系統執行任意程式碼的漏洞</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/ics" target="_blank">ICS</a></h3>
-                <p class="term-zh">工業控制系統</p>
-                <p class="term-def">控制工業流程的電腦系統</p>
-            </div>
-            
-            </div>
+
+        <section class="sources-section">
+            <h2>資料來源</h2>
+            <ul><li><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1885&amp;serno=43df4353-4a5d-45b9-9337-1b932b5c9810" target="_blank" rel="noopener">保全公司內部監守自盜案，內政部警政署刑事警察局，115年5月6日</a></li><li><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1885&amp;serno=e24c0eea-49bc-4417-9661-22fabeb07329" target="_blank" rel="noopener">記帳士配合空殼公司洗錢的案件，內政部警政署刑事警察局，115年5月8日</a></li><li><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1887&amp;serno=0d321a53-757f-4cd9-ac54-0d3e1dd55b08" target="_blank" rel="noopener">輸入「**21*」電話遭轉接的提醒，內政部警政署刑事警察局，115年5月9日</a></li><li><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/26db3d74-e62e-4626-9bad-75c840d8c274/" target="_blank" rel="noopener">資安週報第44期，國家資通安全研究院，115年5月14日</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-0300" target="_blank" rel="noopener">CVE-2026-0300 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-0342" target="_blank" rel="noopener">CVE-2026-0342 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-42208" target="_blank" rel="noopener">CVE-2026-42208 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145672" target="_blank" rel="noopener">CVE-2026-145672 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-6973" target="_blank" rel="noopener">CVE-2026-6973 漏洞紀錄，NVD</a></li></ul>
+            <p>刑事警察局的資料，依該局的政府網站資料開放宣告使用。資安院的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。</p><p>漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.</p><p>CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE&#x27;s copyright designation and this license in any such copy.</p>
         </section>
-        
 
         <footer>
             <p>

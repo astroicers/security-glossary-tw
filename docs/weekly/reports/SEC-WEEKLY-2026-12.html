@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TELUS Digital證實系統遭入侵，駭客宣稱偷走近1 PB資料｜資安週報 2026/03/17 - 03/23</title>
-    <meta name="description" content="本期重點：TELUS Digital證實系統遭入侵，駭客宣稱偷走近1 PB資料；醫材大廠Stryker遭攻擊，數千台公司裝置被遠端抹除；員工福利業者Navia資料外洩，約270萬人受影響。">
+    <title>假買家說訂單被凍結，專門騙網路賣家｜資安週報 2026/03/16 - 03/22</title>
+    <meta name="description" content="本期重點：假買家說訂單被凍結，專門騙網路賣家；資安院：信箱被人從國外登入寄信，還刪掉寄件備份；便利商店和酒商配合盜刷，買菸酒洗錢，店長也涉案。">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="資安週報">
     <meta property="og:locale" content="zh_TW">
-    <meta property="og:title" content="TELUS Digital證實系統遭入侵，駭客宣稱偷走近1 PB資料｜資安週報 2026/03/17 - 03/23">
-    <meta property="og:description" content="本期重點：TELUS Digital證實系統遭入侵，駭客宣稱偷走近1 PB資料；醫材大廠Stryker遭攻擊，數千台公司裝置被遠端抹除；員工福利業者Navia資料外洩，約270萬人受影響。">
+    <meta property="og:title" content="假買家說訂單被凍結，專門騙網路賣家｜資安週報 2026/03/16 - 03/22">
+    <meta property="og:description" content="本期重點：假買家說訂單被凍結，專門騙網路賣家；資安院：信箱被人從國外登入寄信，還刪掉寄件備份；便利商店和酒商配合盜刷，買菸酒洗錢，店長也涉案。">
     <meta property="og:url" content="https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-12.html">
     <meta property="og:image" content="https://glossary.astroicers.link/assets/og-weekly.png">
     <meta property="og:image:width" content="1200">
@@ -131,6 +131,11 @@
         }
         footer { margin-top: 3rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; }
         footer a { color: var(--primary); text-decoration: none; }
+        .viewpoint { margin-top: 0.75rem; padding-left: 0.75rem; border-left: 3px solid var(--primary); }
+        .viewpoint-note { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem; }
+        .sources-section { font-size: 0.875rem; }
+        .sources-section li { margin-left: 1.25rem; }
+        .sources-section p { color: var(--text-muted); margin-top: 0.5rem; }
     </style>
 </head>
 <body>
@@ -138,7 +143,7 @@
         <a href="../" class="back-link">&larr; 返回週報列表</a>
 
         <header>
-            <h1>資安週報 2026/03/17 - 2026/03/23</h1>
+            <h1>資安週報 2026/03/16 - 2026/03/22</h1>
             <p class="meta">報告編號：SEC-WEEKLY-2026-12 · 發布日期：2026-03-23</p>
         </header>
 
@@ -148,201 +153,113 @@
                 <div class="label">威脅等級</div>
             </div>
             <div class="summary-card">
-                <div class="value">10</div>
+                <div class="value">3</div>
                 <div class="label">資安事件</div>
             </div>
             <div class="summary-card">
-                <div class="value">10</div>
+                <div class="value">5</div>
                 <div class="label">漏洞數量</div>
             </div>
         </div>
 
         <section>
             <h2>本期總覽</h2>
-            <p>本期在2026年12月更正過：補上原本缺少的標題與來源連結，修正微軟更新和Cisco緊急指令的日期、漏洞評分，以及TELUS Digital與Stryker事件的說法，並補上3月之後的更新資訊。部分事件發生在本週之前，因仍需處理而收錄。</p>
+            <p>本週刑事局提醒網路賣家，假買家會說「訂單被凍結」，再用假客服騙錢。Cisco防火牆管理系統和SharePoint都有漏洞遭利用。中小企業先做兩件事：告訴負責網拍的人，任何客服都不會要驗證碼；檢查公司信箱有沒有從國外登入的紀錄。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）</p>
         </section>
 
         <section>
             <h2>行動建議</h2>
             <div class="actions">
                 <ul>
-                    <li>🔴 先處理本期已遭利用的漏洞：Chrome、SharePoint、Zimbra、Cisco SD-WAN。沒有使用的產品可略過</li>
-<li>🔴 把Chrome更新到146.0.7680.80以上，並重新啟動瀏覽器</li>
-<li>🔴 安裝微軟3月10日的每月安全更新，先更新Office和SQL Server</li>
-<li>🔴 3月19日到23日跑過Trivy、trivy-action或setup-trivy的公司，立即改用安全版本（Trivy 0.69.3、trivy-action 0.35.0、setup-trivy 0.2.6），檢查執行紀錄，並更換流程讀得到的所有金鑰</li>
-<li>🟡 檢查Microsoft Intune等裝置管理系統的管理員帳號：開啟多因子驗證，並設定抹除裝置要由另一位管理員核准</li>
-<li>🟡 確認客服等委外廠商是否使用TELUS Digital，如有使用，請詢問自家資料是否受影響</li>
-<li>🟡 把公司和員工的iPhone更新到最新的iOS</li>
+                    <li>🔴 用Cisco FMC：管理頁面只留給公司內部，並請維護廠商確認版本。</li>
+<li>🔴 自己架SharePoint或Zimbra：更新到現在的修正版，並檢查有沒有陌生帳號。</li>
+<li>🔴 公司信箱打開多因素驗證，檢查登入地點和轉寄規則。</li>
+<li>🟡 給顧賣場的同事一句固定回覆，不點買家傳來的客服連結。</li>
+<li>🟡 請網站廠商確認有沒有用Craft CMS或Livewire。</li>
 
                 </ul>
             </div>
         </section>
 
         <section>
-            <h2>資安新聞 (10)</h2>
+            <h2>資安新聞 (3)</h2>
+            <p class="viewpoint-note">每則先寫公告和紀錄裡查得到的事實。標明「我們的觀點」的段落，是坤安科技根據這些事實做的判斷和建議。</p>
             
         <div class="event-card">
-            <h3><a href="https://www.bleepingcomputer.com/news/security/telus-digital-confirms-breach-after-hacker-claims-1-petabyte-data-theft/" target="_blank" rel="noopener">TELUS Digital證實系統遭入侵，駭客宣稱偷走近1 PB資料</a></h3>
-            <p class="event-meta">BleepingComputer · 2026-03-12</p>
-            <p>客服外包商TELUS Digital證實，少數系統遭人未經授權進入，調查仍在進行。駭客組織ShinyHunters宣稱偷走近1 PB（約1,000 TB）的公司與客戶資料，並要求6,500萬美元，否則公開資料。這是駭客單方面的說法，媒體無法核實資料量。報導沒有提到檔案遭加密。</p>
+            <h3><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1887&amp;serno=ee5bec9e-7635-45d9-9573-359b98293796" target="_blank" rel="noopener">假買家說訂單被凍結，專門騙網路賣家</a></h3>
+            <p class="event-meta">內政部警政署刑事警察局 · 2026-03-17</p>
+            <p>刑事局在3月17日提醒，假買家會說下單後訂單被凍結，傳來假的客服頁面，要求賣家做「實名驗證」、掃銀行轉帳的QR Code或提供驗證碼。1月和2月共有6,735件網購詐騙，有寫平台的3,577件裡，7-ELEVEN賣貨便占2,656件，全家好賣+占379件。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>賣家怕的是失去訂單，所以會急著解決「凍結」。我們建議把順序反過來：先登入自己的賣場後台看，訂單沒有顯示凍結，就是假的。店裡請工讀生顧賣場的，給他一句可以直接貼上的回覆：「我們會自己跟平台確認，謝謝。」然後不要再點對方傳的任何東西。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.cybersecuritydive.com/news/stryker-confirms-cyberattack-is-contained-and-restoration-underway/815427/" target="_blank" rel="noopener">醫材大廠Stryker遭攻擊，數千台公司裝置被遠端抹除</a></h3>
-            <p class="event-meta">Cybersecurity Dive · 2026-03-23</p>
-            <p>攻擊發生在3月11日。媒體報導，攻擊者濫用管理公司裝置的Microsoft Intune，抹除數千台裝置的資料，訂單、製造和出貨一度中斷。與伊朗有關的駭客組織Handala宣稱犯案。Stryker在3月15日說這不是勒索軟體攻擊，3月23日補充，攻擊者曾用一個惡意檔案執行指令並隱藏行蹤，公司認為事件已受控制。公司先前也說，旗下醫療產品仍可安全使用。</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/178f600f-bd35-4b88-b601-1a71bec2a2a2/" target="_blank" rel="noopener">資安院：信箱被人從國外登入寄信，還刪掉寄件備份</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-03-22</p>
+            <p>資安院第37期資安週報（涵蓋3月16日到22日）舉出一個例子：有人從國外登入公務信箱寄信，再把寄件備份刪掉，推測是先前點了釣魚信交出密碼，後來檢查郵件主機的紀錄才發現。資安院建議加上多因素驗證、擋掉用不到的國家，並保留郵件紀錄。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>寄件備份被刪掉，信箱的主人不容易看出來。我們建議每個月做一次小檢查：在信箱設定裡看「最近的活動」和「轉寄規則」，有陌生的地點或不是自己設的規則，就改密碼並登出所有裝置，再通知最近一個月往來的客戶。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.bleepingcomputer.com/news/security/navia-discloses-data-breach-impacting-27-million-people/" target="_blank" rel="noopener">員工福利業者Navia資料外洩，約270萬人受影響</a></h3>
-            <p class="event-meta">BleepingComputer · 2026-03-19</p>
-            <p>美國員工福利管理業者Navia通報，2025年12月22日到2026年1月15日之間有人未經授權取得資料，約270萬人受影響。外洩欄位有姓名、生日、社會安全號碼、電話、電子郵件和福利方案資料。Navia表示理賠與財務資料沒有外洩。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://chromereleases.googleblog.com/2026/03/stable-channel-update-for-desktop_13.html" target="_blank" rel="noopener">Chrome兩個漏洞已遭利用，請更新到146.0.7680.80以上</a></h3>
-            <p class="event-meta">Google Chrome Releases · 2026-03-13</p>
-            <p>Google表示，繪圖元件Skia的CVE-2026-3909和執行網頁程式的V8引擎CVE-2026-3910都已有人利用。3月12日的146.0.7680.75只修好V8，Skia要到3月13日的146.0.7680.80才修好，更新後請重新啟動瀏覽器。美國CISA在3月13日把兩者列入已遭利用漏洞清單（<a href="https://glossary.astroicers.link/glossary/kev" class="term-link" title="已知遭利用漏洞清單">KEV</a>）。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.securityweek.com/cisa-warns-of-attacks-exploiting-recent-sharepoint-vulnerability/" target="_blank" rel="noopener">SharePoint重大漏洞已遭利用，1月就有更新</a></h3>
-            <p class="event-meta">SecurityWeek · 2026-03-19</p>
-            <p><a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2026-20963讓攻擊者不需帳號，就能在公司自己架設的SharePoint主機執行程式，影響2016、2019和Subscription Edition。微軟1月13日已提供更新，美國CISA在3月18日列入已遭利用漏洞清單。還沒更新的公司應立即安裝1月13日或之後的更新，裝完要再執行SharePoint產品設定精靈，否則修正可能沒有生效。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.tenable.com/blog/microsofts-march-2026-patch-tuesday-addresses-83-cves-cve-2026-21262-cve-2026-26127" target="_blank" rel="noopener">微軟3月更新修補83個漏洞，其中兩個事前已公開</a></h3>
-            <p class="event-meta">Tenable · 2026-03-10</p>
-            <p>微軟3月10日釋出每月更新，依Tenable統計共83個漏洞，8個為重大等級；各家計算方式不同，數字略有出入。SQL Server的CVE-2026-21262和.NET的CVE-2026-26127在更新前已公開，當時沒有發現遭利用。Office有兩個漏洞，不必打開檔案，只在預覽窗格顯示就可能觸發，應優先更新。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://socket.dev/blog/trivy-under-attack-again-github-actions-compromise" target="_blank" rel="noopener">漏洞掃描工具Trivy再次遭入侵，跑過的自動化流程可能洩漏金鑰</a></h3>
-            <p class="event-meta">Socket · 2026-03-20</p>
-            <p>攻擊者3月19日發布惡意的Trivy 0.69.4，並竄改trivy-action和setup-trivy的標籤，22日又放上惡意的Docker映像0.69.5和0.69.6，偷取自動化流程裡的金鑰與雲端帳密。這是2月底事件的延續，當時憑證沒有同時換完。3月19日到23日用過的公司，請改用Trivy 0.69.3和trivy-action 0.35.0，檢查執行紀錄，並更換流程讀得到的所有金鑰。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-sdwan-rpa-EHchtZk.html" target="_blank" rel="noopener">Cisco SD-WAN滿分漏洞遭利用，美國CISA發布緊急指令26-03</a></h3>
-            <p class="event-meta">Cisco · 2026-02-25</p>
-            <p>CVE-2026-20127讓攻擊者不需帳號，就能取得Cisco Catalyst SD-WAN（管理多據點連線的系統）的管理權限，CVSS為10.0。美國CISA在2月25日發布緊急指令，要求聯邦機關盤點、更新並檢查是否已遭入侵。只有更新到修正版本才能修好。請同時檢查登入紀錄有沒有陌生來源；最高權限若已遭奪取，CISA要求重建系統，不能只更新。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/03/apple-warns-older-iphones-vulnerable-to.html" target="_blank" rel="noopener">Apple呼籲盡快更新iPhone的iOS，防範Coruna和DarkSword網頁攻擊</a></h3>
-            <p class="event-meta">The Hacker News · 2026-03-20</p>
-            <p>這兩套攻擊工具鎖定沒更新的iPhone，使用者連上惡意或遭入侵的網站，資料就可能被偷。Apple表示，已更新的裝置不受這些攻擊影響。請更新到最新的iOS；留在iOS 18的要更新到18.7.7（4月1日擴大提供），更舊的機型更新到16.7.15或15.8.7，iOS 13或14要先升級到iOS 15。無法更新時，可考慮開啟「封閉模式」。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/03/cisa-warns-of-zimbra-sharepoint-flaw.html" target="_blank" rel="noopener">Zimbra郵件系統漏洞遭利用，在舊版介面開信就可能中招</a></h3>
-            <p class="event-meta">The Hacker News · 2026-03-19</p>
-            <p>攻擊者把惡意內容藏在信件的HTML裡，使用者在Zimbra的Classic介面打開信件，就可能觸發CVE-2025-66376，讓攻擊者在使用者的瀏覽器執行指令碼。2025年11月的10.0.18和10.1.13已修好，美國CISA在3月18日列入已遭利用漏洞清單。10.0版原廠已在2025年6月底停止一般支援，還在用的公司應規劃升級到10.1。</p>
+            <h3><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1885&amp;serno=b7d7ad0e-c892-4f65-99c2-45bfb4d1ef6f" target="_blank" rel="noopener">便利商店和酒商配合盜刷，買菸酒洗錢，店長也涉案</a></h3>
+            <p class="event-meta">內政部警政署刑事警察局 · 2026-03-19</p>
+            <p>刑事局在3月19日說明，假檢警騙到被害人的信用卡後，綁到手機支付，到配合的便利商店、酒商和餐酒館大量買菸酒或假消費，有店家的負責人或店長參與。一共查獲40人，32人受害，損失約9,248萬元。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>這次是負責人和店長參與，不只是店員疏忽。我們建議老闆先把話說清楚：看到同一個人連續刷大額的菸酒或禮券，可以拒絕，不會因為少做生意被罵。收銀系統若能設定，單筆或單日超過一定金額就要店長確認。員工私下配合盜刷，公司也可能被調查。</p>
         </div>
         
         </section>
 
         <section>
-            <h2>漏洞追蹤 (10)</h2>
+            <h2>漏洞追蹤 (5)</h2>
             <table>
                 <thead>
                     <tr><th>CVE ID</th><th>描述</th><th>嚴重性</th><th>CVSS</th></tr>
                 </thead>
                 <tbody>
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-3909" target="_blank">CVE-2026-3909</a></td>
-            <td>Chrome繪圖元件Skia漏洞，已遭利用，請更新到146.0.7680.80以上</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-3910" target="_blank">CVE-2026-3910</a></td>
-            <td>Chrome的V8引擎漏洞，已遭利用，開啟惡意網頁就可能觸發，請更新到146.0.7680.80以上</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20963" target="_blank">CVE-2026-20963</a></td>
-            <td>SharePoint免登入執行程式，已遭利用，請安裝1月13日或之後的更新並執行產品設定精靈</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-66376" target="_blank">CVE-2025-66376</a></td>
-            <td>Zimbra的Classic介面漏洞，開信就可能觸發，請更新到10.1.13以上（10.0版已停止一般支援）</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.2</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20127" target="_blank">CVE-2026-20127</a></td>
-            <td>Cisco SD-WAN免登入取得管理權限，已遭利用，請更新到修正版本</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20131" target="_blank">CVE-2026-20131</a></td>
+            <td>Cisco防火牆的管理系統FMC可被外人取得最高權限，已有勒索軟體使用，請向原廠確認修正版，管理頁面不要對外開放</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
             <td>10.0</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-21536" target="_blank">CVE-2026-21536</a></td>
-            <td>微軟裝置定價服務的漏洞，微軟已在雲端修好，用戶不必處理</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-32432" target="_blank">CVE-2025-32432</a></td>
+            <td>網站系統Craft CMS可被外人執行程式，已遭利用，請更新到5.12.6、4.18.10或更新的版本</td>
+            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
+            <td>10.0</td>
+        </tr>
+        
+        <tr>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20963" target="_blank">CVE-2026-20963</a></td>
+            <td>自己架的SharePoint可被外人執行程式，已遭利用，請安裝最新的安全性更新</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
             <td>9.8</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-26144" target="_blank">CVE-2026-26144</a></td>
-            <td>Excel漏洞可能讓Copilot代理模式把資料傳出去，請安裝3月更新</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-54068" target="_blank">CVE-2025-54068</a></td>
+            <td>用Laravel做的網站，Livewire第3版可能被外人執行指令，已遭利用，請網站廠商更新到3.6.4或更新的版本</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>7.5</td>
+            <td>9.2</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-1992" target="_blank">CVE-2026-1992</a></td>
-            <td>WordPress外掛ExactMetrics漏洞，請更新到9.0.3以上，同版也修好CVE-2026-1993</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-66376" target="_blank">CVE-2025-66376</a></td>
+            <td>Zimbra的舊版網頁信箱打開惡意信件就可能中招，已遭利用，請更新到比10.1.21更新的版本</td>
             <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-21262" target="_blank">CVE-2026-21262</a></td>
-            <td>SQL Server漏洞讓低權限帳號取得資料庫最高權限，更新前漏洞已公開</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-26113" target="_blank">CVE-2026-26113</a></td>
-            <td>Office預覽檔案就可能執行惡意程式，同類的CVE-2026-26110也要一起更新</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>8.4</td>
+            <td>7.2</td>
         </tr>
         </tbody>
             </table>
         </section>
 
         
-        <section class="terms-section">
-            <h2>📚 本期術語 (2)</h2>
-            <div class="terms-grid">
-                
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/kev" target="_blank">KEV</a></h3>
-                <p class="term-zh">已知遭利用漏洞清單</p>
-                <p class="term-def">CISA 維護的已確認遭實際利用的漏洞清單</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cve" target="_blank">CVE</a></h3>
-                <p class="term-zh">通用漏洞揭露</p>
-                <p class="term-def">公開已知漏洞的統一編號系統</p>
-            </div>
-            
-            </div>
+
+        <section class="sources-section">
+            <h2>資料來源</h2>
+            <ul><li><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1887&amp;serno=ee5bec9e-7635-45d9-9573-359b98293796" target="_blank" rel="noopener">超商寄貨與假買家詐騙的提醒，內政部警政署刑事警察局，115年3月17日</a></li><li><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/178f600f-bd35-4b88-b601-1a71bec2a2a2/" target="_blank" rel="noopener">資安週報第37期，國家資通安全研究院，115年3月26日</a></li><li><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1885&amp;serno=b7d7ad0e-c892-4f65-99c2-45bfb4d1ef6f" target="_blank" rel="noopener">店家配合假檢警盜刷的案件，內政部警政署刑事警察局，115年3月19日</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20131" target="_blank" rel="noopener">CVE-2026-20131 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20079" target="_blank" rel="noopener">CVE-2026-20079 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-32432" target="_blank" rel="noopener">CVE-2025-32432 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149920" target="_blank" rel="noopener">CVE-2026-149920 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20963" target="_blank" rel="noopener">CVE-2026-20963 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-65660" target="_blank" rel="noopener">CVE-2026-65660 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-54068" target="_blank" rel="noopener">CVE-2025-54068 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-66376" target="_blank" rel="noopener">CVE-2025-66376 漏洞紀錄，NVD</a></li></ul>
+            <p>刑事警察局的資料，依該局的政府網站資料開放宣告使用。資安院的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。</p><p>漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.</p><p>CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE&#x27;s copyright designation and this license in any such copy.</p>
         </section>
-        
 
         <footer>
             <p>

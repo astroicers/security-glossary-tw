@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>cPanel CVE-2026-41940 遭勒索軟體 Sorry 積極利用｜資安週報 2026/04/28 - 05/04</title>
-    <meta name="description" content="本期重點：cPanel CVE-2026-41940 遭勒索軟體 Sorry 積極利用；Linux 核心「Copy Fail」CVE-2026-31431 本地提權漏洞影響主流…。">
+    <title>網站主機的cPanel登入可被繞過，已有勒索軟體使用｜資安週報 2026/04/27 - 05/03</title>
+    <meta name="description" content="本期重點：網站主機的cPanel登入可被繞過，已有勒索軟體使用；資安院：內容談「免稅原則」的信，打開後電腦被裝後門；FBI：駭客入侵貨運公司的帳號，把貨改送到別的地方。">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="資安週報">
     <meta property="og:locale" content="zh_TW">
-    <meta property="og:title" content="cPanel CVE-2026-41940 遭勒索軟體 Sorry 積極利用｜資安週報 2026/04/28 - 05/04">
-    <meta property="og:description" content="本期重點：cPanel CVE-2026-41940 遭勒索軟體 Sorry 積極利用；Linux 核心「Copy Fail」CVE-2026-31431 本地提權漏洞影響主流…。">
+    <meta property="og:title" content="網站主機的cPanel登入可被繞過，已有勒索軟體使用｜資安週報 2026/04/27 - 05/03">
+    <meta property="og:description" content="本期重點：網站主機的cPanel登入可被繞過，已有勒索軟體使用；資安院：內容談「免稅原則」的信，打開後電腦被裝後門；FBI：駭客入侵貨運公司的帳號，把貨改送到別的地方。">
     <meta property="og:url" content="https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-18.html">
     <meta property="og:image" content="https://glossary.astroicers.link/assets/og-weekly.png">
     <meta property="og:image:width" content="1200">
@@ -131,6 +131,11 @@
         }
         footer { margin-top: 3rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; }
         footer a { color: var(--primary); text-decoration: none; }
+        .viewpoint { margin-top: 0.75rem; padding-left: 0.75rem; border-left: 3px solid var(--primary); }
+        .viewpoint-note { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem; }
+        .sources-section { font-size: 0.875rem; }
+        .sources-section li { margin-left: 1.25rem; }
+        .sources-section p { color: var(--text-muted); margin-top: 0.5rem; }
     </style>
 </head>
 <body>
@@ -138,7 +143,7 @@
         <a href="../" class="back-link">&larr; 返回週報列表</a>
 
         <header>
-            <h1>資安週報 2026/04/28 - 2026/05/04</h1>
+            <h1>資安週報 2026/04/27 - 2026/05/03</h1>
             <p class="meta">報告編號：SEC-WEEKLY-2026-18 · 發布日期：2026-05-04</p>
         </header>
 
@@ -148,113 +153,77 @@
                 <div class="label">威脅等級</div>
             </div>
             <div class="summary-card">
-                <div class="value">12</div>
+                <div class="value">5</div>
                 <div class="label">資安事件</div>
             </div>
             <div class="summary-card">
-                <div class="value">10</div>
+                <div class="value">4</div>
                 <div class="label">漏洞數量</div>
             </div>
         </div>
 
         <section>
+            <h2>本期總覽</h2>
+            <p>本週網站主機常用的cPanel有嚴重漏洞，已有勒索軟體使用。報稅季也開始了，資安院發現談「免稅原則」的惡意信。中小企業先做兩件事：問主機商cPanel更新了沒有；提醒會計，報稅的事自己上官網查，不開信裡的附件。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）</p>
+        </section>
+
+        <section>
             <h2>行動建議</h2>
             <div class="actions">
                 <ul>
-                    <li>🔴 【立即】修補 cPanel/WHM CVE-2026-41940（CISA KEV，勒索軟體 Sorry 已積極利用，逾兩萬台伺服器遭駭）</li>
-<li>🔴 【立即】套用 Linux 核心 Copy Fail CVE-2026-31431 安全修補（KEV 期限 2026-05-15，影響所有主流 Linux 含雲端/容器環境）</li>
-<li>🔴 【緊急】修補 ConnectWise ScreenConnect CVE-2024-1708 路徑遍歷漏洞（KEV 重新列入，期限 2026-05-12）</li>
-<li>🔴 【緊急】修補 Microsoft Windows CVE-2026-32202 防護機制失敗漏洞（KEV，期限 2026-05-12）</li>
-<li>🔴 稽核 CI/CD 管線所有 npm 套件雜湊值，輪換可能受 TeamPCP 供應鏈攻擊影響的 API 金鑰與憑證</li>
-<li>🔴 升級 @google/gemini-cli 及相關 GitHub Actions，修補 CVSS 10 滿分 RCE 漏洞</li>
-<li>🟡 對接觸加密資產人員進行 BlueNoroff AI 深偽 Zoom 詐騙意識訓練，導入帶外驗證機制確認敏感操作指令</li>
-<li>🟡 部署端點偵測與回應（<a href="https://glossary.astroicers.link/glossary/edr" class="term-link" title="端點偵測與回應">EDR</a>）並監控異常網路隧道連線，防範 DEEP#DOOR 類型後門潛伏</li>
-<li>🟡 實施資料存取最小權限與 <a href="https://glossary.astroicers.link/glossary/dlp" class="term-link" title="資料外洩防護">DLP</a> 政策，加強內部人員對敏感研究資料的稽核（參考 UK Biobank 事件）</li>
-<li>🟢 評估 AI 驅動漏洞發現工具（如 Claude Security）導入計畫，強化自動化程式碼安全掃描能力</li>
+                    <li>🔴 問主機商cPanel的更新日期，並自己下載一份網站備份。</li>
+<li>🔴 提醒會計：稅務的事從報稅網站或國稅局電話確認，不開信裡的附件。</li>
+<li>🔴 問電腦維護廠商有沒有用ScreenConnect，版本多少。</li>
+<li>🟡 出貨前用原本的電話核對司機和車號，並拍照。</li>
+<li>🟡 NAS和Linux主機安裝最新更新並重新開機。</li>
 
                 </ul>
             </div>
         </section>
 
         <section>
-            <h2>資安新聞 (12)</h2>
+            <h2>資安新聞 (5)</h2>
+            <p class="viewpoint-note">每則先寫公告和紀錄裡查得到的事實。標明「我們的觀點」的段落，是坤安科技根據這些事實做的判斷和建議。</p>
             
         <div class="event-card">
-            <h3><a href="https://www.ithome.com.tw/news/cve-2026-41940-sorry-ransomware" target="_blank" rel="noopener">cPanel CVE-2026-41940 遭勒索軟體 Sorry 積極利用，逾兩萬台伺服器淪陷</a></h3>
-            <p class="event-meta">iThome 資安 / CyberScoop · 2026-05-03</p>
-            <p>cPanel 與 WHM 的身份驗證繞過重大漏洞 <a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2026-41940（<a href="https://glossary.astroicers.link/glossary/cvss" class="term-link" title="通用漏洞評分系統">CVSS</a> 9.8）遭勒索軟體組織 Sorry 積極利用，攻擊者可無須身份驗證直接取得控制面板存取權。CISA 已列入 <a href="https://glossary.astroicers.link/glossary/kev" class="term-link" title="已知遭利用漏洞清單">KEV</a> 目錄要求聯邦機構於 2026-05-03 前完成修補。Shadowserver 基金會偵測網際網路上已有逾兩萬台伺服器遭駭，並出現可一鍵利用的概念驗證框架，全球主機代管業者面臨重大威脅。</p>
+            <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-41940" target="_blank" rel="noopener">網站主機的cPanel登入可被繞過，已有勒索軟體使用</a></h3>
+            <p class="event-meta">NVD · 2026-04-30</p>
+            <p><a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2026-41940出在網站主機常用的控制台cPanel和WHM，外人不用密碼就能進到控制台，<a href="https://glossary.astroicers.link/glossary/cvss" class="term-link" title="通用漏洞評分系統">CVSS</a> 3.1版評9.8分。4月29日公布，CISA隔天就列入已遭利用漏洞清單，現在也標示有勒索軟體使用。多個版本有修正，例如11.136.0.5和11.134.0.20。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>這個漏洞要由主機商修，但資料是你的。我們建議今天寫信問主機商三題：我們的主機有沒有用cPanel、哪一天更新的、更新前有沒有查過被入侵的跡象。等回覆的同時，自己下載一份網站和資料庫的備份。更新前就被放進來的東西，更新不會自動清掉。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/05/cisa-adds-actively-exploited-linux-root.html" target="_blank" rel="noopener">Linux 核心「Copy Fail」CVE-2026-31431 本地提權漏洞影響主流發行版</a></h3>
-            <p class="event-meta">The Hacker News / iThome 資安 · 2026-05-01</p>
-            <p>資安廠商 Theori 以 AI 輔助逆向工程揭露 Linux 核心 9 年舊漏洞「Copy Fail」（CVE-2026-31431，CVSS 7.8），可讓無特權本地使用者取得 root 權限，廣泛影響自 2017 年以來的主流 Linux 版本。CISA 已列入 KEV 目錄，Microsoft 研究亦確認漏洞影響雲端環境與 Kubernetes 工作負載，概念驗證程式碼僅 10 行。</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/51310186-c414-4fcb-8271-50490864c6d3/" target="_blank" rel="noopener">資安院：內容談「免稅原則」的信，打開後電腦被裝後門</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-05-03</p>
+            <p>資安院第43期資安週報（涵蓋4月27日到5月3日）舉出一個例子：有人收到報稅季的信，內容談免稅原則，信以為真後打開，電腦被裝了後門程式。資安院提醒，主旨可能出現免稅、退稅、申報、補件等字眼，不要打開來路不明的檔案。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>五月的會計，看到「補件」兩個字很難不打開。我們建議會計在這段時間用一個簡單的方法：稅務的事只從財政部的報稅網站或國稅局的電話確認，信裡的附件一律不打開。幫你記帳的事務所，也先約好用哪個信箱、檔名怎麼寫，不符合的就打電話問。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.darkreading.com/threat-intelligence/teampcp-hits-sap-packages-mini-shai-hulud" target="_blank" rel="noopener">TeamPCP「Mini Shai-Hulud」供應鏈攻擊波及 SAP、Lightning、Intercom 套件</a></h3>
-            <p class="event-meta">Dark Reading / SecurityWeek · 2026-04-30</p>
-            <p>威脅組織 TeamPCP 竄改 SAP 相關 npm 套件、PyTorch Lightning 及 Intercom-client，植入憑證竊取惡意程式，並進一步部署 Vect 2.0 <a href="https://glossary.astroicers.link/glossary/ransomware" class="term-link" title="勒索軟體">勒索軟體</a>。Vect 2.0 因設計缺陷對大型檔案進行清零而非加密，實際上充當資料抹除器，即使支付贖金也無法恢復資料。受影響套件合計每月下載量近千萬次，逾 1,800 個開發環境受波及。</p>
+            <h3><a href="https://www.ic3.gov/PSA/2026/PSA260430" target="_blank" rel="noopener">FBI：駭客入侵貨運公司的帳號，把貨改送到別的地方</a></h3>
+            <p class="event-meta">FBI網路犯罪申訴中心（IC3） · 2026-04-30</p>
+            <p>FBI在4月30日提醒，有人寄信給貨運業者，說有合約要簽或有一則負評要處理，趁機裝遠端控制工具，再用業者的帳號接單，把貨物送到別的地方。2025年美國和加拿大的貨物竊盜損失近7.25億美元，比前一年多六成。這是北美的數字。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>有出口的工廠，貨交出去之後多半靠文件確認。我們建議加三個小動作：提貨前用原本的電話和貨運公司對一次司機姓名和車號；現場拍下司機和車牌；每週看一次信箱有沒有不是自己設的轉寄或刪除規則。臨時通知換公司來載貨，就先不要放行。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/05/trellix-confirms-source-code-breach.html" target="_blank" rel="noopener">資安廠商 Trellix 遭入侵，攻擊者未授權存取部分原始碼庫</a></h3>
-            <p class="event-meta">The Hacker News · 2026-05-02</p>
-            <p>資安廠商 Trellix 確認其原始碼儲存庫遭入侵，攻擊者得以存取「部分」原始碼。Trellix 已與頂尖鑑識專家合作調查，並通報執法機關。原始碼洩漏可能使攻擊者深入瞭解 Trellix 產品機制，提升未來攻擊精準度，對其企業客戶構成潛在供應鏈威脅。</p>
+            <h3><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1887&amp;serno=8763b21e-5786-4a01-a120-b58d2f0e571c" target="_blank" rel="noopener">免費送媽祖手鍊，騙走提款卡和密碼</a></h3>
+            <p class="event-meta">內政部警政署刑事警察局 · 2026-05-02</p>
+            <p>刑事局在5月2日提醒，有人在網路上說免費送白沙屯媽祖的手鍊，再用假的付款連結說實名驗證失敗，要求寄出提款卡並告知密碼。一名信眾損失超過7萬元，帳戶也被列為警示。刑事局說，這類案件從3月起增加。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>免費的東西最容易讓人放下戒心，廟會、展覽和開幕活動都可能被借用。我們建議辦活動送贈品的店家，在貼文寫清楚：領取不需要付款，也不會要銀行資料。公司的提款卡如果由員工保管，也要講明：任何理由都不能寄出，密碼不能寫在卡套上。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/05/china-linked-hackers-target-asian.html" target="_blank" rel="noopener">中國連結 APT 組織針對亞太政府、國防部門及 NATO 成員國發動間諜攻擊</a></h3>
-            <p class="event-meta">The Hacker News · 2026-05-01</p>
-            <p>資安研究人員揭露新一波中國背景 <a href="https://glossary.astroicers.link/glossary/apt" class="term-link" title="進階持續性威脅">APT</a> 間諜攻擊，目標涵蓋南亞、東南亞、東亞的政府與國防部門，以及一個歐洲 NATO 成員國政府、記者和社會運動人士。攻擊手法包含魚叉式網路釣魚、水坑攻擊及自訂後門植入，目的在竊取外交政策與軍事情報。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.darkreading.com/threat-intelligence/bluenoroff-uses-fake-zoom-calls" target="_blank" rel="noopener">BlueNoroff 以偽造 Zoom 通話與 AI 虛擬化身鎖定加密貨幣高管</a></h3>
-            <p class="event-meta">Dark Reading · 2026-04-28</p>
-            <p>北韓 BlueNoroff 組織採用新型攻擊手法，竊取受害者視訊素材後利用 AI 生成虛擬化身，在偽造 Zoom 通話中冒充可信任聯絡人，誘騙加密貨幣高管執行惡意程式。2026 年北韓累計竊取的加密貨幣已佔全球遭竊總量的 76%，AI 技術顯著提升其攻擊規模與成功率。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/04/google-fixes-cvss-10-gemini-cli-ci-rce.html" target="_blank" rel="noopener">Google Gemini CLI 被發現 CVSS 10 滿分遠端程式碼執行漏洞</a></h3>
-            <p class="event-meta">The Hacker News · 2026-04-30</p>
-            <p>Google Gemini CLI npm 套件（@google/gemini-cli）及 GitHub Actions 工作流程被發現最高嚴重性 <a href="https://glossary.astroicers.link/glossary/rce" class="term-link" title="遠端程式碼執行">RCE</a> <a href="https://glossary.astroicers.link/glossary/vulnerability" class="term-link" title="漏洞">漏洞</a>（CVSS 10），攻擊者可透過惡意內容觸發遠端程式碼執行。Google 已完成修補並發布安全更新，使用 Gemini CLI 的開發者及 CI/CD 管線應立即升級至最新版本。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/04/new-python-backdoor-uses-tunneling.html" target="_blank" rel="noopener">DEEP#DOOR Python 後門框架以隧道技術竊取雲端憑證</a></h3>
-            <p class="event-meta">The Hacker News / SecurityWeek · 2026-04-30</p>
-            <p>研究人員揭露名為 DEEP#DOOR 的隱密 Python 後門框架，利用隧道服務繞過防火牆偵測，在 Windows 主機建立持久化存取，竊取瀏覽器儲存密碼、雲端 API 金鑰及 SaaS 服務憑證，設計用於長期潛伏的間諜攻擊。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/05/30000-facebook-accounts-hacked-via.html" target="_blank" rel="noopener">越南駭客組織利用 Google AppSheet 釣魚中繼竊取三萬 Facebook 帳戶</a></h3>
-            <p class="event-meta">The Hacker News · 2026-05-01</p>
-            <p>新發現的越南背景駭客組織透過 Google AppSheet 作為釣魚郵件中繼，規避傳統安全過濾機制，成功竊取逾三萬個 Facebook 帳戶。攻擊者濫用合法雲端服務提升釣魚信件的可信度，帳戶隨後用於散播惡意廣告和詐騙活動。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.infosecurity-magazine.com/news/medtronic-confirms-breach-shinyhunters" target="_blank" rel="noopener">Medtronic 確認遭 ShinyHunters 入侵，數百萬筆醫療記錄疑遭竊</a></h3>
-            <p class="event-meta">Infosecurity Magazine · 2026-04-28</p>
-            <p>醫療設備大廠 Medtronic 確認遭知名駭客組織 ShinyHunters 入侵 IT 系統，數百萬筆患者醫療記錄疑似外洩。此事件延續 ShinyHunters 針對醫療業的攻擊趨勢，醫療資料因含有高度敏感個人資訊而成為地下市場高價商品。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.ithome.com.tw/news/uk-biobank-data-breach" target="_blank" rel="noopener">英國 UK Biobank 50 萬筆生物資料遭內部研究員洩露至阿里巴巴平台</a></h3>
-            <p class="event-meta">iThome 資安 · 2026-05-01</p>
-            <p>全球最大生物樣本資料庫英國 UK Biobank 發生嚴重內部威脅事件，一名參與研究的人員將 50 萬筆參與者生物資料外洩，並流入阿里巴巴電商平台兜售。外洩資料包含高度敏感的遺傳與生物資訊，凸顯學術研究機構在內部人員控管上的重大漏洞。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://cyberscoop.com/incident-responders-ryan-goldberg-kevin-martin-blackcat" target="_blank" rel="noopener">兩名前資安事件回應專家因參與 BlackCat 勒索攻擊各判四年有期徒刑</a></h3>
-            <p class="event-meta">CyberScoop / SecurityWeek · 2026-04-30</p>
-            <p>美國司法部宣判兩名前資安事件回應專家 Ryan Goldberg 與 Kevin Martin，因利用專業知識協助 <a href="https://glossary.astroicers.link/glossary/blackcat" class="term-link" title="BlackCat 勒索軟體">BlackCat</a> 勒索軟體集團攻擊五家企業並勒索約 130 萬美元，各判處四年有期徒刑。另有一名勒索談判人員認罪，坦承在協助受害者談判同時秘密為勒索集團效力。</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/51310186-c414-4fcb-8271-50490864c6d3/" target="_blank" rel="noopener">新代遭加密攻擊，網站和內部系統運作正常</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-04-29</p>
+            <p>資安院第43期資安週報整理的公司公告中，新代在4月29日說遭到加密攻擊，網站和內部系統運作正常，沒有發現資料外洩。這一週只列出這一家。整理的內容沒有寫被加密的是哪些設備，也沒有寫駭客怎麼進來。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>整理的內容沒有寫哪些設備被加密，所以不能判斷影響多大。我們建議小公司先做一個便宜的警報：在共用資料夾放一個沒有人會用的檔案，請資訊人員設定它一被更改就發通知。加密程式會一個一個改檔案，碰到它就可能提早被發現。這不能代替備份。</p>
         </div>
         
         </section>
 
         <section>
-            <h2>漏洞追蹤 (10)</h2>
+            <h2>漏洞追蹤 (4)</h2>
             <table>
                 <thead>
                     <tr><th>CVE ID</th><th>描述</th><th>嚴重性</th><th>CVSS</th></tr>
@@ -262,72 +231,30 @@
                 <tbody>
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-41940" target="_blank">CVE-2026-41940</a></td>
-            <td>cPanel &amp; WHM 身份驗證繞過漏洞（KEV ⚠️）</td>
+            <td>網站主機的cPanel和WHM可被繞過登入，已有勒索軟體使用，請主機商更新到11.136.0.5、11.134.0.20或各版本的修正版</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-31431" target="_blank">CVE-2026-31431</a></td>
-            <td>Linux Kernel 本地提權漏洞 Copy Fail（KEV ⚠️）</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.8</td>
+            <td>9.3</td>
         </tr>
         
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-1708" target="_blank">CVE-2024-1708</a></td>
-            <td>ConnectWise ScreenConnect 路徑遍歷漏洞（KEV ⚠️）</td>
+            <td>遠端支援工具ScreenConnect可能被執行程式，已有勒索軟體使用，請更新到26.6.5.9742或更新的版本</td>
             <td style="color: #f97316; font-weight: 600;">HIGH</td>
             <td>8.4</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-32202" target="_blank">CVE-2026-32202</a></td>
-            <td>Microsoft Windows 防護機制失敗漏洞（KEV ⚠️）</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.5</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-7096" target="_blank">CVE-2026-7096</a></td>
-            <td>Tenda HG3 OS 指令注入漏洞</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-7068" target="_blank">CVE-2026-7068</a></td>
-            <td>D-Link DIR-825 緩衝區溢位漏洞</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-7078" target="_blank">CVE-2026-7078</a></td>
-            <td>Tenda F456 多個緩衝區溢位漏洞</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-7106" target="_blank">CVE-2026-7106</a></td>
-            <td>WordPress Custom Role Manager 權限提升漏洞</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-5941" target="_blank">CVE-2026-5941</a></td>
-            <td>PDF 處理函式庫無效記憶體寫入漏洞</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-31431" target="_blank">CVE-2026-31431</a></td>
+            <td>Linux主機的漏洞可讓已登入的人取得最高權限，已遭利用，請安裝系統最新的核心更新並重新開機</td>
             <td style="color: #f97316; font-weight: 600;">HIGH</td>
             <td>7.8</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-7065" target="_blank">CVE-2026-7065</a></td>
-            <td>BuildingAI 遠端上傳 API <a href="https://glossary.astroicers.link/glossary/ssrf" class="term-link" title="伺服器端請求偽造">伺服器端請求偽造</a></td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-32202" target="_blank">CVE-2026-32202</a></td>
+            <td>Windows的安全檢查可被繞過，已遭利用，請安裝最新的Windows更新，至少要2026年12月的</td>
             <td style="color: #eab308; font-weight: 600;">MEDIUM</td>
-            <td>7.3</td>
+            <td>4.3</td>
         </tr>
         </tbody>
             </table>
@@ -335,15 +262,9 @@
 
         
         <section class="terms-section">
-            <h2>📚 本期術語 (11)</h2>
+            <h2>📚 本期術語 (2)</h2>
             <div class="terms-grid">
                 
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/kev" target="_blank">KEV</a></h3>
-                <p class="term-zh">已知遭利用漏洞清單</p>
-                <p class="term-def">CISA 維護的已確認遭實際利用的漏洞清單</p>
-            </div>
-            
             <div class="term-card">
                 <h3><a href="https://glossary.astroicers.link/glossary/cvss" target="_blank">CVSS</a></h3>
                 <p class="term-zh">通用漏洞評分系統</p>
@@ -356,51 +277,15 @@
                 <p class="term-def">公開已知漏洞的統一編號系統</p>
             </div>
             
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/ransomware" target="_blank">Ransomware</a></h3>
-                <p class="term-zh">勒索軟體</p>
-                <p class="term-def">加密受害者資料並要求贖金的惡意程式</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/apt" target="_blank">APT</a></h3>
-                <p class="term-zh">進階持續性威脅</p>
-                <p class="term-def">國家級駭客組織發動的長期網路攻擊</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/vulnerability" target="_blank">Vulnerability</a></h3>
-                <p class="term-zh">漏洞</p>
-                <p class="term-def">系統或軟體中可被利用的安全弱點</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/rce" target="_blank">RCE</a></h3>
-                <p class="term-zh">遠端程式碼執行</p>
-                <p class="term-def">攻擊者可遠端在目標系統執行任意程式碼的漏洞</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/blackcat" target="_blank">BlackCat</a></h3>
-                <p class="term-zh">BlackCat 勒索軟體</p>
-                <p class="term-def">使用 Rust 語言開發的進階勒索軟體</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/ssrf" target="_blank">SSRF</a></h3>
-                <p class="term-zh">伺服器端請求偽造</p>
-                <p class="term-def">利用伺服器發送請求存取內部資源的攻擊</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/edr" target="_blank">EDR</a></h3>
-                <p class="term-zh">端點偵測與回應</p>
-                <p class="term-def">監控端點設備以偵測和回應威脅的安全解決方案</p>
-            </div>
-            
             </div>
         </section>
         
+
+        <section class="sources-section">
+            <h2>資料來源</h2>
+            <ul><li><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/51310186-c414-4fcb-8271-50490864c6d3/" target="_blank" rel="noopener">資安週報第43期，國家資通安全研究院，115年5月7日</a></li><li><a href="https://www.ic3.gov/PSA/2026/PSA260430" target="_blank" rel="noopener">利用電腦入侵竊取貨物的提醒（I-043026-PSA），FBI網路犯罪申訴中心（IC3），2026年4月30日</a></li><li><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1887&amp;serno=8763b21e-5786-4a01-a120-b58d2f0e571c" target="_blank" rel="noopener">詐團盯上媽祖繞境，內政部警政署刑事警察局，115年5月2日</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-41940" target="_blank" rel="noopener">CVE-2026-41940 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-1708" target="_blank" rel="noopener">CVE-2024-1708 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-84869" target="_blank" rel="noopener">CVE-2026-84869 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-31431" target="_blank" rel="noopener">CVE-2026-31431 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-32202" target="_blank" rel="noopener">CVE-2026-32202 漏洞紀錄，NVD</a></li></ul>
+            <p>刑事警察局的資料，依該局的政府網站資料開放宣告使用。資安院的資料為引用，文件名和網址列在上面。FBI和IC3的資料可以散布和複製，不代表FBI為本刊背書。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。</p><p>漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.</p><p>CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE&#x27;s copyright designation and this license in any such copy.</p>
+        </section>
 
         <footer>
             <p>
