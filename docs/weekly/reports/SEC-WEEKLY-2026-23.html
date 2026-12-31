@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Miasma蠕蟲供應鏈攻擊入侵73個Microsoft GitHub儲存庫｜資安週報 2026/06/01 - 06/07</title>
-    <meta name="description" content="本期重點：Miasma蠕蟲供應鏈攻擊入侵73個Microsoft GitHub儲存庫；Cisco Catalyst SD-WAN Manager CVE-2026-20245零時差漏洞遭積…。">
+    <title>巨路部分系統遭攻擊，用每天的備份復原｜資安週報 2026/06/01 - 06/07</title>
+    <meta name="description" content="本期重點：巨路部分系統遭攻擊，用每天的備份復原；資安院：網站的檔案只要有連結，不用登入就能下載；Android漏洞已遭利用，手機裡的惡意App能取得更高權限。">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="資安週報">
     <meta property="og:locale" content="zh_TW">
-    <meta property="og:title" content="Miasma蠕蟲供應鏈攻擊入侵73個Microsoft GitHub儲存庫｜資安週報 2026/06/01 - 06/07">
-    <meta property="og:description" content="本期重點：Miasma蠕蟲供應鏈攻擊入侵73個Microsoft GitHub儲存庫；Cisco Catalyst SD-WAN Manager CVE-2026-20245零時差漏洞遭積…。">
+    <meta property="og:title" content="巨路部分系統遭攻擊，用每天的備份復原｜資安週報 2026/06/01 - 06/07">
+    <meta property="og:description" content="本期重點：巨路部分系統遭攻擊，用每天的備份復原；資安院：網站的檔案只要有連結，不用登入就能下載；Android漏洞已遭利用，手機裡的惡意App能取得更高權限。">
     <meta property="og:url" content="https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-23.html">
     <meta property="og:image" content="https://glossary.astroicers.link/assets/og-weekly.png">
     <meta property="og:image:width" content="1200">
@@ -131,6 +131,11 @@
         }
         footer { margin-top: 3rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; }
         footer a { color: var(--primary); text-decoration: none; }
+        .viewpoint { margin-top: 0.75rem; padding-left: 0.75rem; border-left: 3px solid var(--primary); }
+        .viewpoint-note { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem; }
+        .sources-section { font-size: 0.875rem; }
+        .sources-section li { margin-left: 1.25rem; }
+        .sources-section p { color: var(--text-muted); margin-top: 0.5rem; }
     </style>
 </head>
 <body>
@@ -148,192 +153,94 @@
                 <div class="label">威脅等級</div>
             </div>
             <div class="summary-card">
-                <div class="value">13</div>
+                <div class="value">4</div>
                 <div class="label">資安事件</div>
             </div>
             <div class="summary-card">
-                <div class="value">12</div>
+                <div class="value">3</div>
                 <div class="label">漏洞數量</div>
             </div>
         </div>
 
         <section>
+            <h2>本期總覽</h2>
+            <p>本週巨路公告系統遭攻擊，用每天的備份復原。資安院提醒，網站上的檔案可能只要有連結就能下載。中小企業先做兩件事：確認備份每天真的有做成功；用沒登入的瀏覽器，試試看打不打得開自己網站的檔案連結。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）</p>
+        </section>
+
+        <section>
             <h2>行動建議</h2>
             <div class="actions">
                 <ul>
-                    <li>🔴 立即修補Cisco SD-WAN Manager <a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2026-20245（暫無patch，實施網路隔離與ACL管控），期限 2026-06-09</li>
-<li>🔴 更新WordPress Everest Forms Pro至最新版（CVE-2026-3300，CVSS 9.8，已遭積極利用），期限 2026-06-09</li>
-<li>🔴 於2026-06-19前修補SolarWinds Serv-U（CVE-2026-28318，KEV政府機關強制期限）</li>
-<li>🔴 全面稽核npm及GitHub Actions工作流程，排除Miasma/IronWorm供應鏈感染風險，期限 2026-06-10</li>
-<li>🟡 修補Cisco Unified CM CVE-2026-20230 SSRF漏洞（PoC已公開），期限 2026-06-12</li>
-<li>🟡 部署Chrome 149更新，修補429個漏洞（含逾100個嚴重或高危），期限 2026-06-10</li>
-<li>🟡 更新Claude Code GitHub Action至最新版並審查工作流程機密存取範圍，期限 2026-06-10</li>
-<li>🟡 對社交媒體帳號啟用FIDO2硬體安全金鑰，防範AI機器人帳號劫持攻擊，期限 2026-06-15</li>
-<li>🟢 對員工進行中國間諜社交工程識別培訓（五眼聯盟示警），限制職務資訊在公開平台曝露，期限 2026-06-30</li>
-<li>🟢 檢查關鍵基礎設施ATG系統是否有網際網路曝露介面，更換預設密碼，期限 2026-06-20</li>
+                    <li>🔴 看一次昨天的備份紀錄，確認有成功，並挑一個檔案實際還原。</li>
+<li>🔴 公司用的Android手機更新到最新，收不到更新的不要再處理公司資料。</li>
+<li>🟡 用無痕視窗測試網站和雲端硬碟的檔案連結，打得開的加上登入。</li>
+<li>🟡 用Magento開店的，請廠商列出所有外掛的版本並更新。</li>
+<li>🟡 檔期前在官網和粉專置頂物流、付款方式和正式客服帳號。</li>
 
                 </ul>
             </div>
         </section>
 
         <section>
-            <h2>資安新聞 (13)</h2>
+            <h2>資安新聞 (4)</h2>
+            <p class="viewpoint-note">每則先寫公告和紀錄裡查得到的事實。標明「我們的觀點」的段落，是坤安科技根據這些事實做的判斷和建議。</p>
             
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/06/miasma-worm-hits-73-microsoft-github.html" target="_blank" rel="noopener">Miasma蠕蟲供應鏈攻擊入侵73個Microsoft GitHub儲存庫</a></h3>
-            <p class="event-meta">The Hacker News · 2026-06-06</p>
-            <p>自我複製的Miasma供應鏈蠕蟲感染微軟旗下73個GitHub儲存庫，涵蓋Azure、Azure-Samples、Microsoft、MicrosoftDocs四個組織。攻擊者利用postinstall腳本機制植入惡意程式，並透過GitHub Actions工作流程進行自我複製傳播，GitHub已緊急停用受影響儲存庫。同週npm生態系亦遭IronWorm與Miasma雙波攻擊，逾50個合法套件遭汙…</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/434a9d14-6980-49c4-a879-73232bfe9ca1/" target="_blank" rel="noopener">巨路部分系統遭攻擊，用每天的備份復原</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-06-02</p>
+            <p>資安院第48期資安週報整理的公司公告中，巨路在6月2日說有一部分系統被駭客攻擊，用每天的備份復原，沒有發現資料外洩，對營運沒有重大影響。資安院的整理沒有寫駭客怎麼進來。這一週只列出這一家。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>「每天的備份」是這則公告裡最重要的幾個字。我們建議今天就請資訊人員給你看一樣東西：昨天的備份紀錄，時間、大小和有沒有失敗。備份停了，常常要到出事才發現。復原前也要先掃描，因為把有問題的檔案還原回去，等於請對方再來一次。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.securityweek.com/cisco-warns-of-7th-sd-wan-zero-day-exploited-in-2026/" target="_blank" rel="noopener">Cisco Catalyst SD-WAN Manager CVE-2026-20245零時差漏洞遭積極利用（全年第7個）</a></h3>
-            <p class="event-meta">SecurityWeek · 2026-06-05</p>
-            <p>Cisco警告Catalyst SD-WAN Manager存在高危漏洞CVE-2026-20245（<a href="https://glossary.astroicers.link/glossary/cvss" class="term-link" title="通用漏洞評分系統">CVSS</a> 7.8），可允許攻擊者以root身份執行任意指令，目前無修補程式可用，是2026年Cisco SD-WAN系列遭利用的第7個零時差漏洞，影響On-Prem、Cloud-Pro、Cloud及FedRAMP等所有部署類型。</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/434a9d14-6980-49c4-a879-73232bfe9ca1/" target="_blank" rel="noopener">資安院：網站的檔案只要有連結，不用登入就能下載</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-06-07</p>
+            <p>資安院第48期資安週報（涵蓋6月1日到7日）舉出一個例子：某官方網站上的檔案，任何人有連結就能下載，不需要登入，是從紀錄看到有陌生位址在掃資料夾才發現。資安院建議上線前用沒登入的狀態測試，把內部、備份和暫存檔移出公開的資料夾，並留意大量下載。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>報價單、合約和履歷常常就放在這種連結裡，網址還有規則可以猜。我們建議做一個小測試：在後台下載一個檔案，複製網址，貼到手機的無痕視窗。打得開，就請廠商加上登入檢查。雲端硬碟也一樣，把「知道連結的人都能看」改成只給指定的人。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/06/ironworm-and-new-miasma-worm-variant.html" target="_blank" rel="noopener">IronWorm與Miasma雙波攻擊衝擊npm生態系，逾700個程式碼庫遭汙染</a></h3>
-            <p class="event-meta">The Hacker News · 2026-06-05</p>
-            <p>JFrog揭露兩波npm供應鏈攻擊：IronWorm以Rust語言撰寫，透過eBPF核心rootkit隱藏自身，可竊取超過80種機密資料（含GitHub <a href="https://glossary.astroicers.link/glossary/oauth" class="term-link" title="OAuth 授權協定">OAuth</a> token、雲端平台憑證）並透過Tor傳送；Miasma蠕蟲則感染逾90版本的@redhat-cloud-services套件，在CI/CD環境中自我複製擴散。兩波攻擊合計汙染逾700個GitHub程式碼庫。</p>
+            <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-48595" target="_blank" rel="noopener">Android漏洞已遭利用，手機裡的惡意App能取得更高權限</a></h3>
+            <p class="event-meta">NVD、JPCERT/CC · 2026-06-02</p>
+            <p><a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2025-48595影響Android 14、15和16，已經在手機上執行的程式可以取得更高權限，不需要使用者動作，評分8.4。6月1日公布，CISA隔天列入已遭利用漏洞清單。日本的資安通報機構JPCERT/CC說，那次更新修補的部分漏洞有跡象顯示被用在少數特定目標的攻擊，沒有點名是哪一個。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>Android的更新要等手機廠牌推出，每一牌速度不同，這才是麻煩的地方。我們建議公司用的手機都更新到廠牌現在提供的最新版，「安全性更新」的日期還停在2026年6月以前的最優先。已經收不到更新的舊手機，不要再用來收公司信、登入網銀或當收款機。App只從Google Play安裝。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/06/hackers-exploit-critical-everest-forms.html" target="_blank" rel="noopener">Everest Forms Pro CVE-2026-3300（CVSS 9.8）遭積極利用，可完全接管WordPress網站</a></h3>
-            <p class="event-meta">The Hacker News · 2026-06-05</p>
-            <p>WordPress表單外掛Everest Forms Pro（約4,000個活躍安裝）存在遠端程式碼執行漏洞CVE-2026-3300，CVSS評分高達9.8，影響1.9.12及以下所有版本。攻擊者已積極利用此漏洞執行任意程式碼並完全接管受影響網站，Wordfence於3個月前已通報並取得修補，但仍有大量網站未更新。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/06/cisa-adds-actively-exploited-solarwinds.html" target="_blank" rel="noopener">CISA將SolarWinds Serv-U CVE-2026-28318 DoS漏洞列入已知遭利用漏洞清單（KEV）</a></h3>
-            <p class="event-meta">The Hacker News / CISA · 2026-06-06</p>
-            <p>CISA確認SolarWinds Serv-U多協定檔案伺服器存在高危DoS漏洞CVE-2026-28318（CVSS 7.5），攻擊者無需驗證即可透過使用Content-Encoding: deflate標頭的特製POST請求讓Serv-U服務崩潰。已列入KEV，政府機關修補期限為2026-06-19。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://krebsonsecurity.com/2026/06/hackers-used-metas-ai-support-bot-to-seize-instagram-accounts/" target="_blank" rel="noopener">Meta AI支援機器人遭利用劫持高知名度Instagram帳號</a></h3>
-            <p class="event-meta">Krebs on Security · 2026-06-01</p>
-            <p>駭客透過社交工程手法欺騙Meta AI支援聊天機器人，偽造受害者身份並誘使其重設帳號密碼，成功接管多個知名Instagram帳號（含美國太空部隊指揮士官長、歐巴馬白宮帳號），並發布親伊朗圖文。Telegram上已出現詳細操作教學，攻擊工具化程度高。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.securityweek.com/five-eyes-chinese-spies-target-government-military-staff-with-fake-job-opportunities/" target="_blank" rel="noopener">五眼聯盟示警：中國間諜透過求職平台系統性鎖定政府及軍方人員</a></h3>
-            <p class="event-meta">SecurityWeek · 2026-06-05</p>
-            <p>美英加澳紐五眼聯盟發布聯合警示，中國情報官員在LinkedIn等求職平台偽裝成獵頭顧問，系統性地鎖定具備機密或特權資訊存取權的政府、軍方及國防承包商人員，誘導其提供機密資訊或招募為長期眼線。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://unit42.paloaltonetworks.com/active-exploitation-of-pan-os-cve-2026-0257/" target="_blank" rel="noopener">Palo Alto Networks CVE-2026-0257遭積極利用，初始風險遭低估</a></h3>
-            <p class="event-meta">Unit 42 / CyberScoop · 2026-06-05</p>
-            <p>Palo Alto Networks PAN-OS漏洞CVE-2026-0257在初期被低估其影響，但Unit 42與SentinelOne隨後確認已遭積極利用。TA4922（中國關聯威脅行為者）等攻擊組織已將此漏洞納入武器庫，凸顯漏洞評估初期低估的潛在風險。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/06/ai-agent-uncovers-21-zero-days-in.html" target="_blank" rel="noopener">AI代理以約1,000美元成本自動發現FFmpeg 21個零時差漏洞</a></h3>
-            <p class="event-meta">The Hacker News / iThome · 2026-06-06</p>
-            <p>資安業者depthfirst透過自主AI代理，以約1,000美元成本自動掃描廣泛應用的開源影音函式庫FFmpeg，發現21個零時差漏洞；同週Google Chrome 149亦修補創紀錄的429個漏洞（逾100個為嚴重或高危）。AI輔助漏洞挖掘能力的快速商業化正重新定義弱點揭露的速度與規模。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.ithome.com.tw/news/176415" target="_blank" rel="noopener">聯合國WFP系統遭駭，約60萬加薩家庭受益人資料外洩</a></h3>
-            <p class="event-meta">iThome · 2026-06-08</p>
-            <p>聯合國世界糧食計畫署（WFP）系統遭駭，約60萬加薩家庭的受益人資料外洩，被認為是迄今最大規模的人道救援組織受益人資料外洩事件。受影響資料包括脆弱人口的個人識別資訊，可能對受益人安全造成直接威脅。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/06/claude-code-github-action-flaw-let-one.html" target="_blank" rel="noopener">Claude Code GitHub Action提示注入漏洞允許儲存庫劫持</a></h3>
-            <p class="event-meta">The Hacker News / Microsoft Security Blog · 2026-06-04</p>
-            <p>資安研究員RyotaK（GMO <a href="https://glossary.astroicers.link/glossary/cybersecurity" class="term-link" title="網路安全">Cybersecurity</a>）發現Anthropic Claude Code GitHub Action存在提示注入漏洞，攻擊者僅需開啟一個GitHub Issue即可劫持使用該Action的公開儲存庫並存取工作流程機密。由於Anthropic自身的Action儲存庫亦使用相同工作流程，潛在影響範圍涵蓋所有下游使用者。Anthropic已完成修補。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://infosecu.technews.tw/2026/06/06/taipower-electiricity-is-getting-attacked-by-hacker/" target="_blank" rel="noopener">台電揭露每日平均遭受3萬次駭客攻擊，台灣能源關鍵基礎設施持續承壓</a></h3>
-            <p class="event-meta">TechNews 資安 · 2026-06-06</p>
-            <p>台灣電力公司（台電）在DSET論壇上揭露，隨地緣政治風險升溫，台電每日平均遭受約3萬次駭客攻擊。同週美國CISA與FBI亦示警自動儲槽計量系統（ATG）遭鎖定，惡意行為者企圖遠端修改儲槽設定並停用警報，顯示全球關鍵基礎設施面臨持續高強度威脅。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/06/pcpjack-hijacks-230-aws-google-cloud.html" target="_blank" rel="noopener">PCPJack劫持230台AWS/GCP/Azure雲端伺服器建立隱密SMTP中繼網路</a></h3>
-            <p class="event-meta">The Hacker News · 2026-06-05</p>
-            <p>威脅行為者PCPJack劫持橫跨美國、歐洲、亞洲的230台商業雲端伺服器（AWS、Google Cloud、Azure），將其悄悄轉換為SMTP電子郵件中繼代理，每5分鐘同步至下游消費端，用於大規模傳送垃圾郵件或網路釣魚攻擊，且難以透過來源IP封鎖識別。</p>
+            <h3><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1887&amp;serno=017c7176-9377-407e-b71f-26e63c116f1c" target="_blank" rel="noopener">端午網購粽子的假賣場，一人被騙超過100萬元</a></h3>
+            <p class="event-meta">內政部警政署刑事警察局 · 2026-06-06</p>
+            <p>刑事局在6月6日提醒，假賣家傳來「寄件」連結，頁面說沒有完成實名制，再由假的LINE客服指示轉帳，一名50歲男性損失超過100萬元。刑事局說，物流公司不會要你用網路銀行來驗證身分。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>有做節慶檔期的店家，客人可能會在「你的名字」底下遇到這種事。我們建議檔期前先在官網和粉專置頂寫清楚：我們用哪一家物流、只有哪幾種付款方式、客服只有哪一個帳號。接到客人問「你們的實名制頁面打不開」，就要馬上在粉專公告有人假冒。</p>
         </div>
         
         </section>
 
         <section>
-            <h2>漏洞追蹤 (12)</h2>
+            <h2>漏洞追蹤 (3)</h2>
             <table>
                 <thead>
                     <tr><th>CVE ID</th><th>描述</th><th>嚴重性</th><th>CVSS</th></tr>
                 </thead>
                 <tbody>
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-3300" target="_blank">CVE-2026-3300</a></td>
-            <td>WordPress Everest Forms Pro 遠端程式碼執行漏洞</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-45247" target="_blank">CVE-2026-45247</a></td>
+            <td>Magento網站的Mirasvit快取外掛可被外人執行程式，已遭利用，請更新到1.11.12或更新的版本</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
             <td>9.8</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-45247" target="_blank">CVE-2026-45247</a></td>
-            <td>Mirasvit Full Page Cache Warmer 反序列化遠端程式碼執行漏洞</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.0</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20245" target="_blank">CVE-2026-20245</a></td>
-            <td>Cisco Catalyst SD-WAN Manager 任意指令執行零時差漏洞</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-48595" target="_blank">CVE-2025-48595</a></td>
+            <td>Android手機的漏洞可讓惡意程式取得更高權限，已遭利用，請安裝手機廠牌最新的安全性更新</td>
             <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.8</td>
+            <td>8.4</td>
         </tr>
         
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-28318" target="_blank">CVE-2026-28318</a></td>
-            <td>SolarWinds Serv-U 不受控資源消耗阻斷服務漏洞</td>
+            <td>檔案傳輸伺服器SolarWinds Serv-U可被外人弄到停止服務，已遭利用，請向原廠確認修正版</td>
             <td style="color: #f97316; font-weight: 600;">HIGH</td>
             <td>7.5</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-0257" target="_blank">CVE-2026-0257</a></td>
-            <td>Palo Alto Networks PAN-OS 遠端程式碼執行漏洞</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20230" target="_blank">CVE-2026-20230</a></td>
-            <td>Cisco Unified CM 伺服器端請求偽造（<a href="https://glossary.astroicers.link/glossary/ssrf" class="term-link" title="伺服器端請求偽造">SSRF</a>）<a href="https://glossary.astroicers.link/glossary/vulnerability" class="term-link" title="漏洞">漏洞</a></td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.6</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-47294" target="_blank">CVE-2026-47294</a></td>
-            <td>Microsoft SharePoint 反序列化遠端程式碼執行漏洞</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.0</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-48595" target="_blank">CVE-2025-48595</a></td>
-            <td>Android Framework 整數溢出本機權限提升漏洞</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2022-0492" target="_blank">CVE-2022-0492</a></td>
-            <td>Linux Kernel cgroups v1 不當驗證權限提升漏洞</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-10206" target="_blank">CVE-2026-10206</a></td>
-            <td>D-Link DI-8400 堆疊型緩衝區溢出漏洞</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.8</td>
         </tr>
         </tbody>
             </table>
@@ -341,39 +248,9 @@
 
         
         <section class="terms-section">
-            <h2>📚 本期術語 (6)</h2>
+            <h2>📚 本期術語 (1)</h2>
             <div class="terms-grid">
                 
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cvss" target="_blank">CVSS</a></h3>
-                <p class="term-zh">通用漏洞評分系統</p>
-                <p class="term-def">評估漏洞嚴重程度的標準化計分系統</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/oauth" target="_blank">OAuth</a></h3>
-                <p class="term-zh">OAuth 授權協定</p>
-                <p class="term-def">允許第三方應用程式安全存取使用者資源的授權標準</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cybersecurity" target="_blank">Cybersecurity</a></h3>
-                <p class="term-zh">網路安全</p>
-                <p class="term-def">保護資訊系統免受網路攻擊的實務與技術</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/vulnerability" target="_blank">Vulnerability</a></h3>
-                <p class="term-zh">漏洞</p>
-                <p class="term-def">系統或軟體中可被利用的安全弱點</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/ssrf" target="_blank">SSRF</a></h3>
-                <p class="term-zh">伺服器端請求偽造</p>
-                <p class="term-def">利用伺服器發送請求存取內部資源的攻擊</p>
-            </div>
-            
             <div class="term-card">
                 <h3><a href="https://glossary.astroicers.link/glossary/cve" target="_blank">CVE</a></h3>
                 <p class="term-zh">通用漏洞揭露</p>
@@ -383,6 +260,12 @@
             </div>
         </section>
         
+
+        <section class="sources-section">
+            <h2>資料來源</h2>
+            <ul><li><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/434a9d14-6980-49c4-a879-73232bfe9ca1/" target="_blank" rel="noopener">資安週報第48期，國家資通安全研究院，115年6月11日</a></li><li><a href="https://www.cib.npa.gov.tw/ch/app/news/view?module=news&amp;id=1887&amp;serno=017c7176-9377-407e-b71f-26e63c116f1c" target="_blank" rel="noopener">端午節前網路買粽多詐騙，內政部警政署刑事警察局，115年6月6日</a></li><li><a href="https://www.jpcert.or.jp/wr/2026/wr260610.html" target="_blank" rel="noopener">Weekly Report 2026年6月10日，JPCERT/CC</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-48595" target="_blank" rel="noopener">CVE-2025-48595 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-45247" target="_blank" rel="noopener">CVE-2026-45247 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-75650" target="_blank" rel="noopener">CVE-2026-75650 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-28318" target="_blank" rel="noopener">CVE-2026-28318 漏洞紀錄，NVD</a></li></ul>
+            <p>刑事警察局的資料，依該局的政府網站資料開放宣告使用。資安院的資料為引用，文件名和網址列在上面。JPCERT/CC的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。</p><p>漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.</p><p>CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE&#x27;s copyright designation and this license in any such copy.</p>
+        </section>
 
         <footer>
             <p>

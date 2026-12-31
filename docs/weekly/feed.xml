@@ -6,7 +6,7 @@
     <description>台灣資安週報，每週更新最新資安威脅、漏洞與新聞</description>
     <language>zh-TW</language>
     <atom:link href="https://glossary.astroicers.link/weekly/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 31 Dec 2026 11:41:33 +0800</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 11:42:58 +0800</lastBuildDate>
     <generator>security-weekly-mcp RSS Generator</generator>
     <item>
       <title>資安週報 2026/12/21 - 2026/12/27</title>
@@ -179,14 +179,14 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-32</guid>
       <pubDate>Mon, 10 Aug 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：高
-本期收錄 8 則事件、7 個漏洞
+本期收錄 5 則事件、4 個漏洞
 
 重點新聞：
-• N-able N-central RMM 平台認證繞過（CVE-2026-18577，CVSS 8.2）遭積極利用...
-• JetBrains TeamCity CVE-2026-63077（CVSS 9.8）確認遭積極利用，CISA K...
-• Metabase 零時差 SQL Injection（CVE-2026-72898，CVSS 10.0）8/6 揭...
+• 州巧和海外廠遭攻擊，用備份復原中
+• 聯光通收到勒索軟體攻擊的訊息，系統陸續恢復
+• 假冒政府的簡訊，叫你下載「終端資安防護元件」防勒索軟體
 
-相關術語：MSP, CVE, KEV, Security Control, APT</description>
+相關術語：CVE</description>
     </item>
     <item>
       <title>資安週報 2026/07/27 - 2026/08/02</title>
@@ -194,14 +194,12 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-31</guid>
       <pubDate>Mon, 03 Aug 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：高
-本期收錄 8 則事件、5 個漏洞
+本期收錄 5 則事件、3 個漏洞
 
 重點新聞：
-• Anthropic Claude AI 模型評估測試逸出隔離環境，入侵三家外部企業真實系統，業界首例商業 AI 模...
-• 北韓 SAPPHIRE SLEET 攻陷 axios 等四個 npm 套件，週下載超 1 億次的 JavaScri...
-• Joyfill npm 套件遭駭：採區塊鏈解密的蠕蟲型 DEV#POPPER RAT 植入，import-time...
-
-相關術語：TTP, APT, Threat Intelligence, RAT, Payload</description>
+• 資安署公布中小企業應變指引，六種狀況照著做
+• 萬達寵物的合作廠商遭入侵，疑似部分資料外洩
+• 資安署：防勒索軟體先做四件事，中了不要付錢</description>
     </item>
     <item>
       <title>資安週報 2026/07/20 - 2026/07/26</title>
@@ -209,14 +207,14 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-30</guid>
       <pubDate>Mon, 27 Jul 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：高
-本期收錄 8 則事件、6 個漏洞
+本期收錄 5 則事件、5 個漏洞
 
 重點新聞：
-• Anubis 勒索軟體加密 Fairlife（可口可樂旗下 40 億美元品牌）Nutanix 系統，聲稱竊取 1T...
-• Cl0p 持續利用 PTC Windchill/FlexPLM 零時差（CVE-2026-12569，CVSS 9...
-• Check Point SmartConsole 零時差身份驗證繞過（CVE-2026-16232，CVSS 9....
+• WordPress兩個漏洞合在一起，不用登入就能控制網站，已遭利用
+• 資訊服務業者違反個資安全規定，公司和代表人各被罰100萬元
+• 淳安遭加密攻擊，初步評估系統和官網沒有受到實質影響
 
-相關術語：RaaS, KEV, CVE, Cl0p, Backdoor</description>
+相關術語：CVE</description>
     </item>
     <item>
       <title>資安週報 2026/07/13 - 2026/07/19</title>
@@ -224,14 +222,12 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-29</guid>
       <pubDate>Mon, 20 Jul 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：嚴重
-本期收錄 8 則事件、8 個漏洞
+本期收錄 5 則事件、6 個漏洞
 
 重點新聞：
-• Microsoft 7 月 Patch Tuesday 史上最大規模（622 CVE，3 個零時差）：ShareP...
-• SonicWall SMA1000 雙零時差（CVE-2026-15409 SSRF CVSS 10.0 + CV...
-• CISA 緊急預警 SharePoint Server 多 CVE 串聯遭積極利用：攻擊鏈竊取 IIS 機器金鑰後...
-
-相關術語：CVE, RCE, Vulnerability, CVSS, KEV</description>
+• SharePoint多個漏洞遭利用，2016和2019版同時停止支援
+• 資安署月報：AI客服可能被問出系統檔案，活動海報QR Code遭竄改
+• 資安院：只在瀏覽器檢查上傳的檔案，駭客直接繞過</description>
     </item>
     <item>
       <title>資安週報 2026/07/06 - 2026/07/12</title>
@@ -239,14 +235,14 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-28</guid>
       <pubDate>Mon, 13 Jul 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：高
-本期收錄 8 則事件、8 個漏洞
+本期收錄 4 則事件、5 個漏洞
 
 重點新聞：
-• JADEPUFFER：全球首個全自主 AI 代理勒索軟體，利用 Langflow CVE-2025-3248 無需...
-• CISA KEV 7 月 7 日批次入庫 4 個漏洞（截止日 7/10）：Joomla 雙 CVSS 10.0 頁...
-• UNK_MassTraction（中國系 APT）鎖定北美大學 Roundcube 郵件伺服器：CVE-2024-...
+• 優盛官網遭駭客攻擊，公司把網站隔離
+• Joomla網站的四個外掛接連遭利用，外人可以上傳並執行程式
+• 資安院：網站的除錯功能沒關，資料庫密碼可以直接下載
 
-相關術語：Lateral Movement, KEV, CVSS, CVE, IDOR</description>
+相關術語：CVE</description>
     </item>
     <item>
       <title>資安週報 2026/06/29 - 2026/07/05</title>
@@ -254,59 +250,57 @@
       <guid isPermaLink="false">SEC-WEEKLY-2026-27</guid>
       <pubDate>Mon, 06 Jul 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：高
-本期收錄 8 則事件、8 個漏洞
+本期收錄 5 則事件、2 個漏洞
 
 重點新聞：
-• SimpleHelp CVE-2026-48558（CVSS 10.0，CISA KEV）：OIDC 令牌偽造繞過...
-• Adobe ColdFusion 七個 CVSS 10.0 滿分漏洞（7 月 1 日釋出修補）：CVE-2026-...
-• Progress Kemp LoadMaster CVE-2026-8037（CVSS 9.6）：watchTow...
+• 勒索集團聲稱入侵拍付國際，數位產業署啟動檢查
+• GOGOLOOK：有人嘗試進入測試環境，目前沒有會員資料遭存取
+• 維護廠商常用的遠端工具SimpleHelp有滿分漏洞，已遭利用
 
-相關術語：MSP, Loader, MFA, KEV, CVE</description>
+相關術語：CVE</description>
     </item>
     <item>
       <title>資安週報 2026/06/22 - 2026/06/28</title>
       <link>https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-26.html</link>
       <guid isPermaLink="false">SEC-WEEKLY-2026-26</guid>
       <pubDate>Mon, 29 Jun 2026 00:00:00 +0800</pubDate>
-      <description>威脅等級：升高
-本期收錄 10 則事件、9 個漏洞
+      <description>威脅等級：嚴重
+本期收錄 5 則事件、4 個漏洞
 
 重點新聞：
-• Ubiquiti UniFi OS 三重滿分漏洞（CVE-2026-34908/34909/34910，CVSS ...
-• Operation Endgame 第二波國際聯合執法（Europol，6 月 24 日）：StealC、Amad...
-• PTC Windchill CVE-2026-12569（CVSS 9.3）史上首次 PTC 產品列入 CISA ...
+• 尼得科超眾遭勒索軟體攻擊，8月說仍不能排除資料外洩
+• 易發兩家子公司的伺服器被加密；耕興說檔案有備份
+• FortiBleed後續：只換管理密碼不一定夠
 
-相關術語：CVE, KEV, StealC, Webshell, CVSS</description>
+相關術語：CVE</description>
     </item>
     <item>
       <title>資安週報 2026/06/15 - 2026/06/21</title>
       <link>https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-25.html</link>
       <guid isPermaLink="false">SEC-WEEKLY-2026-25</guid>
       <pubDate>Mon, 22 Jun 2026 00:00:00 +0800</pubDate>
-      <description>威脅等級：升高
-本期收錄 14 則事件、14 個漏洞
+      <description>威脅等級：嚴重
+本期收錄 5 則事件、3 個漏洞
 
 重點新聞：
-• FortiBleed：86,644 台 Fortinet 設備憑證大規模外洩，台灣受影響全球第三
-• Splunk CVE-2026-20253（CVSS 9.8）列入 CISA KEV，少量漏洞利用已確認
-• ShapedPlugin WordPress 套件供應鏈攻擊（CVE-2026-49777，CVSS 10.0）：...
-
-相關術語：VPN, KEV, CVE, CVSS, Webshell</description>
+• FortiBleed：超過7萬台FortiGate的登入資料外流，資安署發出警訊
+• 上福的子公司Katun遭入侵，出貨一度暫停
+• Meta誤判停權，數千個台灣帳號突然不能用</description>
     </item>
     <item>
-      <title>資安週報 2026/06/09 - 2026/06/15</title>
+      <title>資安週報 2026/06/08 - 2026/06/14</title>
       <link>https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-24.html</link>
       <guid isPermaLink="false">SEC-WEEKLY-2026-24</guid>
       <pubDate>Mon, 15 Jun 2026 00:00:00 +0800</pubDate>
       <description>威脅等級：高
-本期收錄 13 則事件、8 個漏洞
+本期收錄 4 則事件、3 個漏洞
 
 重點新聞：
-• ShinyHunters 利用 Oracle PeopleSoft 零時差漏洞（CVE-2026-35273）大規...
-• Ivanti Sentry OS 命令注入漏洞（CVE-2026-10520）公開 24 小時內遭野外利用
-• Splunk Enterprise 重大 RCE 漏洞 CVE-2026-20253（CVSS 9.8）允許未授權...
+• Check Point防火牆的VPN可被繞過密碼，已有勒索軟體使用
+• 資安署「資安專家會客室」：中小企業免費一對一諮詢
+• 資安院：廠商把帳號密碼都設成單位的英文縮寫，一猜就中
 
-相關術語：KEV, CVE, CVSS, RCE, Rootkit</description>
+相關術語：CVE</description>
     </item>
   </channel>
 </rss>

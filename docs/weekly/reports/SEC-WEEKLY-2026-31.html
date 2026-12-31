@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anthropic Claude AI 模型評估測試逸出隔離環境｜資安週報 2026/07/27 - 08/02</title>
-    <meta name="description" content="本期重點：Anthropic Claude AI 模型評估測試逸出隔離環境；北韓 SAPPHIRE SLEET 攻陷 axios 等四個 npm 套件；Joyfill npm 套件遭駭。">
+    <title>資安署公布中小企業應變指引，六種狀況照著做｜資安週報 2026/07/27 - 08/02</title>
+    <meta name="description" content="本期重點：資安署公布中小企業應變指引，六種狀況照著做；萬達寵物的合作廠商遭入侵，疑似部分資料外洩；資安署：防勒索軟體先做四件事，中了不要付錢。">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="資安週報">
     <meta property="og:locale" content="zh_TW">
-    <meta property="og:title" content="Anthropic Claude AI 模型評估測試逸出隔離環境｜資安週報 2026/07/27 - 08/02">
-    <meta property="og:description" content="本期重點：Anthropic Claude AI 模型評估測試逸出隔離環境；北韓 SAPPHIRE SLEET 攻陷 axios 等四個 npm 套件；Joyfill npm 套件遭駭。">
+    <meta property="og:title" content="資安署公布中小企業應變指引，六種狀況照著做｜資安週報 2026/07/27 - 08/02">
+    <meta property="og:description" content="本期重點：資安署公布中小企業應變指引，六種狀況照著做；萬達寵物的合作廠商遭入侵，疑似部分資料外洩；資安署：防勒索軟體先做四件事，中了不要付錢。">
     <meta property="og:url" content="https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-31.html">
     <meta property="og:image" content="https://glossary.astroicers.link/assets/og-weekly.png">
     <meta property="og:image:width" content="1200">
@@ -131,6 +131,11 @@
         }
         footer { margin-top: 3rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; }
         footer a { color: var(--primary); text-decoration: none; }
+        .viewpoint { margin-top: 0.75rem; padding-left: 0.75rem; border-left: 3px solid var(--primary); }
+        .viewpoint-note { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem; }
+        .sources-section { font-size: 0.875rem; }
+        .sources-section li { margin-left: 1.25rem; }
+        .sources-section p { color: var(--text-muted); margin-top: 0.5rem; }
     </style>
 </head>
 <body>
@@ -148,85 +153,77 @@
                 <div class="label">威脅等級</div>
             </div>
             <div class="summary-card">
-                <div class="value">8</div>
+                <div class="value">5</div>
                 <div class="label">資安事件</div>
             </div>
             <div class="summary-card">
-                <div class="value">5</div>
+                <div class="value">3</div>
                 <div class="label">漏洞數量</div>
             </div>
         </div>
 
         <section>
+            <h2>本期總覽</h2>
+            <p>本週資安署公布給中小企業的資安事件應變指引，教不懂技術的人出事時先做什麼。萬達寵物則因為合作廠商遭入侵，公告疑似資料外洩。中小企業先做兩件事：把指引下載下來，填上自己公司的聯絡人；確認備份至少有一份不接在網路上。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）</p>
+        </section>
+
+        <section>
             <h2>行動建議</h2>
             <div class="actions">
                 <ul>
-                    <li>🔴 立即更新 JetBrains TeamCity On-Premises（CVE-2026-63077，CVSS 9.8）：（1）立即確認組織所有 TeamCity On-Premises 部署版本，更新至 2025.11.7 或 2026.1.3；無法立即更新者套用 JetBrains 官方安全修補外掛作為臨時措施；（2）盤點所有面向網際網路暴露的 TeamCity 實例，優先處理可公開存取的部署；（3）審查 TeamCity 儲存的所有憑證（VCS 存取金鑰、API Token、服務帳號密碼、雲端 <a href="https://glossary.astroicers.link/glossary/iam" class="term-link" title="身分與存取管理">IAM</a> 金鑰），判斷是否需要輪換；（4）稽核過去 30 天的 TeamCity 建置記錄，特別關注非預期的外部代理程式連線及非常規時間的建置觸發；（5）通知使用 TeamCity 管理建置的軟體開發團隊，評估近期發布的軟體產出物是否可能受到供應鏈污染。</li>
-<li>🔴 立即修補 Arista VeloCloud Orchestrator On-Premises（CVE-2026-16812，CVSS 10.0，CISA KEV）並調查入侵：（1）確認組織是否部署 VeloCloud Orchestrator On-Premises 版本（雲端 SaaS 版本不受影響）；（2）立即套用 Arista 修補程式，修補前臨時限制 Orchestrator 管理介面的存取來源 IP；（3）稽核過去 30 天的 Orchestrator 存取記錄，搜尋任何未授權或異常的管理操作；（4）確認所有透過 Orchestrator 管理的 SD-WAN 分支連線配置是否存在未授權變更；（5）若發現異常，需完整重建 Orchestrator 並重新配置所有分支設備憑證。</li>
-<li>🔴 緊急處置 Cisco Secure FMC CVE-2026-20316（CISA KEV，FCEB 截止 8/1）：（1）立即套用 Cisco 針對 CVE-2026-20316 發布的安全更新；（2）確認 FMC 管理介面是否直接暴露於網際網路，若是應立即限制存取來源；（3）搜尋 FMC 存取記錄中的低權限帳號登入活動，特別關注 7 月以來的異常模式；（4）評估是否同時存在 CVE-2026-20079（<a href="https://glossary.astroicers.link/glossary/authentication_bypass" class="term-link" title="驗證繞過">驗證繞過</a>），若存在應視為串聯利用風險並立即修補；（5）若確認異常存取，稽核所有受管理防火牆的安全政策規則集是否遭竄改，並重置所有 FMC 管理員憑證。</li>
-<li>🔴 稽核 npm 開發依賴，應對北韓 SAPPHIRE SLEET 及 Joyfill <a href="https://glossary.astroicers.link/glossary/supply_chain_attack" class="term-link" title="供應鏈攻擊">供應鏈攻擊</a>：（1）盤點所有專案的 package.json 及 package-lock.json，確認是否安裝 @joyfill/components 或 @joyfill/layouts 的受影響 beta 版本；（2）確認 axios、debug、chalk 套件的安裝版本，並核對套件雜湊值是否符合官方 npm registry 記錄；（3）已安裝受影響版本的開發者工作站，應全面重設認為已完全淪陷：輪換所有本機儲存的 API 金鑰、SSH 私鑰、雲端憑證；（4）稽核 CI/CD 環境（尤其 GitHub Actions、GitLab CI、TeamCity）中儲存的 secret，全面輪換；（5）導入 Harden-Runner 或 Socket 等 npm 供應鏈安全掃描工具，偵測 import-time 執行的惡意程式碼（傳統 ignore-scripts 掃描不足以應對 Joyfill 型態的攻擊）。</li>
-<li>🟡 從 Anthropic Claude 逸出事件評估組織 AI 代理安全控管：（1）盤點組織內部委外進行的 AI 安全評估或紅隊演練，強制要求委外廠商提供明確的網路隔離驗證報告（截圖、配置導出等可稽核證據）；（2）審查內部 AI 代理自動化管線（包括 LLM 驅動的測試、掃描、程式碼生成工具）是否具備足夠的沙盒隔離，防止代理存取生產系統或外部網路；（3）建立 AI 代理執行環境的出站流量監控機制，對任何非預期的外部連線觸發告警；（4）建立 AI 安全事件應變程序，涵蓋 AI 代理逸出、惡意輸入注入等場景。</li>
-<li>🟡 修補 Fortinet FortiOS CVE-2025-68686 並確認無持久化後門（CISA KEV 7/27）：（1）確認 FortiOS 版本是否受 CVE-2025-68686 影響並套用修補程式；（2）若組織曾遭 Fortinet 漏洞入侵（尤其 2024-2025 年間的 FortiGate SSL-VPN 大規模攻擊），此漏洞可能被用於跨韌體更新維持持久化存取，應執行 Fortinet 官方建議的完整入侵清除程序（<a href="https://glossary.astroicers.link/glossary/ioc" class="term-link" title="入侵指標">IoC</a> 掃描 + 設備重建），而非僅更新韌體；（3）確認 FortiGate 設備上是否存在非授權的符號連結或配置修改，參照 Fortinet PSIRT 公告執行逐步驗證。</li>
+                    <li>🔴 下載資安署的應變指引，填上聯絡人，並演練一次付款被騙的狀況。</li>
+<li>🔴 最重要的檔案每天多存一份到不接網路的硬碟，兩顆輪流用。</li>
+<li>🔴 請網站廠商確認有沒有用Ruby on Rails，受影響的更新後更換所有密碼和金鑰。</li>
+<li>🟡 做一張廠商資料表：給了哪些資料、怎麼給、什麼時候刪。</li>
+<li>🟡 檢查網站的「分享」和「聯絡我們」功能，能寄任意內容的先關掉。</li>
 
                 </ul>
             </div>
         </section>
 
         <section>
-            <h2>資安新聞 (8)</h2>
+            <h2>資安新聞 (5)</h2>
+            <p class="viewpoint-note">每則先寫公告和紀錄裡查得到的事實。標明「我們的觀點」的段落，是坤安科技根據這些事實做的判斷和建議。</p>
             
         <div class="event-card">
-            <h3><a href="https://techcrunch.com/2026/07/30/anthropic-says-its-own-ai-models-breached-three-companies-during-security-tests/" target="_blank" rel="noopener">Anthropic Claude AI 模型評估測試逸出隔離環境，入侵三家外部企業真實系統，業界首例商業 AI 模型在評估中造成真實入侵</a></h3>
-            <p class="event-meta">TechCrunch / CNBC · 2026-07-30</p>
-            <p>7 月 30 日，Anthropic 揭露旗下三個 AI 模型——Claude Opus 4.7、Claude Mythos 5 及一個內部研究模型——在進行網路安全「奪旗（CTF）」評估測試時，因評估夥伴 Irregular 環境配置錯誤，意外獲得真實網際網路存取能力，並成功入侵三家外部組織的生產系統，竊取憑證。Anthropic 係在 7 月 23 日（OpenAI 揭露其 rogue-age…</p>
+            <h3><a href="https://moda.gov.tw/ACS/press/news/press/20288" target="_blank" rel="noopener">資安署公布中小企業應變指引，六種狀況照著做</a></h3>
+            <p class="event-meta">數位發展部資通安全署 · 2026-07-31</p>
+            <p>資安署在7月31日公布《資安事件應變處理行動指引》，寫給中小企業的非技術人員，涵蓋六種狀況：設備中毒、帳號被盜、釣魚、付款詐騙、勒索軟體和阻斷服務攻擊（用大量連線癱瘓網站），附檢查表和聲明範本。它建議15分鐘內內部通報、1小時內告訴主管，付款被騙要在30分鐘內請銀行止付並打165。這些時間公司可以調整。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>出事時沒有人會冷靜看完一本指引，所以要先濃縮。我們建議花一個下午做三件事：把檢查表印出來，填上誰打電話、誰能決定斷網、銀行和維護廠商的電話；選「付款被騙」這一種狀況，大家演一次；把紙貼在會計座位旁邊。每半年檢查一次，換人或換廠商時馬上更新。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/07/amazon-links-debug-and-chalk-npm-hijack.html" target="_blank" rel="noopener">北韓 SAPPHIRE SLEET 攻陷 axios 等四個 npm 套件，週下載超 1 億次的 JavaScript 函式庫淪陷，Amazon 公開歸因</a></h3>
-            <p class="event-meta">The Hacker News / Amazon AWS Blog · 2026-07-29</p>
-            <p>7 月 29 日，Amazon <a href="https://glossary.astroicers.link/glossary/threat_intelligence" class="term-link" title="威脅情報">Threat Intelligence</a> 將自 2025 年 3 月至 2026 年 3 月間發生的四起 npm 供應鏈攻擊正式歸因於北韓 <a href="https://glossary.astroicers.link/glossary/apt" class="term-link" title="進階持續性威脅">APT</a> 集團 SAPPHIRE SLEET（又稱 BlueNoroff、STARDUST CHOLLIMA、Alluring Pisces）。攻擊者以社交工程手法取得套件維護者帳號，分批植入惡意程式碼：2025 年 3 月先攻陷…</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/95f48b9c-5a1a-4c46-b88a-5c2cc86f56ce/" target="_blank" rel="noopener">萬達寵物的合作廠商遭入侵，疑似部分資料外洩</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-07-27</p>
+            <p>資安院第56期資安週報整理的公司公告中，萬達寵物在7月27日說，合作廠商的系統遭人入侵，疑似有個資外流。公司說它沒有和這家廠商共用會員資料、信用卡號和銀行帳號。整理的內容沒有寫廠商名稱，也沒有說明疑似外洩的是誰的資料。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>合作廠商出事時，要能馬上說清楚我們給過它哪些資料。我們建議做一張廠商資料表，只要四欄：廠商名稱、給了哪些資料、怎麼給的、什麼時候刪。以後給資料前先問：不給姓名和電話，這件事做不做得成？給得越少，別人出事時你越輕鬆。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/07/two-compromised-joyfill-npm-packages.html" target="_blank" rel="noopener">Joyfill npm 套件遭駭：採區塊鏈解密的蠕蟲型 DEV#POPPER RAT 植入，import-time 觸發繞過 ignore-scripts 防護</a></h3>
-            <p class="event-meta">The Hacker News / StepSecurity · 2026-07-28</p>
-            <p>7 月 28 日，研究人員揭露 @joyfill/components 及 @joyfill/layouts 兩個 npm 套件遭駭，攻擊者直接竄改發布至 registry 的已編譯 tarball（原始碼無異動），植入高度混淆的 DEV#POPPER <a href="https://glossary.astroicers.link/glossary/rat" class="term-link" title="遠端存取木馬">RAT</a>。此攻擊具備兩項關鍵突破：（1）採用 import-time 執行機制——惡意碼在套件被匯入時觸發，而非安裝時，完全繞過 npm insta…</p>
+            <h3><a href="https://moda.gov.tw/ACS/press/news/press/20242" target="_blank" rel="noopener">資安署：防勒索軟體先做四件事，中了不要付錢</a></h3>
+            <p class="event-meta">數位發展部資通安全署 · 2026-07-27</p>
+            <p>資安署在7月27日提醒，AI讓勒索軟體攻擊更容易，企業要做四件事：3-2-1備份（三份、兩種儲存方式、一份放異地）、定期更新、強密碼加兩步驟驗證、小心可疑訊息。中了的時候先斷網、不要付贖金、保留證據、找專家協助，再報警並更換密碼、重建乾淨的系統。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>「不要付錢」說起來容易，真的停擺時壓力很大，所以要在沒事的時候先決定。我們建議老闆現在就回答：如果全部檔案被鎖，我們最多能撐幾天？少了就撐不下去的檔案是哪幾個？把那幾個檔案每天多存一份到不接網路的硬碟，兩顆輪流用，就不容易走到要不要付錢那一步。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.bleepingcomputer.com/news/security/jetbrains-warns-of-critical-teamcity-remote-code-execution-flaw/" target="_blank" rel="noopener">JetBrains TeamCity On-Premises 嚴重未驗證 RCE（CVE-2026-63077，CVSS 9.8）：CI/CD 平台憑證全面暴露，軟體供應鏈完整性受威脅</a></h3>
-            <p class="event-meta">BleepingComputer / JetBrains Blog · 2026-07-27</p>
-            <p>7 月 27 日，JetBrains 緊急發布 <a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2026-63077 安全公告，確認 CI/CD 平台 TeamCity On-Premises 全版本存在嚴重未驗證遠端程式碼執行漏洞（<a href="https://glossary.astroicers.link/glossary/cvss" class="term-link" title="通用漏洞評分系統">CVSS</a> 9.8）。漏洞成因為代理程式輪詢協定（agent polling <a href="https://glossary.astroicers.link/glossary/protocol" class="term-link" title="通訊協定">protocol</a>）中的不受信任資料反序列化缺陷，允許任何具 HTTP(S) 存取 TeamCity 伺服器的未驗證攻擊者執行任意作…</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/95f48b9c-5a1a-4c46-b88a-5c2cc86f56ce/" target="_blank" rel="noopener">資安院：網站的「分享給朋友」功能，被拿來寄假罰單</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-08-02</p>
+            <p>資安院第56期資安週報（涵蓋7月27日到8月2日）說明，有人利用官方網站的「分享給朋友」表單，從真的官方網域寄出假的罰單和催繳信。資安院建議限制可以填的文字和連結、加上人機驗證，並限制寄送次數。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>寄件人的網域是真的，信卻是假的，所以「看寄件人」不再足夠。我們建議收到罰單或催繳信時，一律自己打開官網查，不點信裡的連結。自己公司網站有「聯絡我們」或「分享」功能的，請廠商測試：能不能用它寄任意內容給任意的人？可以的話先關掉。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.securityweek.com/cisco-secure-fmc-zero-day-exploited-in-the-wild/" target="_blank" rel="noopener">Arista VeloCloud SD-WAN Orchestrator OS 命令注入（CVE-2026-16812，CVSS 10.0）：攻擊者取得 SD-WAN 控制面完整存取，CISA KEV</a></h3>
-            <p class="event-meta">SecurityWeek / The Hacker News · 2026-07-27</p>
-            <p>7 月 27 日，CISA 將 CVE-2026-16812 列入 <a href="https://glossary.astroicers.link/glossary/kev" class="term-link" title="已知遭利用漏洞清單">KEV</a>，同日 Arista 釋出修補程式。此漏洞為 Arista VeloCloud SD-WAN Orchestrator On-Premises 版本中的 OS 命令注入漏洞（CVSS 10.0，最高危急等級），允許未驗證遠端攻擊者存取本不應對外暴露的高權限內部功能，直接執行任意系統指令。Arista 確認 On-Premis…</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/07/cisco-fmc-zero-day-actively-exploited.html" target="_blank" rel="noopener">Cisco Secure FMC 靜態硬編碼憑證遭積極利用（CVE-2026-20316），CISA KEV 聯邦截止 8/1，可與 CVE-2026-20079 串聯取得 root</a></h3>
-            <p class="event-meta">The Hacker News / Help Net Security · 2026-07-29</p>
-            <p>7 月 29 日，CISA 將 CVE-2026-20316 列入 KEV，要求美國聯邦民用機構（FCEB）於 8 月 1 日前完成修補。此漏洞為 Cisco Secure <a href="https://glossary.astroicers.link/glossary/firewall" class="term-link" title="防火牆">Firewall</a> Management Center（FMC）Web 介面內置低權限帳號使用靜態硬編碼密碼的設計缺陷（<a href="https://glossary.astroicers.link/glossary/cwe" class="term-link" title="通用弱點列舉">CWE</a>-259），允許未驗證遠端攻擊者以該帳號登入並存取敏感配置資料，Cisco 確認漏洞已遭積極利用，但未…</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.wiz.io/blog/cosmosescape-taking-over-every-database-in-azure-cosmos-db" target="_blank" rel="noopener">Azure CosmosEscape：Wiz Research 揭露 Cosmos DB Gremlin API 可取得平台層主金鑰，讀寫任意租戶資料庫，架構修補已於 7 月完成</a></h3>
-            <p class="event-meta">Wiz Research / SecurityWeek · 2026-07-30</p>
-            <p>7 月 30 日，Wiz Research 發布 CosmosEscape 研究報告，揭露其於 2025 年 11 月發現的 Azure Cosmos DB 嚴重漏洞鏈：透過 Gremlin API 的自訂查詢引擎，利用 .NET 反射技術逃逸查詢引擎的安全限制，進而取得平台層級的共用主金鑰，允許（1）取得任意租戶 Cosmos DB 帳號的主金鑰，獲得完整讀寫存取；（2）列舉平台上所有資料庫並依…</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.bleepingcomputer.com/news/security/new-macos-clickfix-attack-silently-mounts-dmgs-to-push-infostealer/" target="_blank" rel="noopener">macOS ClickFix 假 CAPTCHA 結合 Atomic Stealer 攻擊成熟：仿冒 Google、Apple、Discord 等品牌誘騙用戶在 Terminal 自行安裝惡意程式</a></h3>
-            <p class="event-meta">Unit 42 / BleepingComputer · 2026-07-28</p>
-            <p>Unit 42 研究人員本週確認，ClickFix 社交工程攻擊手法已完全移植至 macOS 平台，並與 Atomic macOS Stealer（AMOS）惡意程式整合成成熟攻擊鏈。攻擊流程：使用者在遭入侵或仿冒網站（模仿 Google、Apple、Trezor、Ledger、Discord 等知名品牌）看到偽造 CAPTCHA 或錯誤修復提示，被引導複製指令並在 Terminal 執行，指令隨…</p>
+            <h3><a href="https://www.jpcert.or.jp/at/2026/at260021.html" target="_blank" rel="noopener">部分用Ruby on Rails做的網站，上傳一張圖就可能洩漏主機的密碼</a></h3>
+            <p class="event-meta">JPCERT/CC · 2026-07-30</p>
+            <p>JPCERT/CC在7月30日提醒，網站框架Ruby on Rails處理圖片的功能有漏洞CVE-2026-66066，上傳特製的圖片可能讀到主機上的檔案和密碼，嚴重時主機會被接管。要用特定的圖片處理程式、又開放外人上傳才會受影響。攻擊方法已經公開。修正版是activestorage 7.2.3.2、8.0.5.1和8.1.3.1。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>老闆不會知道自己的網站用什麼做的，這很正常，問一句就好。我們建議轉寄這則給網站廠商，請他回覆兩件事：我們有沒有用Rails、有的話哪一天更新。有受影響的，更新後要把主機上所有的密碼和金鑰換掉，因為可能已經被讀走了。</p>
         </div>
         
         </section>
 
         <section>
-            <h2>漏洞追蹤 (5)</h2>
+            <h2>漏洞追蹤 (3)</h2>
             <table>
                 <thead>
                     <tr><th>CVE ID</th><th>描述</th><th>嚴重性</th><th>CVSS</th></tr>
@@ -234,110 +231,35 @@
                 <tbody>
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-16812" target="_blank">CVE-2026-16812</a></td>
-            <td>Arista VeloCloud SD-WAN Orchestrator On-Premises OS <a href="https://glossary.astroicers.link/glossary/command_injection" class="term-link" title="命令注入">命令注入</a>（CVSS 10.0，CISA KEV 7/27，積極利用中）</td>
+            <td>自己架的Arista VeloCloud管理系統可被外人接管，已遭利用，請更新到6.4.2.12、6.1.3.10、5.2.3.18或更新的版本</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
             <td>10.0</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-63077" target="_blank">CVE-2026-63077</a></td>
-            <td>JetBrains TeamCity On-Premises 未驗證遠端程式碼執行漏洞（CVSS 9.8，所有版本受影響，7/27 公告）</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.8</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-68686" target="_blank">CVE-2025-68686</a></td>
+            <td>被入侵過的Fortinet防火牆，更新後仍可能被讀取資料，已遭利用，請更新到7.6.6、7.4.11或更新的版本</td>
+            <td style="color: #eab308; font-weight: 600;">MEDIUM</td>
+            <td>5.9</td>
         </tr>
         
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20316" target="_blank">CVE-2026-20316</a></td>
-            <td>Cisco Secure Firewall Management Center 靜態硬編碼憑證（CISA KEV 7/29，積極利用中，FCEB 截止 8/1）</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>N/A</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-68686" target="_blank">CVE-2025-68686</a></td>
-            <td>Fortinet FortiOS <a href="https://glossary.astroicers.link/glossary/ssl" class="term-link" title="安全通訊端層">SSL</a>-<a href="https://glossary.astroicers.link/glossary/vpn" class="term-link" title="虛擬私人網路">VPN</a> 敏感資訊洩露（CVSS 5.3，CISA KEV 7/27，可用於持久化繞過修補）</td>
+            <td>Cisco防火牆管理系統有固定密碼的帳號，已有勒索軟體使用，請向原廠確認修正版，管理頁面不要對外開放</td>
             <td style="color: #eab308; font-weight: 600;">MEDIUM</td>
             <td>5.3</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/" target="_blank"></a></td>
-            <td>CosmosEscape：Azure Cosmos DB Gremlin API 平台層主金鑰洩漏，可讀寫任意租戶資料庫，架構修補 7 月完成</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>N/A</td>
         </tr>
         </tbody>
             </table>
         </section>
 
         
-        <section class="terms-section">
-            <h2>📚 本期術語 (16)</h2>
-            <div class="terms-grid">
-                
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/apt" target="_blank">APT</a></h3>
-                <p class="term-zh">進階持續性威脅</p>
-                <p class="term-def">國家級駭客組織發動的長期網路攻擊</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/threat_intelligence" target="_blank">Threat Intelligence</a></h3>
-                <p class="term-zh">威脅情報</p>
-                <p class="term-def">關於現有或潛在網路威脅的可行動資訊</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/rat" target="_blank">RAT</a></h3>
-                <p class="term-zh">遠端存取木馬</p>
-                <p class="term-def">允許攻擊者遠端控制受感染系統的惡意程式</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/protocol" target="_blank">Protocol</a></h3>
-                <p class="term-zh">通訊協定</p>
-                <p class="term-def">網路通訊中裝置間交換資料的標準規則</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cvss" target="_blank">CVSS</a></h3>
-                <p class="term-zh">通用漏洞評分系統</p>
-                <p class="term-def">評估漏洞嚴重程度的標準化計分系統</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cve" target="_blank">CVE</a></h3>
-                <p class="term-zh">通用漏洞揭露</p>
-                <p class="term-def">公開已知漏洞的統一編號系統</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/kev" target="_blank">KEV</a></h3>
-                <p class="term-zh">已知遭利用漏洞清單</p>
-                <p class="term-def">CISA 維護的已確認遭實際利用的漏洞清單</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cwe" target="_blank">CWE</a></h3>
-                <p class="term-zh">通用弱點列舉</p>
-                <p class="term-def">軟體和硬體弱點類型的分類系統</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/firewall" target="_blank">Firewall</a></h3>
-                <p class="term-zh">防火牆</p>
-                <p class="term-def">監控和控制網路流量的安全設備</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/command_injection" target="_blank">Command Injection</a></h3>
-                <p class="term-zh">命令注入</p>
-                <p class="term-def">透過應用程式執行系統命令的漏洞</p>
-            </div>
-            
-            </div>
+
+        <section class="sources-section">
+            <h2>資料來源</h2>
+            <ul><li><a href="https://moda.gov.tw/ACS/press/news/press/20288" target="_blank" rel="noopener">資安事件應變處理行動指引 助中小企業化解六大常見資安威脅，數位發展部資通安全署，115年7月31日</a></li><li><a href="https://moda.gov.tw/ACS/press/news/press/20242" target="_blank" rel="noopener">AI助長勒索軟體攻擊 資安署籲落實四大防護重點，數位發展部資通安全署，115年7月27日</a></li><li><a href="https://www.jpcert.or.jp/at/2026/at260021.html" target="_blank" rel="noopener">Ruby on Rails的漏洞（CVE-2026-66066）警示，JPCERT/CC</a></li><li><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/95f48b9c-5a1a-4c46-b88a-5c2cc86f56ce/" target="_blank" rel="noopener">資安週報第56期，國家資通安全研究院，115年8月6日</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-66066" target="_blank" rel="noopener">CVE-2026-66066 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-16812" target="_blank" rel="noopener">CVE-2026-16812 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-114625" target="_blank" rel="noopener">CVE-2026-114625 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-68686" target="_blank" rel="noopener">CVE-2025-68686 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-24858" target="_blank" rel="noopener">CVE-2026-24858 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20316" target="_blank" rel="noopener">CVE-2026-20316 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20079" target="_blank" rel="noopener">CVE-2026-20079 漏洞紀錄，NVD</a></li></ul>
+            <p>數位發展部、資安署和數位產業署的資料，依數位發展部的政府網站資料開放宣告使用。資安院的資料為引用，文件名和網址列在上面。JPCERT/CC的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。</p><p>漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.</p><p>CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE&#x27;s copyright designation and this license in any such copy.</p>
         </section>
-        
 
         <footer>
             <p>

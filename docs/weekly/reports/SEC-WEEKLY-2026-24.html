@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ShinyHunters 利用 Oracle PeopleSoft 零時差漏洞大規模入侵大…｜資安週報 2026/06/09 - 06/15</title>
-    <meta name="description" content="本期重點：ShinyHunters 利用 Oracle PeopleSoft 零時差漏洞大規模入侵大…；Ivanti Sentry OS 命令注入漏洞公開 24 小時內遭野外利用。">
+    <title>Check Point防火牆的VPN可被繞過密碼，已有勒索軟體使用｜資安週報 2026/06/08 - 06/14</title>
+    <meta name="description" content="本期重點：Check Point防火牆的VPN可被繞過密碼，已有勒索軟體使用；資安署「資安專家會客室」：中小企業免費一對一諮詢；資安院：廠商把帳號密碼都設成單位的英文縮寫，一猜就中。">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="資安週報">
     <meta property="og:locale" content="zh_TW">
-    <meta property="og:title" content="ShinyHunters 利用 Oracle PeopleSoft 零時差漏洞大規模入侵大…｜資安週報 2026/06/09 - 06/15">
-    <meta property="og:description" content="本期重點：ShinyHunters 利用 Oracle PeopleSoft 零時差漏洞大規模入侵大…；Ivanti Sentry OS 命令注入漏洞公開 24 小時內遭野外利用。">
+    <meta property="og:title" content="Check Point防火牆的VPN可被繞過密碼，已有勒索軟體使用｜資安週報 2026/06/08 - 06/14">
+    <meta property="og:description" content="本期重點：Check Point防火牆的VPN可被繞過密碼，已有勒索軟體使用；資安署「資安專家會客室」：中小企業免費一對一諮詢；資安院：廠商把帳號密碼都設成單位的英文縮寫，一猜就中。">
     <meta property="og:url" content="https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-24.html">
     <meta property="og:image" content="https://glossary.astroicers.link/assets/og-weekly.png">
     <meta property="og:image:width" content="1200">
@@ -131,6 +131,11 @@
         }
         footer { margin-top: 3rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; }
         footer a { color: var(--primary); text-decoration: none; }
+        .viewpoint { margin-top: 0.75rem; padding-left: 0.75rem; border-left: 3px solid var(--primary); }
+        .viewpoint-note { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem; }
+        .sources-section { font-size: 0.875rem; }
+        .sources-section li { margin-left: 1.25rem; }
+        .sources-section p { color: var(--text-muted); margin-top: 0.5rem; }
     </style>
 </head>
 <body>
@@ -138,7 +143,7 @@
         <a href="../" class="back-link">&larr; 返回週報列表</a>
 
         <header>
-            <h1>資安週報 2026/06/09 - 2026/06/15</h1>
+            <h1>資安週報 2026/06/08 - 2026/06/14</h1>
             <p class="meta">報告編號：SEC-WEEKLY-2026-24 · 發布日期：2026-06-15</p>
         </header>
 
@@ -148,176 +153,91 @@
                 <div class="label">威脅等級</div>
             </div>
             <div class="summary-card">
-                <div class="value">13</div>
+                <div class="value">4</div>
                 <div class="label">資安事件</div>
             </div>
             <div class="summary-card">
-                <div class="value">8</div>
+                <div class="value">3</div>
                 <div class="label">漏洞數量</div>
             </div>
         </div>
 
         <section>
+            <h2>本期總覽</h2>
+            <p>本週Check Point防火牆的VPN漏洞已遭利用，小型辦公室用的機種也受影響。資安署開放中小企業免費和資安專家一對一諮詢。中小企業先做兩件事：問維護廠商VPN還有沒有開舊的連線方式；檢查廠商給的帳號密碼，是不是猜得到。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）</p>
+        </section>
+
+        <section>
             <h2>行動建議</h2>
             <div class="actions">
                 <ul>
-                    <li>🔴 【立即】修補 CVE-2026-35273（Oracle PeopleSoft）、CVE-2026-10520（Ivanti Sentry）、CVE-2026-20253（Splunk Enterprise）三項 CVSS 9.8 危急漏洞，此三項均已確認遭野外利用或列入 CISA KEV，不得延遲。</li>
-<li>🔴 【立即】更新所有 Chromium 系瀏覽器（Chrome、Microsoft Edge）至最新版本以修補 CVE-2026-11645（CISA KEV，已遭野外利用），並強制啟用自動更新機制。</li>
-<li>🔴 【本週】優先部署 Microsoft 六月 Patch Tuesday 更新，特別關注零時差漏洞及 Exchange Ghost-Sender 郵件偽造漏洞（已確認遭野外利用）的修補。建議測試後 7 天內完成關鍵系統更新。</li>
-<li>🟡 【本週】稽核組織內 AI 代理工具（Coding Agent、LLM 工具組、LangGraph）的供應鏈完整性，限制 AI 代理的系統存取權限，套用 LangGraph 最新安全更新，防範 Agentjacking 攻擊。</li>
-<li>🟡 【本週】使用 Arch Linux AUR 的開發者應立即稽核近期安裝的套件，對所有可能受影響的機器進行完整掃描，並重設系統憑證、SSH 金鑰及 API 存取金鑰。</li>
-<li>🟡 【本月】稽核組織 Linux 伺服器的 PAM 模組與 SSH 設定檔完整性，部署以行為為基礎的 Linux 端點偵測（<a href="https://glossary.astroicers.link/glossary/edr" class="term-link" title="端點偵測與回應">EDR</a>）以識別潛在長期潛伏後門，定期執行 FIM（檔案完整性監控）。</li>
-<li>🟡 【本月】評估現有漏洞管理流程是否符合 CISA BOD 26-02 新指令要求，建立以實際風險情境（而非純 CVSS 分數）為基礎的漏洞優先排序機制，高風險漏洞目標應在 3 天內完成修補。</li>
-<li>🟢 強化勒索軟體防護縱深：加強網路分段（特別是 SMB 橫向移動路徑）、確保關鍵資料有可驗證的離線備份、監控異常的 SMB 和 RDP 連線模式，以應對 The Gentlemen 等蠕蟲式勒索軟體。</li>
-<li>🟢 修補 Cisco Catalyst SD-WAN Manager（CVE-2026-20245）及 Arista EOS（CVE-2026-7473）的 CISA KEV <a href="https://glossary.astroicers.link/glossary/vulnerability" class="term-link" title="漏洞">漏洞</a>，聯邦機構須於 2026-06-23 前完成，一般企業應納入近期修補計畫。</li>
-<li>🟢 關鍵基礎設施營運商（水務、能源等）應強化 OT/IT <a href="https://glossary.astroicers.link/glossary/segmentation" class="term-link" title="網路分段">網路隔離</a>，審查 <a href="https://glossary.astroicers.link/glossary/scada" class="term-link" title="監控與資料擷取系統">SCADA</a>/<a href="https://glossary.astroicers.link/glossary/ics" class="term-link" title="工業控制系統">ICS</a> 及 RTKBase 系統的外部存取控制，輪換所有系統憑證，參考 Handala 攻擊事件加強防禦。</li>
+                    <li>🔴 使用Check Point：關掉IKEv1，更新到原廠最新的版本，並檢查5月以後的VPN登入紀錄。</li>
+<li>🔴 改掉官網、監視器、路由器和總機後台猜得到的密碼，廠商改成每人一個帳號。</li>
+<li>🔴 全公司更新Chrome並重新啟動。</li>
+<li>🟡 寫一張公司資訊設備的清單，之後找人諮詢或報價都用得到。</li>
 
                 </ul>
             </div>
         </section>
 
         <section>
-            <h2>資安新聞 (13)</h2>
+            <h2>資安新聞 (4)</h2>
+            <p class="viewpoint-note">每則先寫公告和紀錄裡查得到的事實。標明「我們的觀點」的段落，是坤安科技根據這些事實做的判斷和建議。</p>
             
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/06/shinyhunters-exploits-oracle-peoplesoft.html" target="_blank" rel="noopener">ShinyHunters 利用 Oracle PeopleSoft 零時差漏洞（CVE-2026-35273）大規模入侵大學與企業</a></h3>
-            <p class="event-meta">The Hacker News · 2026-06-11</p>
-            <p>駭客組織 ShinyHunters 自 5 月底起積極利用 Oracle PeopleSoft 零時差漏洞 <a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2026-35273（CISA <a href="https://glossary.astroicers.link/glossary/kev" class="term-link" title="已知遭利用漏洞清單">KEV</a>），已入侵逾百家大學與企業，竊取大量敏感資料後向受害者勒索。Oracle 已於 6 月 10 日發布緩解措施，但尚未正式承認野外利用情況。Mandiant 與 Google 威脅情報團隊（GTIG）均已確認此漏洞遭主動利用。</p>
+            <h3><a href="https://www.jpcert.or.jp/at/2026/at260016.html" target="_blank" rel="noopener">Check Point防火牆的VPN可被繞過密碼，已有勒索軟體使用</a></h3>
+            <p class="event-meta">JPCERT/CC · 2026-06-10</p>
+            <p>日本的資安通報機構JPCERT/CC在6月10日提醒，Check Point的漏洞CVE-2026-50751讓外人不用正確密碼就能連進VPN。條件是開啟舊的IKEv1連線方式、接受舊版用戶端，而且不要求裝置憑證。原廠說最晚從5月7日起就有攻擊。小型辦公室用的Spark機種也受影響。CISA的清單標示有勒索軟體使用。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>很多公司為了讓舊電腦連得上，一直留著舊的連線方式，這就是代價。我們建議請維護廠商回答三題：IKEv1還開著嗎、哪些人還在用舊版連線程式、換掉要多久。不能馬上更新的，先關掉IKEv1。更新後看5月以後的VPN登入紀錄，有沒有不認得的時間和地點。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.darkreading.com/vulnerabilities-threats/max-severity-ivanti-flaw-exploited-24-hours-after-disclosure" target="_blank" rel="noopener">Ivanti Sentry OS 命令注入漏洞（CVE-2026-10520）公開 24 小時內遭野外利用</a></h3>
-            <p class="event-meta">Dark Reading · 2026-06-11</p>
-            <p>Ivanti Sentry（前身 MobileIron Sentry）OS 命令注入漏洞 CVE-2026-10520 已被 CISA 列入 KEV 清單，允許遠端未授權攻擊者以 root 權限執行任意程式碼。蜜罐已偵測到利用嘗試，攻擊者似乎事先已完成目標基礎架構踩點，於揭露後 24 小時內即發動攻擊。</p>
+            <h3><a href="https://moda.gov.tw/ACS/press/news/press/19908" target="_blank" rel="noopener">資安署「資安專家會客室」：中小企業免費一對一諮詢</a></h3>
+            <p class="event-meta">數位發展部資通安全署 · 2026-06-11</p>
+            <p>資安署在6月11日公布，提供中小企業免費的一對一資安諮詢，預估超過100場，以視訊為主，每週兩天、每天三個時段，當時預定辦到10月底。專家會依公司狀況給建議，之後再追蹤改善情形。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>這一輪原定10月底結束，但準備的方法可以留著用。我們建議不管找誰諮詢，先寫好一張紙：公司有幾台電腦、用哪些雲端服務、誰負責維護、最擔心哪件事停擺。有這張紙，對方才給得出適合你的建議。資安署另有專線0800-280-280，可以問現在還有哪些資源。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/06/critical-splunk-enterprise-flaw-lets.html" target="_blank" rel="noopener">Splunk Enterprise 重大 RCE 漏洞 CVE-2026-20253（CVSS 9.8）允許未授權遠端執行程式碼</a></h3>
-            <p class="event-meta">The Hacker News · 2026-06-13</p>
-            <p>Splunk 發布 6 月安全更新，修補 CVE-2026-20253（<a href="https://glossary.astroicers.link/glossary/cvss" class="term-link" title="通用漏洞評分系統">CVSS</a> 9.8），影響 Splunk Enterprise 10.2.4 以下及 10.0.7 以下版本。未授權攻擊者可利用此漏洞建立或截斷任意檔案，進而達成遠端程式碼執行。</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/46853bc1-e27a-4401-b983-22c53e25299a/" target="_blank" rel="noopener">資安院：廠商把帳號密碼都設成單位的英文縮寫，一猜就中</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-06-14</p>
+            <p>資安院第49期資安週報（涵蓋6月8日到14日）舉出一個例子：一家廠商替多個機關做網站，管理帳號和密碼都用機關的英文縮寫，外人一猜就進得去。資安院建議寫進合約：第一次登入要強制改密碼、規定密碼強度、錯太多次就鎖住、加上多因素驗證，管理頁面只讓指定的位址連。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>同一家廠商給你的密碼有規則，給別人的多半也一樣，猜中一家就等於猜中一串。我們建議現在就登入官網、監視器、路由器和電話總機的後台，看密碼是不是公司名稱加年份，或交機時的那一組。是的話今天就改，並把廠商共用的帳號改成每人一個。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://krebsonsecurity.com/2026/06/a-record-breaking-patch-tuesday-for-june-2026/" target="_blank" rel="noopener">Microsoft 六月 Patch Tuesday 破紀錄修補 206 個 CVE，含 Exchange 郵件偽造零時差</a></h3>
-            <p class="event-meta">Krebs on Security · 2026-06-09</p>
-            <p>Microsoft 六月 Patch Tuesday 修補創紀錄的 206 個漏洞，研究人員指出 AI 輔助漏洞發現已加速漏洞揭露速度與規模。修補內容涵蓋 <a href="https://glossary.astroicers.link/glossary/rce" class="term-link" title="遠端程式碼執行">RCE</a>、權限提升與零時差漏洞，包括 Microsoft Exchange「Ghost-Sender」郵件偽造漏洞，可讓攻擊者冒充任意電子郵件地址，已證實遭野外惡意利用。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/06/over-400-arch-linux-aur-packages.html" target="_blank" rel="noopener">Arch Linux AUR 逾 400 個套件遭供應鏈攻擊，植入資訊竊取程式與 eBPF Rootkit</a></h3>
-            <p class="event-meta">The Hacker News · 2026-06-12</p>
-            <p>攻擊者接管 Arch User Repository（AUR）逾 400 個套件，改寫建置腳本以在開發者機器上安裝憑證竊取程式及 eBPF <a href="https://glossary.astroicers.link/glossary/rootkit" class="term-link" title="根套件">rootkit</a>。惡意程式具備自動化憑證竊取能力，並利用 eBPF 技術在核心層級隱藏活動，使端點偵測工具難以察覺。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.securityweek.com/chrome-149-update-patches-28-vulnerabilities/" target="_blank" rel="noopener">Google Chromium V8 越界讀寫漏洞（CVE-2026-11645）遭野外利用，列入 CISA KEV</a></h3>
-            <p class="event-meta">SecurityWeek · 2026-06-12</p>
-            <p>Google Chromium V8 JavaScript 引擎存在越界讀寫漏洞 CVE-2026-11645，可讓遠端攻擊者透過惡意 HTML 頁面在沙箱內執行任意程式碼，影響 Chrome、Edge、Opera 等多款 Chromium 系瀏覽器。Chrome 149 更新已同步修補 28 個漏洞，CISA 已要求聯邦機構於 6 月 23 日前完成修補。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/06/the-gentlemen-ransomware-claims-478.html" target="_blank" rel="noopener">The Gentlemen 勒索組織宣稱 478 名受害者，惡意程式具蠕蟲式橫向擴散能力</a></h3>
-            <p class="event-meta">The Hacker News · 2026-06-11</p>
-            <p>The Gentlemen 新興勒索軟體組織以積極招募成員策略快速成長，目前宣稱已有 478 名受害者，成為活躍度第二高的勒索組織。其惡意程式具備蠕蟲式橫向移動能力，能在受害網路內自動擴散，並採用雙重勒索策略同時加密資料與威脅公開外洩。Krebs on Security 獨家調查其幕後組成。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.infosecuritymagazine.com/news/new-agentjacking-attacks-could-hijack-ai/" target="_blank" rel="noopener">新型 Agentjacking 攻擊可挾持 AI 程式撰寫代理執行惡意程式碼，LangGraph 同週揭露 RCE 漏洞鏈</a></h3>
-            <p class="event-meta">Infosecurity Magazine · 2026-06-11</p>
-            <p>資安研究人員揭露 Agentjacking 攻擊手法，可透過惡意提示注入或竄改工具定義，誘騙 AI 程式撰寫代理（如 OpenClaw）在開發者機器上執行任意程式碼或洩漏敏感資料。LangGraph 同週亦揭露三個已修補漏洞，包含可導致遠端程式碼執行的嚴重漏洞鏈，AI 工具供應鏈安全問題日趨嚴峻。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/06/china-linked-hackers-backdoored-linux.html" target="_blank" rel="noopener">中國駭客組織 VPanda 在 Linux 登入系統植入後門長達近十年</a></h3>
-            <p class="event-meta">The Hacker News · 2026-06-12</p>
-            <p>Sygnia 研究發現 China-nexus 威脅組織 VPanda 在 Linux 登入軟體（<a href="https://glossary.astroicers.link/glossary/pam" class="term-link" title="特權存取管理">PAM</a>/SSH）植入後門，長達近十年未被偵測，得以持續存取受害系統而不留下明顯痕跡。此攻擊手法鎖定防禦者較少監控的作業系統核心元件，凸顯 Linux 系統基礎元件完整性驗證的重要性。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.securityweek.com/iranian-cyber-group-handala-claims-cal-water-hack/" target="_blank" rel="noopener">伊朗 Handala 入侵美國加州水務局，竊取 5GB 資料含客戶個資與 RTKBase 憑證</a></h3>
-            <p class="event-meta">SecurityWeek · 2026-06-12</p>
-            <p>伊朗 Handala 駭客組織聲稱成功入侵美國加州水務局（Cal Water），竊取逾 5GB 資料，包含客戶個人資訊及 RTKBase 平台的操作憑證。此事件再次凸顯水務等關鍵基礎設施面臨的網路攻擊威脅，<a href="https://glossary.astroicers.link/glossary/ot" class="term-link" title="營運技術">OT</a>/IT 融合環境的安全防護急需加強。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/06/interpol-operation-takes-down-sniper-dz.html" target="_blank" rel="noopener">INTERPOL「Operation Ramz」打擊 Sniper Dz 網路釣魚即服務平台，逮捕管理者</a></h3>
-            <p class="event-meta">The Hacker News · 2026-06-12</p>
-            <p>INTERPOL 代號 Operation Ramz 的行動成功瓦解運作十年的 Sniper Dz PhaaS（網路釣魚即服務）平台，逮捕其管理者。Group-IB 揭露 Sniper Dz 曾為大量網路犯罪者提供現成釣魚工具組與基礎架構，影響數百萬潛在受害者。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.infosecuritymagazine.com/news/ransomware-payment-crypto-laundering/" target="_blank" rel="noopener">Europol 瓦解 AudiA6 加密貨幣洗錢服務，多個勒索軟體組織受波及</a></h3>
-            <p class="event-meta">Infosecurity Magazine · 2026-06-12</p>
-            <p>Europol 聯合 FBI 等機構查扣 AudiA6 暗網加密貨幣洗錢服務的網域並逮捕嫌疑人。AudiA6 長期為多個勒索軟體組織提供贖金洗錢管道，此次行動將影響相關勒索組織的資金流通能力，是繼 2024 年 <a href="https://glossary.astroicers.link/glossary/lockbit" class="term-link" title="LockBit 勒索軟體">LockBit</a> 後規模最大的勒索生態打擊行動之一。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://cyberscoop.com/cisa-vulnerability-remediation-directive-bod-26-02/" target="_blank" rel="noopener">CISA 發布新漏洞修補指令，高風險漏洞需 3 天內完成修補，標誌漏洞管理策略重大轉變</a></h3>
-            <p class="event-meta">CISA / CyberScoop · 2026-06-10</p>
-            <p>CISA 發布新版 Binding Operational Directive（BOD 26-02），要求聯邦機構依實際風險而非 CVSS 嚴重性分數排序漏洞修補優先順序。同時滿足四項高風險條件的漏洞須在 3 天內完成修補，此政策標誌著美國政府漏洞管理策略的重大轉變，業界普遍預期此模式將成為行業最佳實踐。</p>
+            <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-11645" target="_blank" rel="noopener">Chrome的漏洞已遭利用，打開惡意網頁就可能中招</a></h3>
+            <p class="event-meta">NVD · 2026-06-09</p>
+            <p><a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2026-11645出在Chrome執行網頁程式的元件，打開特製的網頁就可能在瀏覽器裡執行程式，評分8.8。6月9日公布，CISA同一天列入已遭利用漏洞清單。149.0.7827.103版修好這個漏洞，之後到11月又陸續有新的漏洞遭利用。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>瀏覽器是員工每天開最久的程式，也是最容易忘記重開的。我們建議資訊人員把「下載更新後，幾天內一定要重新啟動」設成公司規定，Chrome可以用管理設定強制執行。沒有資訊人員的公司，就約好每週五下班前全部關掉重開。</p>
         </div>
         
         </section>
 
         <section>
-            <h2>漏洞追蹤 (8)</h2>
+            <h2>漏洞追蹤 (3)</h2>
             <table>
                 <thead>
                     <tr><th>CVE ID</th><th>描述</th><th>嚴重性</th><th>CVSS</th></tr>
                 </thead>
                 <tbody>
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-35273" target="_blank">CVE-2026-35273</a></td>
-            <td>Oracle PeopleSoft Enterprise PeopleTools 缺少關鍵功能驗證漏洞（★ CISA KEV）</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.8</td>
-        </tr>
-        
-        <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-10520" target="_blank">CVE-2026-10520</a></td>
-            <td>Ivanti Sentry OS 命令注入漏洞，可允許遠端未授權 Root 執行（★ CISA KEV）</td>
+            <td>手機管理閘道Ivanti Sentry不用登入就能執行指令，已遭利用，請更新到10.7.1、10.6.2、10.5.2或更新的版本</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.8</td>
+            <td>10.0</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20253" target="_blank">CVE-2026-20253</a></td>
-            <td>Splunk Enterprise 未授權遠端程式碼執行漏洞，CVSS 9.8</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-50751" target="_blank">CVE-2026-50751</a></td>
+            <td>Check Point防火牆的VPN可被繞過密碼，已有勒索軟體使用，請更新到原廠最新的版本，並關掉IKEv1</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.8</td>
+            <td>9.3</td>
         </tr>
         
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-11645" target="_blank">CVE-2026-11645</a></td>
-            <td>Google Chromium V8 越界讀寫漏洞，可透過惡意網頁在沙箱內執行任意程式碼（★ CISA KEV）</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20245" target="_blank">CVE-2026-20245</a></td>
-            <td>Cisco Catalyst SD-WAN Manager 輸出編碼不當漏洞，可允許本地 Root 命令執行（★ CISA KEV）</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-7473" target="_blank">CVE-2026-7473</a></td>
-            <td>Arista EOS 不完整比較漏洞，導致意外隧道封包解封裝與轉發（★ CISA KEV）</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.5</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-46444" target="_blank">CVE-2026-46444</a></td>
-            <td>Flowise LLM 平台 OpenAI Assistants Vector Store API 端點缺乏驗證中介層</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-11522" target="_blank">CVE-2026-11522</a></td>
-            <td>Tenda 多款路由器（W20E/AC18/CX12L）Stack-Based <a href="https://glossary.astroicers.link/glossary/buffer_overflow" class="term-link" title="緩衝區溢位">Buffer Overflow</a> 可遠端執行任意程式碼</td>
+            <td>Chrome的漏洞已遭利用，請更新到最新版並重新啟動</td>
             <td style="color: #f97316; font-weight: 600;">HIGH</td>
             <td>8.8</td>
         </tr>
@@ -327,72 +247,24 @@
 
         
         <section class="terms-section">
-            <h2>📚 本期術語 (14)</h2>
+            <h2>📚 本期術語 (1)</h2>
             <div class="terms-grid">
                 
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/kev" target="_blank">KEV</a></h3>
-                <p class="term-zh">已知遭利用漏洞清單</p>
-                <p class="term-def">CISA 維護的已確認遭實際利用的漏洞清單</p>
-            </div>
-            
             <div class="term-card">
                 <h3><a href="https://glossary.astroicers.link/glossary/cve" target="_blank">CVE</a></h3>
                 <p class="term-zh">通用漏洞揭露</p>
                 <p class="term-def">公開已知漏洞的統一編號系統</p>
             </div>
             
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cvss" target="_blank">CVSS</a></h3>
-                <p class="term-zh">通用漏洞評分系統</p>
-                <p class="term-def">評估漏洞嚴重程度的標準化計分系統</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/rce" target="_blank">RCE</a></h3>
-                <p class="term-zh">遠端程式碼執行</p>
-                <p class="term-def">攻擊者可遠端在目標系統執行任意程式碼的漏洞</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/rootkit" target="_blank">Rootkit</a></h3>
-                <p class="term-zh">根套件</p>
-                <p class="term-def">隱藏惡意活動並維持特權存取的工具集</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/pam" target="_blank">PAM</a></h3>
-                <p class="term-zh">特權存取管理</p>
-                <p class="term-def">管理和監控特權帳號存取的安全解決方案</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/ot" target="_blank">OT</a></h3>
-                <p class="term-zh">營運技術</p>
-                <p class="term-def">用於監控和控制實體設備的硬體和軟體</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/lockbit" target="_blank">LockBit</a></h3>
-                <p class="term-zh">LockBit 勒索軟體</p>
-                <p class="term-def">全球最活躍的 RaaS 勒索軟體家族之一</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/buffer_overflow" target="_blank">Buffer Overflow</a></h3>
-                <p class="term-zh">緩衝區溢位</p>
-                <p class="term-def">程式寫入資料超過緩衝區大小的漏洞</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/edr" target="_blank">EDR</a></h3>
-                <p class="term-zh">端點偵測與回應</p>
-                <p class="term-def">監控端點設備以偵測和回應威脅的安全解決方案</p>
-            </div>
-            
             </div>
         </section>
         
+
+        <section class="sources-section">
+            <h2>資料來源</h2>
+            <ul><li><a href="https://www.jpcert.or.jp/at/2026/at260016.html" target="_blank" rel="noopener">Check Point的漏洞（CVE-2026-50751）警示，JPCERT/CC</a></li><li><a href="https://moda.gov.tw/ACS/press/news/press/19908" target="_blank" rel="noopener">「資安專家會客室」提供百場以上中小企業免費、一對一諮商，數位發展部資通安全署，115年6月11日</a></li><li><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/46853bc1-e27a-4401-b983-22c53e25299a/" target="_blank" rel="noopener">資安週報第49期，國家資通安全研究院，115年6月18日</a></li><li><a href="https://moda.gov.tw/ACS/press/news/press/21130" target="_blank" rel="noopener">新型態AI攻擊來襲！資安署提出企業防護策略與行動，數位發展部資通安全署，115年10月21日（免付費專線）</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-50751" target="_blank" rel="noopener">CVE-2026-50751 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123039" target="_blank" rel="noopener">CVE-2026-123039 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-11645" target="_blank" rel="noopener">CVE-2026-11645 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-10520" target="_blank" rel="noopener">CVE-2026-10520 漏洞紀錄，NVD</a></li></ul>
+            <p>數位發展部、資安署和數位產業署的資料，依數位發展部的政府網站資料開放宣告使用。資安院的資料為引用，文件名和網址列在上面。JPCERT/CC的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。</p><p>漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.</p><p>CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE&#x27;s copyright designation and this license in any such copy.</p>
+        </section>
 
         <footer>
             <p>

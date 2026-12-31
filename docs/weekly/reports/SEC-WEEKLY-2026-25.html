@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FortiBleed：86,644 台 Fortinet 設備憑證大規模外洩｜資安週報 2026/06/15 - 06/21</title>
-    <meta name="description" content="本期重點：FortiBleed：86,644 台 Fortinet 設備憑證大規模外洩；Splunk CVE-2026-20253 列入 CISA KEV，少量漏洞利用已確認。">
+    <title>FortiBleed：超過7萬台FortiGate的登入資料外流，資安署發出警訊｜資安週報 2026/06/15 - 06/21</title>
+    <meta name="description" content="本期重點：FortiBleed：超過7萬台FortiGate的登入資料外流，資安署發出警訊；上福的子公司Katun遭入侵，出貨一度暫停；Meta誤判停權，數千個台灣帳號突然不能用。">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="資安週報">
     <meta property="og:locale" content="zh_TW">
-    <meta property="og:title" content="FortiBleed：86,644 台 Fortinet 設備憑證大規模外洩｜資安週報 2026/06/15 - 06/21">
-    <meta property="og:description" content="本期重點：FortiBleed：86,644 台 Fortinet 設備憑證大規模外洩；Splunk CVE-2026-20253 列入 CISA KEV，少量漏洞利用已確認。">
+    <meta property="og:title" content="FortiBleed：超過7萬台FortiGate的登入資料外流，資安署發出警訊｜資安週報 2026/06/15 - 06/21">
+    <meta property="og:description" content="本期重點：FortiBleed：超過7萬台FortiGate的登入資料外流，資安署發出警訊；上福的子公司Katun遭入侵，出貨一度暫停；Meta誤判停權，數千個台灣帳號突然不能用。">
     <meta property="og:url" content="https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-25.html">
     <meta property="og:image" content="https://glossary.astroicers.link/assets/og-weekly.png">
     <meta property="og:image:width" content="1200">
@@ -131,6 +131,11 @@
         }
         footer { margin-top: 3rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; }
         footer a { color: var(--primary); text-decoration: none; }
+        .viewpoint { margin-top: 0.75rem; padding-left: 0.75rem; border-left: 3px solid var(--primary); }
+        .viewpoint-note { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem; }
+        .sources-section { font-size: 0.875rem; }
+        .sources-section li { margin-left: 1.25rem; }
+        .sources-section p { color: var(--text-muted); margin-top: 0.5rem; }
     </style>
 </head>
 <body>
@@ -144,275 +149,117 @@
 
         <div class="summary-grid">
             <div class="summary-card">
-                <div class="value" style="color: #eab308;">升高</div>
+                <div class="value" style="color: #ef4444;">嚴重</div>
                 <div class="label">威脅等級</div>
             </div>
             <div class="summary-card">
-                <div class="value">14</div>
+                <div class="value">5</div>
                 <div class="label">資安事件</div>
             </div>
             <div class="summary-card">
-                <div class="value">14</div>
+                <div class="value">3</div>
                 <div class="label">漏洞數量</div>
             </div>
         </div>
 
         <section>
+            <h2>本期總覽</h2>
+            <p>本週一批FortiGate防火牆的登入資料外流，資安署說全球超過7萬台設備受影響。上福的子公司Katun遭入侵後，出貨一度暫停。中小企業先做兩件事：用FortiGate的公司，馬上換掉管理和VPN的密碼並加上多因素驗證；粉專以外，再準備一個聯絡客人的管道。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）</p>
+        </section>
+
+        <section>
             <h2>行動建議</h2>
             <div class="actions">
                 <ul>
-                    <li>🔴 立即稽核使用 ShapedPlugin 付費外掛（Product Slider Pro、Real Testimonials Pro、Smart Post Show Pro）的 WordPress 網站，視所有 4 月至 6 月間更新的網站為已受感染，掃描惡意程式、移除可疑帳號、輪換 WordPress / 資料庫 / SMTP <a href="https://glossary.astroicers.link/glossary/certificate" class="term-link" title="數位憑證">憑證</a>，並重新產生所有雙因素驗證金鑰。</li>
-<li>🔴 立即套用 Check Point Security Gateway hotfix 以修補 CVE-2026-50751（CISA KEV，Qilin 勒索軟體積極利用），停用或限制 IKEv1 VPN 設定，台灣企業需特別關注（TWCERT/CC 已於 6 月 15 日發布警報）。</li>
-<li>🔴 立即修補 Splunk Enterprise CVE-2026-20253（CISA KEV，截止 2026-06-21）。隔離 PostgreSQL 側車服務端口，確認 Splunk 未暴露於公開網際網路。</li>
-<li>🔴 升級所有 NGINX 實例至 1.31.2 或 1.30.3，修補 CVE-2026-42530 及 CVE-2026-42055（均 CVSS 9.2）。若無法立即升級，HTTP/3 環境應從 listen 指令移除 quic，HTTP/2 代理環境應調整 ignore_invalid_headers 及 large_client_header_buffers 設定。</li>
-<li>🔴 稽核所有 Fortinet FortiGate / FortiOS 設備：更新至最新 FortiOS 版本、停用外部暴露管理介面、啟用多因素驗證、輪換所有管理員憑證。台灣企業尤需優先處理（全球第三大受影響國）。</li>
-<li>🔴 修補 Joomla Content Editor CVE-2026-48907（CISA KEV，截止 2026-06-19）。稽核所有使用 Joomla 的公開網站，禁用或更新受影響套件。</li>
-<li>🟡 更新 Spring AI 至 1.0.9（1.0.x 分支）或 1.1.8（1.1.x 分支），修補 CVE-2026-47835 SQL 注入漏洞（影響 AI 向量資料庫元件）。</li>
-<li>🟡 盤點組織內 AI 代理人（Copilot、自建 Agent）的存取範圍與系統權限，實施最小權限原則，針對提示注入攻擊（AutoJack、M365 Copilot）部署行為監控。</li>
-<li>🟡 <a href="https://glossary.astroicers.link/glossary/hardening" class="term-link" title="系統強化">強化</a> EDR 的防篡改保護（Tamper Protection），部署多層防禦架構，監控安全程序的異常終止事件，應對 GentleKiller 等 EDR 終結工具威脅。</li>
-<li>🟢 更新 Adobe Acrobat Chrome 擴充功能至 26.5.2.3 以上，修補 CVE-2026-48294 跨站腳本漏洞，防止 session 資料洩露。</li>
+                    <li>🔴 用FortiGate：換掉管理、VPN和連接公司網域的密碼，加上多因素驗證，關掉對外的管理頁面，並檢查有沒有陌生帳號。</li>
+<li>🔴 官網後台換強密碼、打開兩步驟驗證，更新所有外掛，刪掉沒在用的。</li>
+<li>🟡 每天把待出貨清單存一份在別處，加上多因素驗證，過幾天就刪，系統停擺時還能出貨。</li>
+<li>🟡 把客人的聯絡方式另外保存，準備官網或官方LINE當備用管道。</li>
+<li>🟡 刪掉網站檔案網址的檔名，測試會不會列出整個資料夾。</li>
 
                 </ul>
             </div>
         </section>
 
         <section>
-            <h2>資安新聞 (14)</h2>
+            <h2>資安新聞 (5)</h2>
+            <p class="viewpoint-note">每則先寫公告和紀錄裡查得到的事實。標明「我們的觀點」的段落，是坤安科技根據這些事實做的判斷和建議。</p>
             
         <div class="event-card">
-            <h3><a href="https://www.ithome.com.tw/news/10366855" target="_blank" rel="noopener">FortiBleed：86,644 台 Fortinet 設備憑證大規模外洩，台灣受影響全球第三</a></h3>
-            <p class="event-meta">iThome 資安 · 2026-06-18</p>
-            <p>攻擊者對逾 8 萬台暴露於網際網路的 FortiGate 防火牆與 <a href="https://glossary.astroicers.link/glossary/vpn" class="term-link" title="虛擬私人網路">VPN</a> 設備展開大規模憑證竊取攻擊，受害範圍涵蓋財星 500 企業及 15 國以上政府機構。台灣受影響設備數量居全球第三，CISA 緊急要求用戶更新 FortiOS 並啟用多因素驗證。</p>
+            <h3><a href="https://moda.gov.tw/ACS/press/news/press/19954" target="_blank" rel="noopener">FortiBleed：超過7萬台FortiGate的登入資料外流，資安署發出警訊</a></h3>
+            <p class="event-meta">資安署、NCSC · 2026-06-19</p>
+            <p>資安署在6月19日說明，國外資安業者揭露超過7萬台FortiGate防火牆和SSL VPN設備的登入資料，攻擊者用從設備匯出的設定檔破解密碼。資安署建議換密碼、關掉對外的管理頁面、更新到最新版，並讓管理員重新登入。截至當天沒有接到台灣遭入侵的通報。英國NCSC提醒，已被入侵的設備要先留下紀錄，再恢復原廠設定。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>沒有通報不代表沒有人受害，公司可能不知道自己在名單上。我們建議用FortiGate的公司直接當成密碼已經外流：管理帳號、VPN帳號和防火牆連到公司網域用的那組帳號，全部換新並加上多因素驗證。設備是維護廠商註冊的，請廠商回覆做了沒有。順便看有沒有不認得的管理帳號。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.ithome.com.tw/news/10366654" target="_blank" rel="noopener">Splunk CVE-2026-20253（CVSS 9.8）列入 CISA KEV，少量漏洞利用已確認</a></h3>
-            <p class="event-meta">iThome 資安 · 2026-06-19</p>
-            <p>Splunk Enterprise 缺少關鍵功能驗證漏洞（<a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2026-20253）被 CISA 加入已知遭利用漏洞清單（<a href="https://glossary.astroicers.link/glossary/kev" class="term-link" title="已知遭利用漏洞清單">KEV</a>），截止修補期限為 6 月 21 日。未驗證身份的攻擊者可透過 PostgreSQL 側車服務端點建立或截斷任意檔案，Splunk 產品安全事故應變團隊已確認少量漏洞利用活動。</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/c5538bcd-8a31-4a2c-ad20-1f61b0fddc8b/" target="_blank" rel="noopener">上福的子公司Katun遭入侵，出貨一度暫停</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-06-16</p>
+            <p>資安院第50期資安週報整理的公司公告中，上福在6月16日替子公司Katun說明，資訊系統遭未經授權的外部存取，公司已隔離系統。這件事造成暫停出貨，公告時正陸續恢復。整理的內容沒有寫攻擊方式，也沒有提到資料有沒有外洩。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>多數公告都寫「沒有重大影響」，這則寫出了出貨停擺，值得做貿易和代理的公司對照自己。我們建議算一算：倉庫系統停三天，能不能用紙本撿貨？每天把待出貨清單存一份在另一個地方，只留出貨需要的欄位，加上多因素驗證，過幾天就刪，停擺時還能照著出，也不會多一份外洩的名單。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/06/shapedplugin-wordpress-pro-plugins.html" target="_blank" rel="noopener">ShapedPlugin WordPress 套件供應鏈攻擊（CVE-2026-49777，CVSS 10.0）：三款付費外掛植入後門</a></h3>
-            <p class="event-meta">The Hacker News · 2026-06-15</p>
-            <p>攻擊者入侵 ShapedPlugin 的建置與發布管線，自 5 月 21 日起將後門植入 Product Slider Pro、Real Testimonials Pro 及 Smart Post Show Pro 三款 WordPress 付費外掛。惡意程式具備 <a href="https://glossary.astroicers.link/glossary/webshell" class="term-link" title="網頁後門">webshell</a> 遠端執行、REST API 任意檔案寫入、竊取管理員憑證與 TOTP 雙因素驗證金鑰等能力，<a href="https://glossary.astroicers.link/glossary/cvss" class="term-link" title="通用漏洞評分系統">CVSS</a> 評分達滿分 1…</p>
+            <h3><a href="https://moda.gov.tw/ADI/news/latest-news/19942" target="_blank" rel="noopener">Meta誤判停權，數千個台灣帳號突然不能用</a></h3>
+            <p class="event-meta">數位發展部數位產業署 · 2026-06-17</p>
+            <p>數位產業署說明，6月14日深夜起，Meta的年齡檢查出錯，全球許多Facebook、Instagram和Threads帳號被停權。數位產業署估計，台灣有200多個媒體和公眾人物帳號、數千個一般帳號受影響。到6月17日下午4點，遭誤封的帳號近九成已經恢復，但有些又被停權。數位產業署說是Meta的技術問題。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>粉專是別人的房子，屋主換鎖你就進不去。我們建議只靠社群做生意的店家做三件事：把客人的聯絡方式另外存在自己手上、準備一個官網或官方LINE當備用、每個粉專至少設兩位管理員，都用真實身分並打開兩步驟驗證。申訴用的證件和公司登記資料也先備好。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/06/operation-endgame-disrupts-socgholish.html" target="_blank" rel="noopener">Operation Endgame 國際執法：瓦解 SocGholish 殭屍網路，清除近 15,000 個 WordPress 受害網站</a></h3>
-            <p class="event-meta">The Hacker News · 2026-06-19</p>
-            <p>荷蘭、加拿大、德國、美國聯合執法行動「Operation Endgame」成功瓦解與 Evil Corp 有關聯的 SocGholish 惡意下載器基礎設施，共清除 14,971 個受感染 WordPress 網站。SocGholish 長期偽裝成瀏覽器更新，作為勒索軟體的初始存取工具。</p>
+            <h3><a href="https://www.ic3.gov/PSA/2026/PSA260618" target="_blank" rel="noopener">FBI：駭客入侵一般網站，只把部分訪客帶去釣魚頁</a></h3>
+            <p class="event-meta">FBI網路犯罪申訴中心（IC3） · 2026-06-18</p>
+            <p>FBI在6月18日提醒，有人利用太弱的管理密碼或過期的外掛入侵一般網站，加入程式碼，只把挑選過的訪客帶到釣魚頁或假的更新頁，其他人看到的還是正常頁面。被騙訪客的帳號和網路權限，還可能轉賣給勒索軟體集團。FBI建議更新外掛和佈景主題、用強密碼和兩步驟驗證，並限制登入次數。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>老闆自己看網站，很可能是正常的。我們建議用沒登入過的手機、關掉Wi-Fi，從Google搜尋結果點進自己的網站，看會不會跳到別的地方；跳走就馬上關掉，不要下載或輸入。看起來正常也不代表沒事，請再到Google Search Console看有沒有安全性警告，並請廠商檢查網站程式碼。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/06/f5-patches-two-critical-nginx-open.html" target="_blank" rel="noopener">F5 發布 NGINX 緊急帶外修補：HTTP/3 與 HTTP/2 模組均存在 CVSS 9.2 遠端程式碼執行漏洞</a></h3>
-            <p class="event-meta">The Hacker News · 2026-06-18</p>
-            <p>F5 於 6 月 17 日發布 NGINX 帶外緊急安全修補，修復 CVE-2026-42530（HTTP/3 <a href="https://glossary.astroicers.link/glossary/use_after_free" class="term-link" title="釋放後使用">use-after-free</a>，CVSS 9.2）及 CVE-2026-42055（HTTP/2 代理模組堆積溢位，CVSS 9.2），均允許遠端未驗證攻擊者發動拒絕服務攻擊或在特定條件下執行任意程式碼。NGINX 廣泛部署於全球 Web 伺服器、反向代理及 Kubernetes Ingr…</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/06/unpatchable-usbliter8-exploit-breaks.html" target="_blank" rel="noopener">usbliter8：Apple A12/A13 晶片 BootROM 不可修補漏洞，可繞過安全開機鏈</a></h3>
-            <p class="event-meta">The Hacker News · 2026-06-19</p>
-            <p>資安研究團隊 Paradigm Shift 公布名為 usbliter8 的 BootROM <a href="https://glossary.astroicers.link/glossary/exploit" class="term-link" title="漏洞利用程式">漏洞利用程式</a>，可在 Apple A12 和 A13 晶片的 SecureROM 中實現任意程式碼執行，繞過安全開機鏈。由於漏洞程式碼燒錄於晶片中，無法透過任何軟體更新修補，影響 iPhone XR、iPhone 11 等裝置的整個使用生命週期。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/06/autojack-attack-lets-one-web-page.html" target="_blank" rel="noopener">AutoJack：Microsoft 揭露 AI 瀏覽代理人劫持攻擊鏈，可觸發主機端程式碼執行</a></h3>
-            <p class="event-meta">The Hacker News · 2026-06-19</p>
-            <p>Microsoft 研究人員詳細說明名為 AutoJack 的攻擊鏈，可將 AI 瀏覽代理人轉化為遠端程式碼執行的傳遞載具。攻擊者透過提示注入漏洞操控 AI 代理人，最終在主機端執行任意程式碼，標誌著 AI 代理人安全進入全新威脅階段。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/06/the-gentlemen-raas-uses-gentlekiller.html" target="_blank" rel="noopener">Gentlemen RaaS 組織部署 GentleKiller EDR 終結框架，專門針對 400 個資安程序</a></h3>
-            <p class="event-meta">The Hacker News · 2026-06-19</p>
-            <p>The Gentlemen 勒索軟體即服務組織積極開發並維護名為 GentleKiller 的 <a href="https://glossary.astroicers.link/glossary/edr" class="term-link" title="端點偵測與回應">EDR</a> 終結框架，可針對 400 個端點資安程序，協助勒索軟體附屬組織在攻擊前停用防護機制。此工具被分發給多個附屬犯罪組織使用，大幅降低發動攻擊的技術門檻。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.ithome.com.tw/news/10366853" target="_blank" rel="noopener">DragonForce 勒索軟體濫用 Microsoft Teams TURN 轉送伺服器隱匿 C2 流量</a></h3>
-            <p class="event-meta">iThome 資安 · 2026-06-18</p>
-            <p>Symantec 與 Carbon Black 研究人員揭露，DragonForce 勒索軟體組織採用罕見隱匿手法，將命令與控制流量偽裝成 Microsoft Teams 的 TURN（<a href="https://glossary.astroicers.link/glossary/nat" class="term-link" title="網路位址轉換">NAT</a> 穿越中繼）協定流量，利用企業普遍允許 Teams 通訊的防火牆規則來躲避偵測。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/06/inc-ransomware-emerges-as-major-raas.html" target="_blank" rel="noopener">INC Ransomware 自 2023 年累積 830+ 名受害者，2026 年成為最活躍 RaaS 威脅</a></h3>
-            <p class="event-meta">The Hacker News · 2026-06-18</p>
-            <p>資安研究人員追蹤 INC 勒索軟體即服務組織的發展軌跡，自 2023 年起至今已累積超過 830 名受害者，成為 2026 年最主要的網路犯罪威脅之一。INC 持續擴招附屬組織並精進攻擊工具，目標涵蓋醫療、教育、製造等多個關鍵產業。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://cyberscoop.com/google-exposes-china-espionage-velvet-ant-2026" target="_blank" rel="noopener">Velvet Ant 中國 APT 組織入侵美加研究機構，潛伏逾一年竊取軍事與學術資料</a></h3>
-            <p class="event-meta">CyberScoop · 2026-06-15</p>
-            <p>Google 揭露中國 <a href="https://glossary.astroicers.link/glossary/apt" class="term-link" title="進階持續性威脅">APT</a> 組織 Velvet Ant 入侵美國及加拿大多個學術、醫療及軍事研究機構，在網路中隱匿一年以上而未被察覺。攻擊者藉由篡改 Linux 驗證核心元件建立隱蔽後門，竊取與研究相關的敏感資料。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.ithome.com.tw/news/10366851" target="_blank" rel="noopener">M365 Copilot 提示注入資訊外洩攻擊：點擊連結即可誘導 AI 助理洩漏企業敏感資料</a></h3>
-            <p class="event-meta">iThome 資安 · 2026-06-18</p>
-            <p>資安研究人員揭露結合提示注入漏洞與 M365 Copilot 的新型攻擊手法，攻擊者可透過惡意連結誘導 AI 助理自動提取並洩漏企業的敏感資料，無需傳統網路釣魚攻擊的複雜步驟，對擁有大量 Copilot 授權的企業構成重大威脅。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://technews.tw/2026/06/17/novo-nordisk-breach-fulcrumsec/" target="_blank" rel="noopener">Novo Nordisk 遭 FulcrumSec 入侵，聲稱竊取逾 1TB 資料鎖定軟體開發管線</a></h3>
-            <p class="event-meta">TechNews 資安 · 2026-06-17</p>
-            <p>勒索組織 FulcrumSec 宣稱成功入侵丹麥製藥巨擘諾和諾德，竊取超過 1TB 資料，索贖 7.9 億元遭拒。此次外洩暴露了企業軟體開發供應鏈管線的風險，Novo Nordisk 已確認事件並展開調查。</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://krebsonsecurity.com/2026/06/popa-botnet-linked-to-publicly-traded-israeli-firm/" target="_blank" rel="noopener">Popa Android 殭屍網路：數百萬台電視盒遭強制作為流量轉發節點，與以色列上市公司相關</a></h3>
-            <p class="event-meta">Krebs on Security · 2026-06-18</p>
-            <p>資安研究人員揭露名為 Popa 的 Android 電視盒殭屍網路，四年來持續強制數百萬台消費者設備轉發網際網路流量，被用於廣告欺詐和代理服務。調查顯示此殭屍網路與一家以色列上市公司存在關聯，引發供應鏈安全疑慮。</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/c5538bcd-8a31-4a2c-ad20-1f61b0fddc8b/" target="_blank" rel="noopener">資安院：刪掉網址後面的檔名，整個資料夾的檔案都看得到</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-06-21</p>
+            <p>資安院第50期資安週報（涵蓋6月15日到21日）舉出一個例子：把檔案連結後面的檔名刪掉，網站就列出整個資料夾的內容。資安院建議關掉網站的目錄列表功能，把公開、內部和暫存的檔案分開放，並清掉備份檔和測試檔。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>這個測試只要十秒：打開自己網站上任一個PDF或圖片，把網址最後一段刪掉再按Enter。看到一排檔名，就請廠商馬上關掉列表功能，再檢查裡面有沒有報名名單、備份檔或舊合約。有的話，當成已經被人下載過來處理。</p>
         </div>
         
         </section>
 
         <section>
-            <h2>漏洞追蹤 (14)</h2>
+            <h2>漏洞追蹤 (3)</h2>
             <table>
                 <thead>
                     <tr><th>CVE ID</th><th>描述</th><th>嚴重性</th><th>CVSS</th></tr>
                 </thead>
                 <tbody>
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-49777" target="_blank">CVE-2026-49777</a></td>
-            <td>ShapedPlugin WordPress 付費外掛供應鏈後門（滿分 CVSS 10.0）</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-48907" target="_blank">CVE-2026-48907</a></td>
+            <td>Joomla網站的JCE編輯器可被外人上傳並執行程式，已遭利用，請更新到2.9.99.5或更新的版本</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>10.0</td>
+            <td>9.8</td>
         </tr>
         
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20253" target="_blank">CVE-2026-20253</a></td>
-            <td>Splunk Enterprise 缺少關鍵功能驗證漏洞</td>
+            <td>紀錄分析系統Splunk不用登入就能建立或清空檔案，已遭利用，請更新到10.2.4、10.0.7或更新的版本</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
             <td>9.8</td>
         </tr>
         
         <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-48907" target="_blank">CVE-2026-48907</a></td>
-            <td>Joomla Content Editor 不當存取控制漏洞</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-50751" target="_blank">CVE-2026-50751</a></td>
-            <td>Check Point Security Gateway IKEv1 VPN 身份驗證繞過漏洞（CISA KEV，<a href="https://glossary.astroicers.link/glossary/qilin" class="term-link" title="Qilin 勒索軟體組織">Qilin</a> 勒索軟體積極利用）</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.3</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-42530" target="_blank">CVE-2026-42530</a></td>
-            <td>F5 NGINX HTTP/3 use-after-free 遠端程式碼執行漏洞</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.2</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-42055" target="_blank">CVE-2026-42055</a></td>
-            <td>F5 NGINX HTTP/2 代理與 gRPC 模組堆積溢位遠端程式碼執行漏洞</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.2</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-12165" target="_blank">CVE-2026-12165</a></td>
-            <td>WordPress Contest Gallery Plugin 權限提升漏洞</td>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-54420" target="_blank">CVE-2026-54420</a></td>
+            <td>網站主機的LiteSpeed cPanel外掛可被主機上的使用者取得更高權限，已遭利用，請主機商更新到2.4.8</td>
             <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-47835" target="_blank">CVE-2026-47835</a></td>
-            <td>Spring AI Vector Stores SQL 注入漏洞</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.6</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-12057" target="_blank">CVE-2026-12057</a></td>
-            <td>PDF <a href="https://glossary.astroicers.link/glossary/sandbox" class="term-link" title="沙箱">沙箱</a> JavaScript 執行任意程式碼漏洞</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>8.6</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-50656" target="_blank">CVE-2026-50656</a></td>
-            <td>Microsoft Defender 惡意程式防護引擎權限提升漏洞（RoguePlanet）</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.8</td>
+            <td>8.5</td>
         </tr>
         </tbody>
             </table>
         </section>
 
         
-        <section class="terms-section">
-            <h2>📚 本期術語 (14)</h2>
-            <div class="terms-grid">
-                
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/vpn" target="_blank">VPN</a></h3>
-                <p class="term-zh">虛擬私人網路</p>
-                <p class="term-def">透過加密通道在公共網路上建立私密連線</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/kev" target="_blank">KEV</a></h3>
-                <p class="term-zh">已知遭利用漏洞清單</p>
-                <p class="term-def">CISA 維護的已確認遭實際利用的漏洞清單</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cve" target="_blank">CVE</a></h3>
-                <p class="term-zh">通用漏洞揭露</p>
-                <p class="term-def">公開已知漏洞的統一編號系統</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cvss" target="_blank">CVSS</a></h3>
-                <p class="term-zh">通用漏洞評分系統</p>
-                <p class="term-def">評估漏洞嚴重程度的標準化計分系統</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/webshell" target="_blank">Webshell</a></h3>
-                <p class="term-zh">網頁後門</p>
-                <p class="term-def">植入網站伺服器的惡意腳本，提供遠端存取</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/use_after_free" target="_blank">Use-After-Free</a></h3>
-                <p class="term-zh">釋放後使用</p>
-                <p class="term-def">程式使用已釋放記憶體區域的漏洞</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/exploit" target="_blank">Exploit</a></h3>
-                <p class="term-zh">漏洞利用程式</p>
-                <p class="term-def">用於利用特定漏洞的程式碼或技術</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/edr" target="_blank">EDR</a></h3>
-                <p class="term-zh">端點偵測與回應</p>
-                <p class="term-def">監控端點設備以偵測和回應威脅的安全解決方案</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/nat" target="_blank">NAT</a></h3>
-                <p class="term-zh">網路位址轉換</p>
-                <p class="term-def">轉換內外網路 IP 位址的技術</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/apt" target="_blank">APT</a></h3>
-                <p class="term-zh">進階持續性威脅</p>
-                <p class="term-def">國家級駭客組織發動的長期網路攻擊</p>
-            </div>
-            
-            </div>
+
+        <section class="sources-section">
+            <h2>資料來源</h2>
+            <ul><li><a href="https://moda.gov.tw/ACS/press/news/press/19954" target="_blank" rel="noopener">美商Fortinet疑似登入憑證外洩 資安署發布警訊強化資安防護，數位發展部資通安全署，115年6月19日</a></li><li><a href="https://www.ncsc.gov.uk/news/advice-following-global-targeting-of-fortinet-firewalls-and-vpn-gateways" target="_blank" rel="noopener">Fortinet防火牆和VPN閘道遭鎖定的建議，NCSC，2026年6月18日</a></li><li><a href="https://moda.gov.tw/ADI/news/latest-news/19942" target="_blank" rel="noopener">Meta帳號遭誤停權的處理進度，數位發展部數位產業署，115年6月17日</a></li><li><a href="https://www.ic3.gov/PSA/2026/PSA260618" target="_blank" rel="noopener">網站流量導向攻擊的提醒（I-061826-PSA），FBI網路犯罪申訴中心（IC3），2026年6月18日</a></li><li><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/c5538bcd-8a31-4a2c-ad20-1f61b0fddc8b/" target="_blank" rel="noopener">資安週報第50期，國家資通安全研究院，115年6月25日</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-48907" target="_blank" rel="noopener">CVE-2026-48907 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20253" target="_blank" rel="noopener">CVE-2026-20253 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-54420" target="_blank" rel="noopener">CVE-2026-54420 漏洞紀錄，NVD</a></li></ul>
+            <p>數位發展部、資安署和數位產業署的資料，依數位發展部的政府網站資料開放宣告使用。資安院的資料為引用，文件名和網址列在上面。FBI和IC3的資料可以散布和複製，不代表FBI為本刊背書。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。</p><p>Contains public sector information licensed under the Open Government Licence v3.0.（英國NCSC）</p><p>漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.</p><p>CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE&#x27;s copyright designation and this license in any such copy.</p>
         </section>
-        
 
         <footer>
             <p>

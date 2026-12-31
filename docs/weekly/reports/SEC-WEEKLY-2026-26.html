@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ubiquiti UniFi OS 三重滿分漏洞｜資安週報 2026/06/22 - 06/28</title>
-    <meta name="description" content="本期重點：Ubiquiti UniFi OS 三重滿分漏洞；Operation Endgame 第二波國際聯合執法；PTC Windchill CVE-2026-12569 史上首次 PTC 產品列入 CISA KEV。">
+    <title>尼得科超眾遭勒索軟體攻擊，8月說仍不能排除資料外洩｜資安週報 2026/06/22 - 06/28</title>
+    <meta name="description" content="本期重點：尼得科超眾遭勒索軟體攻擊，8月說仍不能排除資料外洩；易發兩家子公司的伺服器被加密；耕興說檔案有備份；FortiBleed後續：只換管理密碼不一定夠。">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="資安週報">
     <meta property="og:locale" content="zh_TW">
-    <meta property="og:title" content="Ubiquiti UniFi OS 三重滿分漏洞｜資安週報 2026/06/22 - 06/28">
-    <meta property="og:description" content="本期重點：Ubiquiti UniFi OS 三重滿分漏洞；Operation Endgame 第二波國際聯合執法；PTC Windchill CVE-2026-12569 史上首次 PTC 產品列入 CISA KEV。">
+    <meta property="og:title" content="尼得科超眾遭勒索軟體攻擊，8月說仍不能排除資料外洩｜資安週報 2026/06/22 - 06/28">
+    <meta property="og:description" content="本期重點：尼得科超眾遭勒索軟體攻擊，8月說仍不能排除資料外洩；易發兩家子公司的伺服器被加密；耕興說檔案有備份；FortiBleed後續：只換管理密碼不一定夠。">
     <meta property="og:url" content="https://glossary.astroicers.link/weekly/reports/SEC-WEEKLY-2026-26.html">
     <meta property="og:image" content="https://glossary.astroicers.link/assets/og-weekly.png">
     <meta property="og:image:width" content="1200">
@@ -131,6 +131,11 @@
         }
         footer { margin-top: 3rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; }
         footer a { color: var(--primary); text-decoration: none; }
+        .viewpoint { margin-top: 0.75rem; padding-left: 0.75rem; border-left: 3px solid var(--primary); }
+        .viewpoint-note { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem; }
+        .sources-section { font-size: 0.875rem; }
+        .sources-section li { margin-left: 1.25rem; }
+        .sources-section p { color: var(--text-muted); margin-top: 0.5rem; }
     </style>
 </head>
 <body>
@@ -144,171 +149,112 @@
 
         <div class="summary-grid">
             <div class="summary-card">
-                <div class="value" style="color: #eab308;">升高</div>
+                <div class="value" style="color: #ef4444;">嚴重</div>
                 <div class="label">威脅等級</div>
             </div>
             <div class="summary-card">
-                <div class="value">10</div>
+                <div class="value">5</div>
                 <div class="label">資安事件</div>
             </div>
             <div class="summary-card">
-                <div class="value">9</div>
+                <div class="value">4</div>
                 <div class="label">漏洞數量</div>
             </div>
         </div>
 
         <section>
+            <h2>本期總覽</h2>
+            <p>6月22日同一天，尼得科超眾、易發的兩家子公司和耕興都公告資安事件，其中一起是勒索軟體攻擊，一起是伺服器被加密。辦公室常用的網路設備UniFi有三個滿分漏洞已遭利用。中小企業先做兩件事：查辦公室有沒有UniFi設備並更新；確認重要檔案的備份還原得回來。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）</p>
+        </section>
+
+        <section>
             <h2>行動建議</h2>
             <div class="actions">
                 <ul>
-                    <li>🔴 立即升級所有 Ubiquiti UniFi OS 設備，套用 SAB-064 修補版本以修補 CVE-2026-34908、CVE-2026-34909、CVE-2026-34910（均 CVSS 10.0，CISA KEV）。搜尋管理介面中是否存在「John Sim」等異常管理員帳號，稽核 6 月 23 日後的所有系統變更記錄。</li>
-<li>🔴 立即套用 PTC Windchill 11.0 M030 及 13.1.1 修補版本（CVE-2026-12569，CISA KEV，截止 2026-06-28）。掃描 /Windchill/login/ 目錄是否存在可疑 JSP 檔案，稽核 6 月 18 日後的所有存取記錄，確認 Windchill 服務未直接暴露於網際網路。</li>
-<li>🔴 套用 Cisco 6 月 3 日釋出的 Unified CM 修補程式（CVE-2026-20230，CISA KEV，截止 2026-06-28）。若無法立即升級，應停用 WebDialer 服務以消除攻擊向量。搜尋非預期的 .jsp 或 .jspx 檔案於 Unified CM 應用程式目錄。</li>
-<li>🔴 升級 Lantronix EDS5000 至 2.2.0.0R1（CVE-2025-67038，CISA KEV，截止 2026-06-26）。稽核工廠 OT/IT 邊界中所有 Lantronix 設備的網路存取記錄，確認是否有自 4 月 5 日起的可疑連線活動，並考慮將設備管理介面移至獨立的 OT 管理網段。</li>
-<li>🔴 立即套用 Cisco Catalyst SD-WAN Manager 修補程式（CVE-2026-20262，CVSS 9.9，CISA KEV，截止 2026-06-29）。稽核 SD-WAN 管理介面的存取記錄，確認所有管理員帳號活動的合法性。</li>
-<li>🔴 稽核所有 GitHub Actions CI/CD 工作流程，識別並修補 Cordyceps 揭露的三類漏洞模式：（1）pull_request_target 觸發器未隔離不受信任代碼；（2）過度授權的工作流程 GITHUB_TOKEN；（3）未固定的協力廠商 Actions 版本。使用 StepSecurity Harden-Runner 或 Zizmor 等工具進行自動化掃描。</li>
-<li>🟡 更新所有 Linux 系統核心以修補 CVE-2026-46331（pedit COW）。在 Ubuntu 等預設啟用無特權使用者命名空間的發行版上此漏洞更易被利用，應評估是否限制 unprivileged_userns_clone（`sysctl kernel.unprivileged_userns_clone=0`）作為暫時緩解措施。</li>
-<li>🟡 盤點並汰換使用 D-Link DIR-850L 及 DIR-818LW 等已停止支援路由器的網路設備。如無法立即汰換，應關閉遠端管理介面、變更預設憑證，並監控是否有異常的 DNS 設定變更（AryStinger 殭屍網路利用 DNS 竄改重導流量）。</li>
-<li>🟡 針對使用 Microsoft Teams 的環境強化外部通訊安全策略：限制外部使用者發起通訊請求，禁止或限制畫面共享功能，並訓練員工識別 MuddyWater 式的社交工程攻擊（透過 Teams 建立信任後進行畫面共享以竊取憑證）。</li>
-<li>🟢 藉 Operation Endgame 執法行動扣押 2,700 萬筆遭竊憑證的機會，主動掃描組織帳號是否出現在本次行動回收的憑證集中。許多 StealC 及 Amadey 受害者帳號可能在相關平台上被告知，應預防性輪換高風險帳號密碼並啟用多因素驗證。</li>
+                    <li>🔴 用UniFi：更新到修正版，訪客Wi-Fi連不到管理頁面，並拿回設備帳號。</li>
+<li>🔴 用FortiGate且曾被可疑登入：公司網域的管理員密碼也要換，並找有沒有新增的帳號。</li>
+<li>🔴 照3-2-1檢查備份，並實際還原一個重要檔案。</li>
+<li>🟡 防火牆和伺服器的紀錄至少留半年，另外存一份到別的主機。</li>
+<li>🟡 貼文前把條碼、工牌和螢幕畫面整塊裁掉。</li>
 
                 </ul>
             </div>
         </section>
 
         <section>
-            <h2>資安新聞 (10)</h2>
+            <h2>資安新聞 (5)</h2>
+            <p class="viewpoint-note">每則先寫公告和紀錄裡查得到的事實。標明「我們的觀點」的段落，是坤安科技根據這些事實做的判斷和建議。</p>
             
         <div class="event-card">
-            <h3><a href="https://www.securityweek.com/critical-ubiquiti-vulnerabilities-in-attackers-crosshairs/" target="_blank" rel="noopener">Ubiquiti UniFi OS 三重滿分漏洞（CVE-2026-34908/34909/34910，CVSS 10.0）：Mirai/Gaafgyt 殭屍網路偽造管理員帳號，CISA 啟動三日緊急修補令</a></h3>
-            <p class="event-meta">SecurityWeek · 2026-06-23</p>
-            <p>CISA 於 6 月 23 日將 Ubiquiti UniFi OS 三個滿分漏洞一併列入 <a href="https://glossary.astroicers.link/glossary/kev" class="term-link" title="已知遭利用漏洞清單">KEV</a>，並依 BOD 26-04 要求聯邦機構於 6 月 26 日前完成修補——史上最短的聯邦修補期限之一。三個漏洞可鏈式組合：CVE-2026-34908（不當存取控制）作為未驗證初始立足點，CVE-2026-34909（路徑穿越）讀取並篡改底層作業系統檔案，<a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2026-34910（輸入驗證不足）注…</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/2b5bd1cf-2474-4d63-93b6-637b2699d257/" target="_blank" rel="noopener">尼得科超眾遭勒索軟體攻擊，8月說仍不能排除資料外洩</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-06-22</p>
+            <p>資安院第51期資安週報整理的公司公告中，尼得科超眾在6月22日說遭勒索軟體攻擊，ERP（管進貨、銷售、庫存和帳務的系統）等系統無法運作，會調整生產和出貨。後續：第57期整理的8月4日公告說，駭客在暗網貼出資料夾和檔名清單；外部鑑識沒有找到資料外流的明確證據，但不能排除。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>從公告到補充說明隔了六個星期，結論還是不能排除外洩，可見事後要查清楚並不容易。我們建議防火牆和伺服器的連線紀錄至少留半年，並另存到別的主機，因為駭客可能刪掉被入侵那台的紀錄。合作廠商也要先想好：名單上的檔名如果有你的公司，要怎麼問。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://www.europol.europa.eu/media-press/newsroom/news/global-cyber-strike-disrupts-socgholish-amadey-and-stealc-malware-networks" target="_blank" rel="noopener">Operation Endgame 第二波國際聯合執法（Europol，6 月 24 日）：StealC、Amadey、SocGholish 基礎設施瓦解，扣押 4,100 萬歐元加密資產</a></h3>
-            <p class="event-meta">Europol · 2026-06-24</p>
-            <p>Europol 協調德、法、荷、加、英、美多國執法機關及 Bitdefender、Bitsight、ESET、Microsoft 等資安廠商，於 6 月 24 日公布 Operation Endgame 第二波行動成果。此波行動針對 <a href="https://glossary.astroicers.link/glossary/stealc" class="term-link" title="StealC">StealC</a> 竊密程式即服務、Amadey 惡意程式載入器及 SocGholish 惡意下載器後端基礎設施，共摧毀 326 台伺服器、查扣 142 個網域、凍結 4,…</p>
+            <h3><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/2b5bd1cf-2474-4d63-93b6-637b2699d257/" target="_blank" rel="noopener">易發兩家子公司的伺服器被加密；耕興說檔案有備份</a></h3>
+            <p class="event-meta">國家資通安全研究院 · 2026-06-22</p>
+            <p>資安院第51期資安週報整理的公司公告中，易發在6月22日替子公司東野精機和日福精工說，伺服器被加密，部分系統不能用。耕興同一天公告部分系統遭攻擊，檔案有備份，已經報警，不影響營運。整理的內容沒有寫駭客怎麼進來，也沒有說事件有關。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>我們建議用「3-2-1」檢查一次自己的備份：同樣的資料有三份、存在兩種不同的裝置、其中一份離線或放在別的地方，並實際還原一次。被加密時先拔網路線，不要急著重開機或重灌，留一台原樣給專家看，才查得出駭客從哪裡進來，也才不會再來一次。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/06/cisa-adds-exploited-ptc-windchill-rce.html" target="_blank" rel="noopener">PTC Windchill CVE-2026-12569（CVSS 9.3）史上首次 PTC 產品列入 CISA KEV：攻擊者部署 JSP Webshell 竊取製造業研發資料</a></h3>
-            <p class="event-meta">The Hacker News · 2026-06-25</p>
-            <p>PTC 確認旗下 Windchill PDMLink 及 FlexPLM 企業產品生命週期管理（PLM）平台遭到利用，CVE-2026-12569 為不受信任資料的不安全反序列化漏洞（<a href="https://glossary.astroicers.link/glossary/cvss" class="term-link" title="通用漏洞評分系統">CVSS</a> 9.3），無需任何憑證即可透過網路執行任意程式碼。攻擊者在 /Windchill/login/ 目錄下植入 JSP <a href="https://glossary.astroicers.link/glossary/webshell" class="term-link" title="網頁後門">Webshell</a>，用於指令執行與資料竊取，目標為掌握大量製造設計圖、供應鏈及研發機密的製造…</p>
+            <h3><a href="https://www.jpcert.or.jp/at/2026/at260019.html" target="_blank" rel="noopener">FortiBleed後續：只換管理密碼不一定夠</a></h3>
+            <p class="event-meta">JPCERT/CC · 2026-06-23</p>
+            <p>日本的資安通報機構JPCERT/CC在6月23日說明FortiGate登入資料外流：資安業者SOCRadar統計超過86,644台、遍及194國。Fortinet說不是新漏洞，多半是舊資料再流傳；但有研究人員認為部分密碼可能還有效。攻擊者能從防火牆攔截公司內部的登入資料，也要查有沒有forticloud、fortiuser這類可疑帳號。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>上週提醒換密碼，這週要多做一步：查內部。防火牆有被登入過的跡象，先斷網、留下紀錄，再恢復原廠設定，公司網域的管理員密碼也要換掉，並看有沒有新增的帳號。查詢外洩名單的網站多半用註冊的信箱網域比對，設備如果是維護廠商註冊的，查自己公司的網域會查不到，要直接問廠商。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/06/cisco-unified-cm-flaw-exploited-after.html" target="_blank" rel="noopener">Cisco Unified Communications Manager CVE-2026-20230 遭積極利用：WebDialer SSRF 鏈接 Webshell，CISA 設 6 月 28 日修補期限</a></h3>
-            <p class="event-meta">The Hacker News · 2026-06-25</p>
-            <p>Cisco Unified CM 的 WebDialer 服務存在伺服器端請求偽造（<a href="https://glossary.astroicers.link/glossary/ssrf" class="term-link" title="伺服器端請求偽造">SSRF</a>）<a href="https://glossary.astroicers.link/glossary/vulnerability" class="term-link" title="漏洞">漏洞</a>，可連鎖提升為偽造 Apache Axis 服務並寫入 Webshell 的根層級代碼執行路徑。資安公司 Defused 的蜜罐於 6 月 21 日至 22 日週末首次觀察到自動化掃描，攻擊者透過 Tor 發動攻擊並植入 Webshell。CISA 於 6 月 25 日將 CVE-2026-20230…</p>
+            <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-34910" target="_blank" rel="noopener">辦公室網路設備UniFi有三個滿分漏洞，已遭利用</a></h3>
+            <p class="event-meta">NVD · 2026-06-23</p>
+            <p><a href="https://glossary.astroicers.link/glossary/cve" class="term-link" title="通用漏洞揭露">CVE</a>-2026-34908、34909和34910影響Ubiquiti的UniFi OS，連得到設備的人不用登入，就可能改系統、讀檔案或執行指令，三個都是10分。CISA在6月23日列入已遭利用漏洞清單。多數閘道器、錄影主機和Cloud Key要更新到5.1.12，UniFi OS Server要5.0.8，NAS機種要5.1.10。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>UniFi在小辦公室和店面很常見，常由裝潢或弱電廠商裝好就沒人管。我們建議登入管理頁面看「UniFi OS」的版本（不是Network的版本），直接按更新，選晚上做，因為網路會斷幾分鐘。訪客Wi-Fi要設成連不到管理頁面。不知道帳號在誰手上的，趁這次向當初的廠商要回來，改成公司自己的帳號。</p>
         </div>
         
         <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/06/cordyceps-cicd-flaws-expose-300-github.html" target="_blank" rel="noopener">Cordyceps CI/CD 供應鏈漏洞：300+ 知名開源專案（含微軟、Google）工作流程可被免費帳號攻擊者劫持</a></h3>
-            <p class="event-meta">The Hacker News · 2026-06-24</p>
-            <p>資安公司 Novee Security 揭露名為 Cordyceps 的系統性 CI/CD 工作流程漏洞類別，掃描約 30,000 個高影響力 GitHub 儲存庫後，確認逾 300 個存在完全可利用的攻擊鏈，受影響對象包含微軟 Azure Sentinel、Google AI Agent Development Kit、Apache、Cloudflare 及 Python 軟體基金會等知名專案。…</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://www.securityweek.com/iranian-apt-intrusion-masquerades-as-chaos-ransomware-attack/" target="_blank" rel="noopener">MuddyWater 伊朗 APT 以 Chaos 勒索軟體為偽旗，透過 Microsoft Teams 植入 Darkcomp 後門竊取機密</a></h3>
-            <p class="event-meta">SecurityWeek · 2026-06-24</p>
-            <p>Rapid7 研究人員揭露伊朗情報安全部（MOIS）旗下 <a href="https://glossary.astroicers.link/glossary/apt" class="term-link" title="進階持續性威脅">APT</a> 組織 MuddyWater（又稱 Mango Sandstorm）以 Chaos 勒索軟體偽旗掩蓋間諜行動。攻擊者透過 Microsoft Teams 與受害員工建立畫面共享連線，藉此竊取憑證、操控多因素驗證保護並接管帳號，從未部署加密勒索軟體，而是將 Chaos 相關程式作為偽旗植入以混淆歸因。後門程式 Darkcomp（Game…</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/06/cisa-warns-critical-lantronix-eds5000.html" target="_blank" rel="noopener">Lantronix EDS5000 CVE-2025-67038（CVSS 9.8）：OT 環境工業設備伺服器自 4 月起遭 Chaya_006 針對性利用</a></h3>
-            <p class="event-meta">The Hacker News · 2026-06-25</p>
-            <p>Forescout Research Vedere Labs 發現威脅行為者 Chaya_006 自 4 月 5 日起即針對 Lantronix EDS5000 工業設備伺服器的 CVE-2025-67038 展開利用。EDS5000 是連接工業控制系統（PLC、RTU、感測器等）與 IP 網路的工業級設備伺服器，位於 <a href="https://glossary.astroicers.link/glossary/ot" class="term-link" title="營運技術">OT</a> 與 IT 邊界的關鍵通訊路徑，遭入侵後可中斷工業流程、竊取生產資料或以此…</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/06/arystinger-malware-infects-4300-legacy.html" target="_blank" rel="noopener">AryStinger 殭屍網路：4,300 台老舊 D-Link 路由器遭入侵建構偵察代理，南韓台灣東南亞高風險</a></h3>
-            <p class="event-meta">The Hacker News · 2026-06-22</p>
-            <p>資安研究人員揭露名為 AryStinger 的殭屍網路，利用 13 年前揭露的漏洞（CVE-2013-3307 等）入侵 D-Link DIR-850L 及 DIR-818LW 路由器，累計感染逾 4,300 台設備。殭屍網路主要用於偵察規模化掃描——控制器可向數百台節點下發掃描任務以繪製目標網路圖，並具備竄改 <a href="https://glossary.astroicers.link/glossary/dns" class="term-link" title="網域名稱系統">DNS</a> 設定的能力，可將受害者流量導向網路釣魚頁面或監聽所有流量。地理分布以南韓（48…</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://thehackernews.com/2026/06/new-linux-pedit-cow-exploit-enables.html" target="_blank" rel="noopener">Linux CVE-2026-46331「pedit COW」本機提權：PoC 一天內公開，無特權用戶可污染頁面快取取得 root</a></h3>
-            <p class="event-meta">The Hacker News · 2026-06-26</p>
-            <p>Linux 核心流量控制子系統 tc 中的 act_pedit 封包編輯行動存在頁面快取損毀漏洞（CVE-2026-46331，俗稱 pedit COW）。tcf_pedit_act() 在計算寫入時複製（COW）範圍時遺漏了型別化鍵值在執行期加入的偏移量，導致寫入未私有化的共享頁面快取，可污染記憶體中的 setuid root 二進位檔（如 /bin/su）並注入 <a href="https://glossary.astroicers.link/glossary/payload" class="term-link" title="惡意酬載">Payload</a> 取得 root…</p>
-        </div>
-        
-        <div class="event-card">
-            <h3><a href="https://grafana.com/blog/grafana-security-update-post-incident-review-for-github-workflow-vulnerability-and-whats-next/" target="_blank" rel="noopener">Grafana Labs 發布 TanStack npm 供應鏈攻擊事後檢討：Mandiant 確認無代碼竄改或客戶資料外洩</a></h3>
-            <p class="event-meta">Grafana Labs · 2026-06-23</p>
-            <p>Grafana Labs 於 6 月 23 日發布 5 月 TanStack npm 供應鏈攻擊事後檢討報告。攻擊者透過被入侵的 GitHub CI 令牌存取並下載 Grafana 源代碼庫，並提出勒索要求遭拒。Mandiant 完成獨立稽核後確認：無公開儲存庫或生產版本代碼遭竄改，無客戶正式環境或 Grafana Cloud 平台受影響，Grafana 已大幅強化 GitHub Actions…</p>
+            <h3><a href="https://moda.gov.tw/ACS/press/news/press/19958" target="_blank" rel="noopener">把票券和機票的條碼貼上網，別人可能改你的行程</a></h3>
+            <p class="event-meta">數位發展部資通安全署 · 2026-06-26</p>
+            <p>資安署在6月26日提醒，機票上的條碼裡可能有姓名和訂位代號，足以在航空公司網站更改行程。分享照片前要把整個條碼遮住；在PDF上蓋一個色塊還是可以移開，要另存成圖片。</p>
+            <p class="viewpoint"><strong>我們的觀點：</strong>同事出差打卡、辦活動曬票根，都可能把條碼一起放上去。我們建議公司的社群小編養成習慣：貼圖前先找條碼、QR Code、工牌和螢幕畫面，整塊裁掉，不要只塗一條線。對外的PDF要遮住內容時，先蓋好色塊，再把整頁轉成圖片送出，合約和報價單也一樣。</p>
         </div>
         
         </section>
 
         <section>
-            <h2>漏洞追蹤 (9)</h2>
+            <h2>漏洞追蹤 (4)</h2>
             <table>
                 <thead>
                     <tr><th>CVE ID</th><th>描述</th><th>嚴重性</th><th>CVSS</th></tr>
                 </thead>
                 <tbody>
         <tr>
+            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-34910" target="_blank">CVE-2026-34910</a></td>
+            <td>辦公室網路設備UniFi可被執行指令，已遭利用，閘道器等設備請更新到5.1.12，UniFi OS Server到5.0.8</td>
+            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
+            <td>10.0</td>
+        </tr>
+        
+        <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-34908" target="_blank">CVE-2026-34908</a></td>
-            <td>Ubiquiti UniFi OS 不當存取控制漏洞（CISA KEV，CVSS 10.0）</td>
+            <td>UniFi設備可被未經授權更改系統，已遭利用，和CVE-2026-34910用同一個更新修好</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
             <td>10.0</td>
         </tr>
         
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-34909" target="_blank">CVE-2026-34909</a></td>
-            <td>Ubiquiti UniFi OS 路徑穿越漏洞（CISA KEV，CVSS 10.0）</td>
+            <td>UniFi設備的檔案可被讀取並用來進入帳號，已遭利用，和CVE-2026-34910用同一個更新修好</td>
             <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
             <td>10.0</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-34910" target="_blank">CVE-2026-34910</a></td>
-            <td>Ubiquiti UniFi OS 輸入驗證不足指令注入漏洞（CISA KEV，CVSS 10.0）</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>10.0</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-67038" target="_blank">CVE-2025-67038</a></td>
-            <td>Lantronix EDS5000 作業系統指令注入漏洞（CISA KEV，CVSS 9.8）</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20262" target="_blank">CVE-2026-20262</a></td>
-            <td>Cisco Catalyst SD-WAN Manager 遠端程式碼執行漏洞（CISA KEV，CVSS 9.9）</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.9</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-12569" target="_blank">CVE-2026-12569</a></td>
-            <td>PTC Windchill PDMLink／FlexPLM 不安全反序列化遠端程式碼執行漏洞（CISA KEV，CVSS 9.3）</td>
-            <td style="color: #ef4444; font-weight: 600;">CRITICAL</td>
-            <td>9.3</td>
         </tr>
         
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20230" target="_blank">CVE-2026-20230</a></td>
-            <td>Cisco Unified Communications Manager WebDialer SSRF 至根層級代碼執行漏洞（CISA KEV，CVSS 8.6）</td>
+            <td>Cisco電話系統開啟WebDialer時可被外人寫入檔案，已遭利用，14版請更新到14SU6，15版向原廠確認</td>
             <td style="color: #f97316; font-weight: 600;">HIGH</td>
             <td>8.6</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-46331" target="_blank">CVE-2026-46331</a></td>
-            <td>Linux 核心 tc act_pedit 頁面快取損毀本機提權漏洞（pedit COW，公開 <a href="https://glossary.astroicers.link/glossary/poc" class="term-link" title="概念驗證">PoC</a>）</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.8</td>
-        </tr>
-        
-        <tr>
-            <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2022-0492" target="_blank">CVE-2022-0492</a></td>
-            <td>Linux 核心 cgroup_release_agent_write 權限提升漏洞（CISA KEV 二度確認）</td>
-            <td style="color: #f97316; font-weight: 600;">HIGH</td>
-            <td>7.8</td>
         </tr>
         </tbody>
             </table>
@@ -316,7 +262,7 @@
 
         
         <section class="terms-section">
-            <h2>📚 本期術語 (12)</h2>
+            <h2>📚 本期術語 (1)</h2>
             <div class="terms-grid">
                 
             <div class="term-card">
@@ -325,63 +271,15 @@
                 <p class="term-def">公開已知漏洞的統一編號系統</p>
             </div>
             
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/kev" target="_blank">KEV</a></h3>
-                <p class="term-zh">已知遭利用漏洞清單</p>
-                <p class="term-def">CISA 維護的已確認遭實際利用的漏洞清單</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/stealc" target="_blank">StealC</a></h3>
-                <p class="term-zh">StealC</p>
-                <p class="term-def">以訂閱制提供的資訊竊密程式（MaaS 模式）</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/webshell" target="_blank">Webshell</a></h3>
-                <p class="term-zh">網頁後門</p>
-                <p class="term-def">植入網站伺服器的惡意腳本，提供遠端存取</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/cvss" target="_blank">CVSS</a></h3>
-                <p class="term-zh">通用漏洞評分系統</p>
-                <p class="term-def">評估漏洞嚴重程度的標準化計分系統</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/vulnerability" target="_blank">Vulnerability</a></h3>
-                <p class="term-zh">漏洞</p>
-                <p class="term-def">系統或軟體中可被利用的安全弱點</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/ssrf" target="_blank">SSRF</a></h3>
-                <p class="term-zh">伺服器端請求偽造</p>
-                <p class="term-def">利用伺服器發送請求存取內部資源的攻擊</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/apt" target="_blank">APT</a></h3>
-                <p class="term-zh">進階持續性威脅</p>
-                <p class="term-def">國家級駭客組織發動的長期網路攻擊</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/ot" target="_blank">OT</a></h3>
-                <p class="term-zh">營運技術</p>
-                <p class="term-def">用於監控和控制實體設備的硬體和軟體</p>
-            </div>
-            
-            <div class="term-card">
-                <h3><a href="https://glossary.astroicers.link/glossary/dns" target="_blank">DNS</a></h3>
-                <p class="term-zh">網域名稱系統</p>
-                <p class="term-def">將網域名稱轉換為 IP 位址的分散式系統</p>
-            </div>
-            
             </div>
         </section>
         
+
+        <section class="sources-section">
+            <h2>資料來源</h2>
+            <ul><li><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/58fa0df3-2134-49cb-b4d9-ce83e5f2860e/" target="_blank" rel="noopener">資安週報第57期，國家資通安全研究院，115年8月13日</a></li><li><a href="https://www.jpcert.or.jp/at/2026/at260019.html" target="_blank" rel="noopener">Fortinet產品登入資料外流的說明，JPCERT/CC，2026年6月23日</a></li><li><a href="https://moda.gov.tw/ACS/press/news/press/19958" target="_blank" rel="noopener">曬票藏風險 四步驟加強票劵條碼安全，數位發展部資通安全署，115年6月26日</a></li><li><a href="https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/2b5bd1cf-2474-4d63-93b6-637b2699d257/" target="_blank" rel="noopener">資安週報第51期，國家資通安全研究院，115年7月2日</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-34908" target="_blank" rel="noopener">CVE-2026-34908 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-34909" target="_blank" rel="noopener">CVE-2026-34909 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-34910" target="_blank" rel="noopener">CVE-2026-34910 漏洞紀錄，NVD</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20230" target="_blank" rel="noopener">CVE-2026-20230 漏洞紀錄，NVD</a></li></ul>
+            <p>數位發展部、資安署和數位產業署的資料，依數位發展部的政府網站資料開放宣告使用。資安院的資料為引用，文件名和網址列在上面。JPCERT/CC的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。</p><p>漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.</p><p>CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE&#x27;s copyright designation and this license in any such copy.</p>
+        </section>
 
         <footer>
             <p>
